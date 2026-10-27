@@ -38,7 +38,7 @@ export const profileTables = {
     publicAvatarShow: v.optional(v.boolean()),
     publicPortfolioShow: v.optional(v.boolean()),
 
-    /* ------------------------------------------------------------------
+    /*
      * Personal Branding builder — block-based content + theme picker.
      * Lets the public page replace Linktree / Bento / generic landings.
      *
@@ -53,7 +53,7 @@ export const profileTables = {
      * regex strip of dangerous tags + handlers; embed payload is
      * normalised to (provider + id) so the public page never renders
      * user-supplied iframe markup.
-     * ------------------------------------------------------------------ */
+     */
     /**
      * LEGACY — read-only since the block builder was removed (2026-08-15).
      * The page is always built from live CV / Profile / Portofolio data now;
