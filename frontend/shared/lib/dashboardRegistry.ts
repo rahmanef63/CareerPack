@@ -123,7 +123,7 @@ const DATABASE: View = dynamic(
   { loading: loadingFallback }
 );
 
-// --- Nav type surface (kept identical to the old navConfig.ts) ---
+// Nav type surface (kept identical to the old navConfig.ts)
 export type PrimaryNavId = "home" | "cv" | "calendar" | "more";
 export type MoreAppId =
   | "roadmap"
@@ -220,7 +220,7 @@ const REGISTRY: readonly RegistryEntry[] = [
   { slug: "ai-settings", view: SETTINGS },
 ];
 
-// --- Derived: routing (catch-all `/dashboard/[[...slug]]`) ---
+// Derived: routing (catch-all `/dashboard/[[...slug]]`)
 export const DASHBOARD_VIEWS: Record<string, View> = Object.fromEntries(
   REGISTRY.map((e) => [e.slug, e.view])
 );
@@ -234,7 +234,7 @@ export function resolveDashboardView(
   return DASHBOARD_VIEWS[key] ?? null;
 }
 
-// --- Derived: navigation (BottomNav / Sidebar / MoreDrawer) ---
+// Derived: navigation (BottomNav / Sidebar / MoreDrawer)
 export const PRIMARY_NAV: ReadonlyArray<NavItem<Exclude<PrimaryNavId, "more">>> =
   REGISTRY.filter(
     (e): e is RegistryEntry & { nav: PrimaryNavMeta } =>

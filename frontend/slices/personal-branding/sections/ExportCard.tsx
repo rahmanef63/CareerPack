@@ -58,7 +58,7 @@ export function ExportCard({
   slugTrimmed,
   profile,
   title = "Bagikan & Ekspor",
-  description = "Tiga format ringkas untuk pakai data profil di luar CareerPack — masing-masing toggle independen.",
+  description = "Tiga format ringkas untuk pakai data profil di luar CareerPack, masing-masing toggle independen.",
   className,
   only,
 }: ExportCardProps) {
@@ -148,7 +148,7 @@ export function ExportCard({
               enabled={html.value}
               onToggle={html.onChange}
               code={htmlSnippet}
-              hint="Kartu HTML self-contained — tempel ke website mana pun (blog, portofolio sendiri, README)."
+              hint="Kartu HTML self-contained, tempel ke website mana pun (blog, portofolio sendiri, README)."
               disabledNote={
                 !slugReady
                   ? "Tetapkan slug dulu agar URL kartu valid."
@@ -178,7 +178,7 @@ export function ExportCard({
               enabled={prompt.value}
               onToggle={prompt.onChange}
               code={promptSnippet}
-              hint="Tempel ke ChatGPT / Claude / Gemini supaya AI tahu konteks Anda — siapkan cold email, draft cover letter, dsb."
+              hint="Tempel ke ChatGPT / Claude / Gemini supaya AI tahu konteks Anda, siapkan cold email, draft cover letter, dsb."
               fileName="profile-prompt.txt"
             />
           </TabsContent>
@@ -278,9 +278,7 @@ function ExportPanel({
   );
 }
 
-// ---------------------------------------------------------------------
 // Generators — pure functions (no React) so they're trivial to test.
-// ---------------------------------------------------------------------
 
 interface HtmlInputs {
   name: string;
@@ -292,7 +290,7 @@ interface HtmlInputs {
 function buildHtmlCard({ name, headline, bio, publicUrl }: HtmlInputs): string {
   const safeBio = bio.trim() || "Lihat profil lengkap untuk detail pengalaman, skill, dan portofolio.";
   return [
-    "<!-- CareerPack profile card — paste anywhere; tweak styles as you like. -->",
+    "<!-- CareerPack profile card, paste anywhere; tweak styles as you like. -->",
     '<article style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:480px;padding:24px;border-radius:16px;background:linear-gradient(135deg,#06b6d4,#7c3aed);color:#fff;box-shadow:0 12px 36px -12px rgba(124,58,237,.45);">',
     `  <h2 style="margin:0 0 4px;font-size:22px;font-weight:600;">${escapeHtml(name)}</h2>`,
     `  <p style="margin:0;opacity:.85;font-size:14px;">${escapeHtml(headline)}</p>`,
@@ -361,7 +359,7 @@ function buildPromptText(p: PromptInputs): string {
   lines.push("");
   lines.push("TUGAS: [tulis tujuan Anda di sini, mis. \"draft cold email ke recruiter\"]");
   lines.push("");
-  lines.push("GAYA: ringkas, sopan, Bahasa Indonesia formal — referensikan poin di atas saat relevan.");
+  lines.push("GAYA: ringkas, sopan, Bahasa Indonesia formal, referensikan poin di atas saat relevan.");
   return lines.join("\n");
 }
 

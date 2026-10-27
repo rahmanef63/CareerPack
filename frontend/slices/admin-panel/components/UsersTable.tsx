@@ -328,7 +328,7 @@ export function UsersTable() {
         <CardTitle className="text-base">Pengguna</CardTitle>
         <CardDescription>
           200 pengguna terbaru. Cari, sortir, filter, pilih banyak baris untuk
-          aksi massal. Kolom &quot;Negara (IP)&quot; masih &quot;—&quot; di
+          aksi massal. Kolom &quot;Negara (IP)&quot; masih &quot;, &quot; di
           semua baris: pencatatannya belum diaktifkan, bukan berarti
           negaranya tidak diketahui.
         </CardDescription>

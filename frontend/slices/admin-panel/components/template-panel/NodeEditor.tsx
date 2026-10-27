@@ -111,7 +111,7 @@ export function NodeEditor({ node, allNodes, onChange, onRemove }: NodeEditorPro
                 <SelectContent>
                   <SelectItem value="__none__">Tidak ada</SelectItem>
                   {allNodes.filter((n) => n.id !== node.id).map((n) => (
-                    <SelectItem key={n.id} value={n.id}>{n.id} — {n.title.slice(0, 20)}</SelectItem>
+                    <SelectItem key={n.id} value={n.id}>{n.id}, {n.title.slice(0, 20)}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>

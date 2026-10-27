@@ -10,7 +10,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List CVs",
     },
-    "description": "List every CV the signed-in user owns, with its id, title, template and whether it is the default. USE THIS FIRST whenever the user talks about 'my CV' without naming one — every other cv_* tool needs a cv_id and this is where ids come from. Returns all CVs; there is no pagination because a user keeps only a handful.",
+    "description": "List every CV the signed-in user owns, with its id, title, template and whether it is the default. USE THIS FIRST whenever the user talks about 'my CV' without naming one, every other cv_* tool needs a cv_id and this is where ids come from. Returns all CVs; there is no pagination because a user keeps only a handful.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -66,7 +66,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Set CV summary",
     },
-    "description": "Replace the professional summary (the paragraph at the top) of one CV. This OVERWRITES the existing summary, so read it with cv_get first and show the user the new text before calling. Write in the language the CV itself uses — these CVs are usually Indonesian. Max 2000 characters. Do not use this to edit experience, skills or education.",
+    "description": "Replace the professional summary (the paragraph at the top) of one CV. This OVERWRITES the existing summary, so read it with cv_get first and show the user the new text before calling. Write in the language the CV itself uses, these CVs are usually Indonesian. Max 2000 characters. Do not use this to edit experience, skills or education.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -103,7 +103,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Create CV",
     },
-    "description": "Create a new, empty CV. It is prefilled from the user's profile (name, email, phone, location, bio) and nothing else — call cv_add_experience, cv_add_skills and cv_set_summary afterwards to fill it in. template must be 'classic' (photo sidebar, serif, suits Indonesian corporates and BUMN), 'modern' (bold sans header, suits startups and product roles) or 'minimal' (one column, no colour, the safest choice for ATS screening and overseas applications); ask which they want rather than defaulting silently. Give the title a purpose — 'CV Frontend Engineer 2026' beats 'CV'. Use this only when the user wants a SEPARATE CV; to change an existing one, edit it.",
+    "description": "Create a new, empty CV. It is prefilled from the user's profile (name, email, phone, location, bio) and nothing else, call cv_add_experience, cv_add_skills and cv_set_summary afterwards to fill it in. template must be 'classic' (photo sidebar, serif, suits Indonesian corporates and BUMN), 'modern' (bold sans header, suits startups and product roles) or 'minimal' (one column, no colour, the safest choice for ATS screening and overseas applications); ask which they want rather than defaulting silently. Give the title a purpose, 'CV Frontend Engineer 2026' beats 'CV'. Use this only when the user wants a SEPARATE CV; to change an existing one, edit it.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -145,7 +145,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Add CV experience",
     },
-    "description": "Append one job to a CV's work history. Dates are 'YYYY-MM' ('2024-01'), not full dates. For the user's current job, set current true and leave end_date out. achievements are the bullet points under the role — concrete and measurable ('cut checkout load time 40%'), one per array entry, kept separate from description, which is the one-line summary of the role. This APPENDS; it cannot edit or remove an existing entry, so read cv_get first and tell the user if the role is already there. Omit cv_id to target their default CV.",
+    "description": "Append one job to a CV's work history. Dates are 'YYYY-MM' ('2024-01'), not full dates. For the user's current job, set current true and leave end_date out. achievements are the bullet points under the role, concrete and measurable ('cut checkout load time 40%'), one per array entry, kept separate from description, which is the one-line summary of the role. This APPENDS; it cannot edit or remove an existing entry, so read cv_get first and tell the user if the role is already there. Omit cv_id to target their default CV.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -210,7 +210,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Add CV skills",
     },
-    "description": "Append skills to a CV. Pass short names the way a recruiter scans them — 'React', 'TypeScript', 'Figma' — not sentences. Skills already on the CV are skipped case-insensitively, so it is safe to send a list that overlaps what is there. category groups them on the rendered CV: 'technical', 'soft', 'tools' or 'general' (the default). proficiency is 1-5 and applies to every skill in the call, so split the call when levels differ. Omit cv_id to target the user's default CV.",
+    "description": "Append skills to a CV. Pass short names the way a recruiter scans them, 'React', 'TypeScript', 'Figma', not sentences. Skills already on the CV are skipped case-insensitively, so it is safe to send a list that overlaps what is there. category groups them on the rendered CV: 'technical', 'soft', 'tools' or 'general' (the default). proficiency is 1-5 and applies to every skill in the call, so split the call when levels differ. Omit cv_id to target the user's default CV.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -263,7 +263,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Delete CV",
     },
-    "description": "Permanently delete one CV and its ATS scan history. There is no undo and no draft left behind, so confirm with the user first and never delete one just because they asked for a new one. Job applications that referenced it survive but lose the link. Needs a cv_id from cv_list — this one does NOT fall back to the default CV.",
+    "description": "Permanently delete one CV and its ATS scan history. There is no undo and no draft left behind, so confirm with the user first and never delete one just because they asked for a new one. Job applications that referenced it survive but lose the link. Needs a cv_id from cv_list, this one does NOT fall back to the default CV.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -295,7 +295,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List job applications",
     },
-    "description": "List the user's job applications, newest first: company, position, location, status, source, salary, notes, when they applied, and any interview dates already logged. USE THIS FIRST for anything about applications — every other applications_* tool needs an application_id and this is the only place ids come from. Also the tool for counting questions ('how many jobs have I applied to', 'what is still in interview'). Optional status filter narrows server-side; omit it to see everything. Capped at 200 rows.",
+    "description": "List the user's job applications, newest first: company, position, location, status, source, salary, notes, when they applied, and any interview dates already logged. USE THIS FIRST for anything about applications, every other applications_* tool needs an application_id and this is the only place ids come from. Also the tool for counting questions ('how many jobs have I applied to', 'what is still in interview'). Optional status filter narrows server-side; omit it to see everything. Capped at 200 rows.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -333,7 +333,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Create job application",
     },
-    "description": "Record a new job application. company, position, location and source are all required — source is where the job was found ('LinkedIn', 'JobStreet', 'referral', 'company website'); ask the user rather than guessing it. status defaults to 'applied'; set it only when the user says they are already further along ('I have an interview next week' -> 'interview'). The applied date is set to now, so do not use this to backfill an application from months ago without telling the user the date will be today. cv_id links the CV that was sent — get it from cv_list.",
+    "description": "Record a new job application. company, position, location and source are all required, source is where the job was found ('LinkedIn', 'JobStreet', 'referral', 'company website'); ask the user rather than guessing it. status defaults to 'applied'; set it only when the user says they are already further along ('I have an interview next week' -> 'interview'). The applied date is set to now, so do not use this to backfill an application from months ago without telling the user the date will be today. cv_id links the CV that was sent, get it from cv_list.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -342,7 +342,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
           "type": "string",
         },
         "cv_id": {
-          "description": "Id from cv_list — the CV sent with this application.",
+          "description": "Id from cv_list, the CV sent with this application.",
           "type": "string",
         },
         "location": {
@@ -405,7 +405,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Update application status",
     },
-    "description": "Move one application to a new stage — the tool for 'I got rejected by X', 'they invited me to interview', 'I accepted the offer'. Needs an application_id from applications_list. Passing notes REPLACES the existing notes; omit it to keep them. Use applications_add_interview instead when the user is telling you WHEN an interview is, not that the stage changed.",
+    "description": "Move one application to a new stage, the tool for 'I got rejected by X', 'they invited me to interview', 'I accepted the offer'. Needs an application_id from applications_list. Passing notes REPLACES the existing notes; omit it to keep them. Use applications_add_interview instead when the user is telling you WHEN an interview is, not that the stage changed.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -455,7 +455,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Add interview date",
     },
-    "description": "Append a scheduled interview to one application. \`type\` is the round as the user describes it ('HR screening', 'technical', 'user interview', 'final'). \`date\` is an ISO 8601 instant — include the time and an offset, e.g. '2026-08-14T10:00:00+07:00'; the app's users are on WIB (UTC+7), so a bare '2026-08-14T10:00:00' is read as UTC and lands 7 hours early. This only records the round on the application — it does NOT put anything in the calendar, so call calendar_create_event too when the user wants a reminder.",
+    "description": "Append a scheduled interview to one application. \`type\` is the round as the user describes it ('HR screening', 'technical', 'user interview', 'final'). \`date\` is an ISO 8601 instant, include the time and an offset, e.g. '2026-08-14T10:00:00+07:00'; the app's users are on WIB (UTC+7), so a bare '2026-08-14T10:00:00' is read as UTC and lands 7 hours early. This only records the round on the application, it does NOT put anything in the calendar, so call calendar_create_event too when the user wants a reminder.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -501,7 +501,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Delete job application",
     },
-    "description": "Permanently delete one job application and its logged interview rounds. There is no undo, so confirm with the user first and never infer this from a status change — a rejected application is still worth keeping, use applications_update_status with 'rejected'. Calendar events booked against it survive but lose the link back.",
+    "description": "Permanently delete one job application and its logged interview rounds. There is no undo, so confirm with the user first and never infer this from a status change, a rejected application is still worth keeping, use applications_update_status with 'rejected'. Calendar events booked against it survive but lose the link back.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -533,7 +533,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List document checklist",
     },
-    "description": "Read the user's document checklist: every item with its document_id, name, category, whether it is required, whether they already have it, notes and expiry date, plus an overall progress percentage. USE THIS FIRST for anything about paperwork — documents_set_status needs a document_id and this is where they come from. Returns null when the user has no checklist yet; in that case offer documents_start_from_country.",
+    "description": "Read the user's document checklist: every item with its document_id, name, category, whether it is required, whether they already have it, notes and expiry date, plus an overall progress percentage. USE THIS FIRST for anything about paperwork, documents_set_status needs a document_id and this is where they come from. Returns null when the user has no checklist yet; in that case offer documents_start_from_country.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -557,7 +557,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Set document status",
     },
-    "description": "Mark one checklist item as obtained or not — the tool for 'my passport is done', 'I still need the transcript'. Needs a document_id from documents_list; that id is a short template key like 'passport', NOT a database id. Set completed true when the user has the document in hand. notes and expiry_date REPLACE what is stored, so omit them to leave them alone. expiry_date is YYYY-MM-DD and matters for documents that lapse (passport, police record, medical check).",
+    "description": "Mark one checklist item as obtained or not, the tool for 'my passport is done', 'I still need the transcript'. Needs a document_id from documents_list; that id is a short template key like 'passport', NOT a database id. Set completed true when the user has the document in hand. notes and expiry_date REPLACE what is stored, so omit them to leave them alone. expiry_date is YYYY-MM-DD and matters for documents that lapse (passport, police record, medical check).",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -602,7 +602,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List country checklists",
     },
-    "description": "List the ready-made country document checklists the app ships with — each entry's two-letter country code, label, and how many documents it contains. Call this before documents_start_from_country so you pass a code that actually exists; the set is curated and small, so do not assume a country is present just because the user named it.",
+    "description": "List the ready-made country document checklists the app ships with, each entry's two-letter country code, label, and how many documents it contains. Call this before documents_start_from_country so you pass a code that actually exists; the set is curated and small, so do not assume a country is present just because the user named it.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -626,7 +626,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Start checklist from country",
     },
-    "description": "Replace the user's checklist with the ready-made list for one country — use it for 'set up my documents for Japan' or when documents_list returned null. country is the ISO-3166-1 alpha-2 code from documents_list_countries ('ID', 'JP', 'DE'). Items the user had already ticked off keep their completed flag, notes and expiry when the same document_id exists in the new list; anything not in the new list is dropped, so confirm with the user before switching an established checklist to a different country.",
+    "description": "Replace the user's checklist with the ready-made list for one country, use it for 'set up my documents for Japan' or when documents_list returned null. country is the ISO-3166-1 alpha-2 code from documents_list_countries ('ID', 'JP', 'DE'). Items the user had already ticked off keep their completed flag, notes and expiry when the same document_id exists in the new list; anything not in the new list is dropped, so confirm with the user before switching an established checklist to a different country.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -658,7 +658,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "Get roadmap",
     },
-    "description": "Read the user's active learning roadmap: its career path, overall progress percentage, and every skill with its skill_id, level, status, estimated hours, prerequisites and learning resources. USE THIS FIRST for anything about learning progress — roadmap_set_skill_status and roadmap_toggle_resource both need a skill_id and this is the only place they come from. Returns null when the user has no roadmap yet; offer roadmap_list_templates then. A user has exactly one active roadmap, so there is no id to pass.",
+    "description": "Read the user's active learning roadmap: its career path, overall progress percentage, and every skill with its skill_id, level, status, estimated hours, prerequisites and learning resources. USE THIS FIRST for anything about learning progress, roadmap_set_skill_status and roadmap_toggle_resource both need a skill_id and this is the only place they come from. Returns null when the user has no roadmap yet; offer roadmap_list_templates then. A user has exactly one active roadmap, so there is no id to pass.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -682,7 +682,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List roadmap templates",
     },
-    "description": "Browse the public roadmap catalog: slug, title, domain, description, tags, skill count and total estimated hours for each. Use it to answer 'what roadmaps are there' and ALWAYS before roadmap_start_from_template, because that tool takes a slug and an invented one is rejected. This lists what the app ships — it is not a web search, so if nothing matches say so rather than inventing a slug.",
+    "description": "Browse the public roadmap catalog: slug, title, domain, description, tags, skill count and total estimated hours for each. Use it to answer 'what roadmaps are there' and ALWAYS before roadmap_start_from_template, because that tool takes a slug and an invented one is rejected. This lists what the app ships, it is not a web search, so if nothing matches say so rather than inventing a slug.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -706,7 +706,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Start roadmap from template",
     },
-    "description": "Start a roadmap from a catalog template — 'begin the React roadmap', 'set my plan to data-engineer'. slug must match roadmap_list_templates exactly (lowercase, hyphenated). This REPLACES any active roadmap and its progress is lost, so when roadmap_get shows an existing roadmap, tell the user what they are about to lose and get a yes first. The template stays bookmarked either way.",
+    "description": "Start a roadmap from a catalog template, 'begin the React roadmap', 'set my plan to data-engineer'. slug must match roadmap_list_templates exactly (lowercase, hyphenated). This REPLACES any active roadmap and its progress is lost, so when roadmap_get shows an existing roadmap, tell the user what they are about to lose and get a yes first. The template stays bookmarked either way.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -738,7 +738,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Set skill status",
     },
-    "description": "Move one skill on the active roadmap between not-started, in-progress and completed — the tool for 'I finished React', 'I started learning TypeScript'. Needs a skill_id from roadmap_get; that id is a slug-like template key, NOT a database id, and the status strings are hyphenated ('in-progress', never 'in_progress'). Setting 'completed' stamps the completion time and recomputes the roadmap's overall progress. Use roadmap_toggle_resource instead when the user finished one course or article rather than the whole skill.",
+    "description": "Move one skill on the active roadmap between not-started, in-progress and completed, the tool for 'I finished React', 'I started learning TypeScript'. Needs a skill_id from roadmap_get; that id is a slug-like template key, NOT a database id, and the status strings are hyphenated ('in-progress', never 'in_progress'). Setting 'completed' stamps the completion time and recomputes the roadmap's overall progress. Use roadmap_toggle_resource instead when the user finished one course or article rather than the whole skill.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -780,7 +780,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Toggle learning resource",
     },
-    "description": "Tick one learning resource (a course, book, article or video) inside a skill as done or not done — 'I finished the Dicoding course', 'I read that article'. resource_title must match the resource's title from roadmap_get character for character; there is no fuzzy match and a near-miss is rejected. Note that titles are not unique within a skill, so two identically-titled resources flip together. This does not change the skill's own status — use roadmap_set_skill_status for that.",
+    "description": "Tick one learning resource (a course, book, article or video) inside a skill as done or not done, 'I finished the Dicoding course', 'I read that article'. resource_title must match the resource's title from roadmap_get character for character; there is no fuzzy match and a near-miss is rejected. Note that titles are not unique within a skill, so two identically-titled resources flip together. This does not change the skill's own status, use roadmap_set_skill_status for that.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -822,7 +822,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Reset roadmap",
     },
-    "description": "Delete the active roadmap and all progress on it. There is no undo and no partial version — confirm with the user first. If they actually want a DIFFERENT roadmap, call roadmap_start_from_template instead; it replaces the old one in a single step. Bookmarked templates survive, so they can start over later.",
+    "description": "Delete the active roadmap and all progress on it. There is no undo and no partial version, confirm with the user first. If they actually want a DIFFERENT roadmap, call roadmap_start_from_template instead; it replaces the old one in a single step. Bookmarked templates survive, so they can start over later.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -846,7 +846,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List calendar events",
     },
-    "description": "List the user's calendar entries with their event_id, title, date, time, location, type, notes and reminder. USE THIS FIRST for anything about the schedule — 'what do I have tomorrow', 'when is the Tokopedia interview' — and before calendar_update_event or calendar_delete_event, which both need an event_id. Narrow with from/to (both YYYY-MM-DD, inclusive) instead of listing everything and filtering yourself; omitting both returns the earliest 200 events, which for an established user is mostly the past. date is YYYY-MM-DD and time is HH:MM on a 24-hour clock, both written as the user's own wall clock (Indonesian users, WIB) — do NOT convert to UTC.",
+    "description": "List the user's calendar entries with their event_id, title, date, time, location, type, notes and reminder. USE THIS FIRST for anything about the schedule, 'what do I have tomorrow', 'when is the Tokopedia interview', and before calendar_update_event or calendar_delete_event, which both need an event_id. Narrow with from/to (both YYYY-MM-DD, inclusive) instead of listing everything and filtering yourself; omitting both returns the earliest 200 events, which for an established user is mostly the past. date is YYYY-MM-DD and time is HH:MM on a 24-hour clock, both written as the user's own wall clock (Indonesian users, WIB), do NOT convert to UTC.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -879,7 +879,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Create calendar event",
     },
-    "description": "Put an entry on the user's calendar — use it for anything they mention with a future date or time: an interview, an application deadline, a study session. date is YYYY-MM-DD and time is HH:MM on a 24-hour clock, both written as the user's own wall clock (Indonesian users, WIB) — do NOT convert to UTC. Resolve relative dates ('besok', 'Senin depan') against today before calling. Use type 'interview' for interviews, 'deadline' for cut-off dates, 'reminder' for study or follow-up nudges, 'other' otherwise. When the user gives no hour, default time to '09:00' and say so. reminder_minutes schedules a notification that many minutes before the start (15, 60, 1440 for a day ahead); leave it out when they did not ask to be reminded. application_id links the entry to a tracked job — take it from applications_list.",
+    "description": "Put an entry on the user's calendar, use it for anything they mention with a future date or time: an interview, an application deadline, a study session. date is YYYY-MM-DD and time is HH:MM on a 24-hour clock, both written as the user's own wall clock (Indonesian users, WIB), do NOT convert to UTC. Resolve relative dates ('besok', 'Senin depan') against today before calling. Use type 'interview' for interviews, 'deadline' for cut-off dates, 'reminder' for study or follow-up nudges, 'other' otherwise. When the user gives no hour, default time to '09:00' and say so. reminder_minutes schedules a notification that many minutes before the start (15, 60, 1440 for a day ahead); leave it out when they did not ask to be reminded. application_id links the entry to a tracked job, take it from applications_list.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -948,7 +948,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Update calendar event",
     },
-    "description": "Change fields on an existing calendar entry — rescheduling, a new location, an added note. Needs an event_id from calendar_list_events. Send ONLY the fields that change; anything omitted is left alone, and every field sent REPLACES the old value rather than appending to it. Moving the date, the time or the reminder re-arms the reminder, so a notification already sent will fire again for the new slot. date is YYYY-MM-DD and time is HH:MM on a 24-hour clock, both written as the user's own wall clock (Indonesian users, WIB) — do NOT convert to UTC.",
+    "description": "Change fields on an existing calendar entry, rescheduling, a new location, an added note. Needs an event_id from calendar_list_events. Send ONLY the fields that change; anything omitted is left alone, and every field sent REPLACES the old value rather than appending to it. Moving the date, the time or the reminder re-arms the reminder, so a notification already sent will fire again for the new slot. date is YYYY-MM-DD and time is HH:MM on a 24-hour clock, both written as the user's own wall clock (Indonesian users, WIB), do NOT convert to UTC.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1014,7 +1014,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Delete calendar event",
     },
-    "description": "Permanently remove one calendar entry. There is no undo, so confirm with the user first. When they are moving something rather than cancelling it, use calendar_update_event — deleting and recreating loses the link to any job application the entry was attached to.",
+    "description": "Permanently remove one calendar entry. There is no undo, so confirm with the user first. When they are moving something rather than cancelling it, use calendar_update_event, deleting and recreating loses the link to any job application the entry was attached to.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1046,7 +1046,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List contacts",
     },
-    "description": "List the user's professional contacts with contact_id, name, role, company, position, email, phone, LinkedIn, notes, whether they are starred, and when the user last spoke to them. USE THIS FIRST for anything about people — every other contacts_* tool needs a contact_id and this is the only place they come from. Also the tool to answer 'who do I know at X' or 'who have I not followed up with'. Capped at 300, most recently added first.",
+    "description": "List the user's professional contacts with contact_id, name, role, company, position, email, phone, LinkedIn, notes, whether they are starred, and when the user last spoke to them. USE THIS FIRST for anything about people, every other contacts_* tool needs a contact_id and this is the only place they come from. Also the tool to answer 'who do I know at X' or 'who have I not followed up with'. Capped at 300, most recently added first.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -1070,7 +1070,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Create contact",
     },
-    "description": "Add someone to the user's network. name and role are required; role must be one of recruiter, mentor, peer, other — pick 'other' rather than inventing a value. Everything else is optional, so save a contact with just a name rather than interrogating the user for fields they did not offer. Check contacts_list first when the person may already be there: this always inserts a new row and will happily create a duplicate.",
+    "description": "Add someone to the user's network. name and role are required; role must be one of recruiter, mentor, peer, other, pick 'other' rather than inventing a value. Everything else is optional, so save a contact with just a name rather than interrogating the user for fields they did not offer. Check contacts_list first when the person may already be there: this always inserts a new row and will happily create a duplicate.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1141,7 +1141,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Update contact",
     },
-    "description": "Edit an existing contact — a job change, a new email, a starred flag. Needs a contact_id from contacts_list. Send ONLY the fields that change; every field sent REPLACES the stored value, so passing notes wipes the previous note instead of appending to it. Read the current notes with contacts_list and send the merged text when the user wants to add to them. Use contacts_log_interaction, not this, when all that happened is that they talked.",
+    "description": "Edit an existing contact, a job change, a new email, a starred flag. Needs a contact_id from contacts_list. Send ONLY the fields that change; every field sent REPLACES the stored value, so passing notes wipes the previous note instead of appending to it. Read the current notes with contacts_list and send the merged text when the user wants to add to them. Use contacts_log_interaction, not this, when all that happened is that they talked.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1215,7 +1215,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Log contact interaction",
     },
-    "description": "Stamp a contact as spoken-to just now — the tool for 'I messaged Budi today', 'just had a call with my mentor'. This only moves the last-contacted timestamp that drives the 'who have I gone quiet on' view; it writes no note. When the user also says WHAT was discussed, call contacts_update with the merged notes as well.",
+    "description": "Stamp a contact as spoken-to just now, the tool for 'I messaged Budi today', 'just had a call with my mentor'. This only moves the last-contacted timestamp that drives the 'who have I gone quiet on' view; it writes no note. When the user also says WHAT was discussed, call contacts_update with the merged notes as well.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1247,7 +1247,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Delete contact",
     },
-    "description": "Permanently remove one contact and everything recorded about them. There is no undo, so confirm with the user first — and prefer contacts_update when they only want to correct or unstar the entry.",
+    "description": "Permanently remove one contact and everything recorded about them. There is no undo, so confirm with the user first, and prefer contacts_update when they only want to correct or unstar the entry.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1279,7 +1279,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List portfolio",
     },
-    "description": "List the user's portfolio entries: item_id, title, description, category, date, whether it is featured, links, tech stack, role, client, outcomes and skills. USE THIS FIRST for anything about the user's work or proof of experience — portfolio_update and portfolio_delete both need an item_id and this is the only place they come from. Uploaded images and files are reported only as a count; the assistant cannot read or attach them. Capped at 200, most recently added first.",
+    "description": "List the user's portfolio entries: item_id, title, description, category, date, whether it is featured, links, tech stack, role, client, outcomes and skills. USE THIS FIRST for anything about the user's work or proof of experience, portfolio_update and portfolio_delete both need an item_id and this is the only place they come from. Uploaded images and files are reported only as a count; the assistant cannot read or attach them. Capped at 200, most recently added first.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -1303,7 +1303,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Create portfolio item",
     },
-    "description": "Add one portfolio entry — a project, certification, talk, publication, award. title, description, category and date are required. category MUST be one of the listed values, spelled exactly ('openSource' is camelCase); use 'other' rather than inventing one. date is free text but write it as YYYY-MM or YYYY so entries sort sensibly. link is the single main URL (repo, live site, certificate); it does not carry images — attach those with portfolio_set_media after creating the entry. featured pins the entry to the top of the grid and to the user's public page — leave it off unless they ask.",
+    "description": "Add one portfolio entry, a project, certification, talk, publication, award. title, description, category and date are required. category MUST be one of the listed values, spelled exactly ('openSource' is camelCase); use 'other' rather than inventing one. date is free text but write it as YYYY-MM or YYYY so entries sort sensibly. link is the single main URL (repo, live site, certificate); it does not carry images, attach those with portfolio_set_media after creating the entry. featured pins the entry to the top of the grid and to the user's public page, leave it off unless they ask.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1390,7 +1390,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Update portfolio item",
     },
-    "description": "Edit one portfolio entry, including pinning or unpinning it with featured. Needs an item_id from portfolio_list. Send ONLY the fields that change; every field sent REPLACES the stored value, and tech_stack replaces the whole array rather than appending — read the current list with portfolio_list and send the merged one. Uploaded media and typed links are untouched by this tool and can only be changed in the web app.",
+    "description": "Edit one portfolio entry, including pinning or unpinning it with featured. Needs an item_id from portfolio_list. Send ONLY the fields that change; every field sent REPLACES the stored value, and tech_stack replaces the whole array rather than appending, read the current list with portfolio_list and send the merged one. Uploaded media and typed links are untouched by this tool and can only be changed in the web app.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1478,7 +1478,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Delete portfolio item",
     },
-    "description": "Permanently delete one portfolio entry, including any media attached to it in the web app. There is no undo, so confirm with the user first — and use portfolio_update with featured false when all they want is to take it off their public page.",
+    "description": "Permanently delete one portfolio entry, including any media attached to it in the web app. There is no undo, so confirm with the user first, and use portfolio_update with featured false when all they want is to take it off their public page.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1510,7 +1510,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Attach media to portfolio entry",
     },
-    "description": "Attach images (or PDFs) from the user's Content Library to a portfolio entry, and set its thumbnail. This is the step that puts a picture on a project card: upload with files_upload_url + files_register first, then pass those file_ids here. The FIRST image becomes the thumbnail shown on the card and on the user's public page. It REPLACES whatever media the entry already had rather than adding to it, so pass the complete list you want — including any existing file_ids from files_list if you are adding to a set. Pass an empty list to strip the media and the thumbnail off entirely.",
+    "description": "Attach images (or PDFs) from the user's Content Library to a portfolio entry, and set its thumbnail. This is the step that puts a picture on a project card: upload with files_upload_url + files_register first, then pass those file_ids here. The FIRST image becomes the thumbnail shown on the card and on the user's public page. It REPLACES whatever media the entry already had rather than adding to it, so pass the complete list you want, including any existing file_ids from files_list if you are adding to a set. Pass an empty list to strip the media and the thumbnail off entirely.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1559,7 +1559,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Attach an image to a portfolio entry",
     },
-    "description": "Attach an image you have generated or the user has provided to one of their portfolio entries, and optionally make it that entry's thumbnail. Use this whenever the user wants a picture on a project — it takes the image directly, so there is no upload step to arrange. Pass usage='thumbnail' to put it on the card, 'gallery' to add it to the entry's images, or 'attachment' for a supporting file. It ADDS to whatever media the entry already has and never removes any, so it is safe to call more than once; use portfolio_set_media instead when the user wants to reorder or remove existing media. The image MUST be image/webp and at most 10MB — this app stores every image as WebP, so convert before attaching; a PNG or JPEG is refused.",
+    "description": "Attach an image you have generated or the user has provided to one of their portfolio entries, and optionally make it that entry's thumbnail. Use this whenever the user wants a picture on a project, it takes the image directly, so there is no upload step to arrange. Pass usage='thumbnail' to put it on the card, 'gallery' to add it to the entry's images, or 'attachment' for a supporting file. It ADDS to whatever media the entry already has and never removes any, so it is safe to call more than once; use portfolio_set_media instead when the user wants to reorder or remove existing media. The image MUST be image/webp and at most 10MB, this app stores every image as WebP, so convert before attaching; a PNG or JPEG is refused.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1632,7 +1632,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "Get branding page",
     },
-    "description": "Read the state of the user's public personal-brand page (careerpack.org/<slug>): whether it is published, its URL, headline, whether search engines may index it, which built-in template it falls back to, and whether the user has custom HTML (with its size). Call this FIRST before writing or replacing page HTML — it tells you whether you would be overwriting work. Set include_html: true to also get the current HTML back, which can be a few hundred KB, so only do that when you intend to edit it rather than rewrite it. Returns null if the user has not completed onboarding. Publishing is not possible from here: if the page is unpublished, tell the user to flip the switch on the Personal Branding page in the app.",
+    "description": "Read the state of the user's public personal-brand page (careerpack.org/<slug>): whether it is published, its URL, headline, whether search engines may index it, which built-in template it falls back to, and whether the user has custom HTML (with its size). Call this FIRST before writing or replacing page HTML, it tells you whether you would be overwriting work. Set include_html: true to also get the current HTML back, which can be a few hundred KB, so only do that when you intend to edit it rather than rewrite it. Returns null if the user has not completed onboarding. Publishing is not possible from here: if the page is unpublished, tell the user to flip the switch on the Personal Branding page in the app.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1661,7 +1661,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "Get branding data",
     },
-    "description": "Get the live data the public page renders from — identity, bio, skills, experience, education, certifications, languages, projects — TOGETHER with the marker contract that binds it to HTML. Call this before writing any page HTML with branding_set_html. The page is not a snapshot: markup written with data-cp markers keeps filling from the user's CV and portfolio as those change, so read the returned \`contract\` and use markers instead of pasting the values in as text. It also shows which sections are empty or switched off, so you do not design around data that will never appear.",
+    "description": "Get the live data the public page renders from, identity, bio, skills, experience, education, certifications, languages, projects, TOGETHER with the marker contract that binds it to HTML. Call this before writing any page HTML with branding_set_html. The page is not a snapshot: markup written with data-cp markers keeps filling from the user's CV and portfolio as those change, so read the returned \`contract\` and use markers instead of pasting the values in as text. It also shows which sections are empty or switched off, so you do not design around data that will never appear.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -1685,7 +1685,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List branding templates",
     },
-    "description": "List the built-in page templates, or fetch one's full HTML to use as a starting point. Call with no argument to see what exists; call with template_id to get the markup. Use 'starter' unless the user asks for one of the others by name — it is ~19 KB and demonstrates every marker, while template-v1/v2/v3 are 67-81 KB design-heavy pages that will fill a large part of your context. This is also the fastest way to see a working example of the marker contract before calling branding_set_html.",
+    "description": "List the built-in page templates, or fetch one's full HTML to use as a starting point. Call with no argument to see what exists; call with template_id to get the markup. Use 'starter' unless the user asks for one of the others by name, it is ~19 KB and demonstrates every marker, while template-v1/v2/v3 are 67-81 KB design-heavy pages that will fill a large part of your context. This is also the fastest way to see a working example of the marker contract before calling branding_set_html.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1714,7 +1714,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Set branding page HTML",
     },
-    "description": "Replace the HTML of the user's public page with a complete document you wrote. This REPLACES the whole page — there is no partial edit, so read branding_get with include_html when you mean to change one part. Call branding_data first and write data-cp markers, not literal values, or the page freezes at today's CV. Max 250,000 characters, inline the CSS, omit author scripts, inline event handlers, iframes and forms (only application hydration and navigation scripts run), one document from <!doctype html> to </html>. It cannot publish a page: an unpublished one stays private until the user turns it on in the app. But if the page is ALREADY published this replaces what visitors see within about a minute, and there is no version history — so on a live page (the result tells you, and branding_get says so up front) confirm with the user before overwriting.",
+    "description": "Replace the HTML of the user's public page with a complete document you wrote. This REPLACES the whole page, there is no partial edit, so read branding_get with include_html when you mean to change one part. Call branding_data first and write data-cp markers, not literal values, or the page freezes at today's CV. Max 250,000 characters, inline the CSS, omit author scripts, inline event handlers, iframes and forms (only application hydration and navigation scripts run), one document from <!doctype html> to </html>. It cannot publish a page: an unpublished one stays private until the user turns it on in the app. But if the page is ALREADY published this replaces what visitors see within about a minute, and there is no version history, so on a live page (the result tells you, and branding_get says so up front) confirm with the user before overwriting.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1746,7 +1746,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Delete branding page HTML",
     },
-    "description": "Delete the user's custom page HTML so the public page falls back to the built-in template they picked. Use when they want to start over or say the custom page is broken. There is no undo and no version history — the HTML is gone. Ask before calling it if you are the one who wrote that HTML in this conversation.",
+    "description": "Delete the user's custom page HTML so the public page falls back to the built-in template they picked. Use when they want to start over or say the custom page is broken. There is no undo and no version history, the HTML is gone. Ask before calling it if you are the one who wrote that HTML in this conversation.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -1770,7 +1770,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List interview sessions",
     },
-    "description": "List the user's mock interview sessions, newest first: role, type, difficulty, how many questions were answered, the overall score, and when the session started and finished. USE THIS FIRST for any question about interview practice ('how am I doing', 'what did I score last time') and to get an interview_id for the other mock_interview_* tools. Returns a summary only — call mock_interview_get for the questions and answers of one session.",
+    "description": "List the user's mock interview sessions, newest first: role, type, difficulty, how many questions were answered, the overall score, and when the session started and finished. USE THIS FIRST for any question about interview practice ('how am I doing', 'what did I score last time') and to get an interview_id for the other mock_interview_* tools. Returns a summary only, call mock_interview_get for the questions and answers of one session.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1799,7 +1799,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "Get interview session",
     },
-    "description": "Read one practice session in full: every question with the answer the user gave, the feedback it got and its score, plus the closing feedback. Use it before commenting on how someone answered, so the critique is about what they actually said. Each question carries a \`number\` — that is what mock_interview_answer takes. Returns null if no session with that id belongs to the user.",
+    "description": "Read one practice session in full: every question with the answer the user gave, the feedback it got and its score, plus the closing feedback. Use it before commenting on how someone answered, so the critique is about what they actually said. Each question carries a \`number\`, that is what mock_interview_answer takes. Returns null if no session with that id belongs to the user.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1831,7 +1831,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Start interview session",
     },
-    "description": "Open a practice session with the questions YOU wrote, then ask them one at a time in the conversation. Call this before asking the first question, not after the interview — the session is saved as you go, so a chat that ends early still leaves the user their answers. Write the questions in the language the user is speaking (usually Indonesian) and tailor them to the role. Returns interview_id and question_count; questions are then addressed by position, 1..question_count. Do not use this to record a session that already happened elsewhere.",
+    "description": "Open a practice session with the questions YOU wrote, then ask them one at a time in the conversation. Call this before asking the first question, not after the interview, the session is saved as you go, so a chat that ends early still leaves the user their answers. Write the questions in the language the user is speaking (usually Indonesian) and tailor them to the role. Returns interview_id and question_count; questions are then addressed by position, 1..question_count. Do not use this to record a session that already happened elsewhere.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1908,7 +1908,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Record interview answer",
     },
-    "description": "Save the user's answer to one question of an open session, together with your critique of it. Call this right after they answer, before you ask the next question — that way the feedback is on record even if the conversation stops. question_number is the 1-based position from mock_interview_start or mock_interview_get. score is 0-100 for THIS answer (the app shows it per question); omit it if you are not scoring. Calling it again for the same number overwrites that answer.",
+    "description": "Save the user's answer to one question of an open session, together with your critique of it. Call this right after they answer, before you ask the next question, that way the feedback is on record even if the conversation stops. question_number is the 1-based position from mock_interview_start or mock_interview_get. score is 0-100 for THIS answer (the app shows it per question); omit it if you are not scoring. Calling it again for the same number overwrites that answer.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -1917,7 +1917,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
           "type": "string",
         },
         "feedback": {
-          "description": "Your critique of this answer — what worked, what to fix. Same language as the answer. Max 5000 characters.",
+          "description": "Your critique of this answer, what worked, what to fix. Same language as the answer. Max 5000 characters.",
           "type": "string",
         },
         "interview_id": {
@@ -1958,7 +1958,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Finish interview session",
     },
-    "description": "Close a session with an overall 0-100 score and a summary of how the user did. interview_id is the one mock_interview_start returned. Call it once, after the last answer is saved — this is what makes the session count as completed in the dashboard's average-score and practice-time stats. The elapsed time is measured from when the session was opened, so do not try to supply it. Write the summary in the language the interview was held in.",
+    "description": "Close a session with an overall 0-100 score and a summary of how the user did. interview_id is the one mock_interview_start returned. Call it once, after the last answer is saved, this is what makes the session count as completed in the dashboard's average-score and practice-time stats. The elapsed time is measured from when the session was opened, so do not try to supply it. Write the summary in the language the interview was held in.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2032,7 +2032,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List budget lines",
     },
-    "description": "List the user's monthly budget lines — every expense and savings envelope with its amount — plus the totals for each kind. USE THIS FIRST for any money question ('how much do I spend a month', 'can I afford X') and to get the budget_id the other budget_* tools need. Amounts are monthly and in Indonesian rupiah.",
+    "description": "List the user's monthly budget lines, every expense and savings envelope with its amount, plus the totals for each kind. USE THIS FIRST for any money question ('how much do I spend a month', 'can I afford X') and to get the budget_id the other budget_* tools need. Amounts are monthly and in Indonesian rupiah.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -2056,7 +2056,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Add budget line",
     },
-    "description": "Add one monthly budget line, e.g. the user says 'tambah cicilan motor 800rb'. Read budget_list first and update the existing line instead if one already covers this — duplicates quietly double the totals the user plans against. value is a whole number of rupiah per MONTH (800rb → 800000, 1,2jt → 1200000); convert any 'per year' or 'per week' figure yourself. kind splits the two totals: money going out is 'expense', money set aside is 'savings'.",
+    "description": "Add one monthly budget line, e.g. the user says 'tambah cicilan motor 800rb'. Read budget_list first and update the existing line instead if one already covers this, duplicates quietly double the totals the user plans against. value is a whole number of rupiah per MONTH (800rb → 800000, 1,2jt → 1200000); convert any 'per year' or 'per week' figure yourself. kind splits the two totals: money going out is 'expense', money set aside is 'savings'.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2128,7 +2128,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Update budget line",
     },
-    "description": "Change one existing budget line — the tool for 'naikkan cicilan jadi 1jt' or 'ganti label X jadi Y'. Send only the fields that change; anything omitted is left alone. value replaces the old amount, it is not added to it. Needs a budget_id from budget_list.",
+    "description": "Change one existing budget line, the tool for 'naikkan cicilan jadi 1jt' or 'ganti label X jadi Y'. Send only the fields that change; anything omitted is left alone. value replaces the old amount, it is not added to it. Needs a budget_id from budget_list.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2202,7 +2202,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Delete budget line",
     },
-    "description": "Permanently remove one budget line. There is no undo. When a cost has merely gone down, use budget_update instead — deleting it loses the record that the user was ever tracking it.",
+    "description": "Permanently remove one budget line. There is no undo. When a cost has merely gone down, use budget_update instead, deleting it loses the record that the user was ever tracking it.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2234,7 +2234,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "Get financial plan",
     },
-    "description": "Read the user's relocation / salary plan: target salary and location, monthly expense breakdown, one-off relocation costs, the timeline in months, and the readiness score the app computed from all of it (0-100, where 100 means the money can be saved inside the timeline). Use it for 'am I financially ready to move' or 'what is my target salary'. Returns null when the user has not filled the calculator in — say so rather than guessing, and point them at the Kalkulator Keuangan page. There is no tool to write this; only the app's own calculator can.",
+    "description": "Read the user's relocation / salary plan: target salary and location, monthly expense breakdown, one-off relocation costs, the timeline in months, and the readiness score the app computed from all of it (0-100, where 100 means the money can be saved inside the timeline). Use it for 'am I financially ready to move' or 'what is my target salary'. Returns null when the user has not filled the calculator in, say so rather than guessing, and point them at the Kalkulator Keuangan page. There is no tool to write this; only the app's own calculator can.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -2282,7 +2282,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Create career goal",
     },
-    "description": "Create a career goal with a target date and the milestones that make it up. Break the goal into concrete, checkable steps — milestones are how progress is measured, and a goal with none stays at 0% forever. Write title, description and milestones in the language the user is speaking (usually Indonesian). Progress and status are derived from the milestones, so do not try to set them.",
+    "description": "Create a career goal with a target date and the milestones that make it up. Break the goal into concrete, checkable steps, milestones are how progress is measured, and a goal with none stays at 0% forever. Write title, description and milestones in the language the user is speaking (usually Indonesian). Progress and status are derived from the milestones, so do not try to set them.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2379,7 +2379,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Delete career goal",
     },
-    "description": "Permanently delete one goal and all of its milestones. goal_id comes from goals_list. There is no undo. A goal the user has given up on is usually better left in place — the record of what was attempted is the point — so only call this when they ask for that specific goal to be removed.",
+    "description": "Permanently delete one goal and all of its milestones. goal_id comes from goals_list. There is no undo. A goal the user has given up on is usually better left in place, the record of what was attempted is the point, so only call this when they ask for that specific goal to be removed.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2411,7 +2411,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "Get profile",
     },
-    "description": "Read the user's career profile: full name, location, the role they are targeting, experience level, bio, skills, interests, preferred industries, their LinkedIn and portfolio links, whether their public CareerPack page is live (and its URL), and whether they get the weekly job digest. USE THIS FIRST before giving any career advice, writing anything in their voice, or judging whether a job suits them — it is the cheapest way to stop guessing. Returns null if they have not completed onboarding.",
+    "description": "Read the user's career profile: full name, location, the role they are targeting, experience level, bio, skills, interests, preferred industries, their LinkedIn and portfolio links, whether their public CareerPack page is live (and its URL), and whether they get the weekly job digest. USE THIS FIRST before giving any career advice, writing anything in their voice, or judging whether a job suits them, it is the cheapest way to stop guessing. Returns null if they have not completed onboarding.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -2435,7 +2435,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Update profile",
     },
-    "description": "Update the career profile. Send only the fields that change; anything omitted is left alone. Every field REPLACES the stored value rather than merging — to add one skill, read profile_get and send the whole list back with the new entry, or the others are lost. target_role and skills are what the job matcher scores against, so keeping them current is what makes its recommendations useful. Write bio in the user's own language (usually Indonesian). Fails if the user has not completed onboarding yet — send them to the app for that.",
+    "description": "Update the career profile. Send only the fields that change; anything omitted is left alone. Every field REPLACES the stored value rather than merging, to add one skill, read profile_get and send the whole list back with the new entry, or the others are lost. target_role and skills are what the job matcher scores against, so keeping them current is what makes its recommendations useful. Write bio in the user's own language (usually Indonesian). Fails if the user has not completed onboarding yet, send them to the app for that.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2444,7 +2444,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
           "type": "string",
         },
         "experience_level": {
-          "description": "One of junior, mid-level, senior, lead — the matcher compares this against a listing's seniority.",
+          "description": "One of junior, mid-level, senior, lead, the matcher compares this against a listing's seniority.",
           "type": "string",
         },
         "full_name": {
@@ -2494,7 +2494,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List job listings",
     },
-    "description": "Browse job listings: title, company, location, work mode, seniority, salary range, required skills and a 300-character description preview. The feed is shared by every CareerPack user (imported from RemoteOK and WeWorkRemotely, plus listings people paste in) — set mine=true to see only the ones THIS user saved. Use it to answer 'what is out there' and to get the job_id matcher_scan_ats needs. The preview is truncated; the ATS scan reads the full text server-side, so there is no need to fetch more.",
+    "description": "Browse job listings: title, company, location, work mode, seniority, salary range, required skills and a 300-character description preview. The feed is shared by every CareerPack user (imported from RemoteOK and WeWorkRemotely, plus listings people paste in), set mine=true to see only the ones THIS user saved. Use it to answer 'what is out there' and to get the job_id matcher_scan_ats needs. The preview is truncated; the ATS scan reads the full text server-side, so there is no need to fetch more.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2536,7 +2536,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Save job listing",
     },
-    "description": "Save a job the user found elsewhere, so it can be scanned against their CV and kept alongside the rest. YOU do the parsing: read the posting the user pasted and fill these fields in — there is no AI parser behind this tool and none is needed. Keep \`description\` as the substantive requirements text, at least 40 characters, because that is what the ATS scan scores against; a one-line summary produces a meaningless score. The listing is marked as the user's own and appears under mine=true.",
+    "description": "Save a job the user found elsewhere, so it can be scanned against their CV and kept alongside the rest. YOU do the parsing: read the posting the user pasted and fill these fields in, there is no AI parser behind this tool and none is needed. Keep \`description\` as the substantive requirements text, at least 40 characters, because that is what the ATS scan scores against; a one-line summary produces a meaningless score. The listing is marked as the user's own and appears under mine=true.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2565,7 +2565,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
           "type": "string",
         },
         "description": {
-          "description": "The requirements and responsibilities, 40-8000 characters. This is what the ATS scan reads — keep the real wording.",
+          "description": "The requirements and responsibilities, 40-8000 characters. This is what the ATS scan reads, keep the real wording.",
           "type": "string",
         },
         "employment_type": {
@@ -2651,7 +2651,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Run ATS scan",
     },
-    "description": "Score one of the user's CVs against one job description the way an applicant tracking system would, and save the result. Give it a cv_id (from cv_list) plus EITHER a job_id from matcher_list_jobs OR the description text in jd_text — not both; job_id is preferred because the stored listing is the full posting. Returns the score and grade; call matcher_get_scan afterwards for the keyword-by-keyword breakdown. THIS ONE COSTS: it runs a server-side AI call against a shared budget, so use it when the user asks how well they match a specific job, not to survey a list of them. If it comes back saying the limit is reached, tell the user what it said — the wait is real and retrying immediately just fails again.",
+    "description": "Score one of the user's CVs against one job description the way an applicant tracking system would, and save the result. Give it a cv_id (from cv_list) plus EITHER a job_id from matcher_list_jobs OR the description text in jd_text, not both; job_id is preferred because the stored listing is the full posting. Returns the score and grade; call matcher_get_scan afterwards for the keyword-by-keyword breakdown. THIS ONE COSTS: it runs a server-side AI call against a shared budget, so use it when the user asks how well they match a specific job, not to survey a list of them. If it comes back saying the limit is reached, tell the user what it said, the wait is real and retrying immediately just fails again.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2699,7 +2699,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List ATS scans",
     },
-    "description": "List past ATS scans, newest first: which CV was scanned against which job, the score and grade, and when. Use it for 'what did I score' or to track whether CV edits are helping, and to get the scan_id for matcher_get_scan. Reading history is free — prefer it over re-running matcher_scan_ats on a job that was already scanned.",
+    "description": "List past ATS scans, newest first: which CV was scanned against which job, the score and grade, and when. Use it for 'what did I score' or to track whether CV edits are helping, and to get the scan_id for matcher_get_scan. Reading history is free, prefer it over re-running matcher_scan_ats on a job that was already scanned.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2728,7 +2728,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "Get ATS scan",
     },
-    "description": "Read one ATS scan in full — scan_id comes from matcher_list_scans, or from what matcher_scan_ats just returned: the five sub-scores (keyword coverage, hard skills, experience fit, section completeness, parseability), which keywords were matched and which are missing, formatting problems, and the recommendations. This is what turns a bare number into advice — use it whenever the user asks why a score is what it is or how to raise it. Costs nothing; the AI work was done when the scan ran. Returns null if no scan with that id belongs to the user.",
+    "description": "Read one ATS scan in full, scan_id comes from matcher_list_scans, or from what matcher_scan_ats just returned: the five sub-scores (keyword coverage, hard skills, experience fit, section completeness, parseability), which keywords were matched and which are missing, formatting problems, and the recommendations. This is what turns a bare number into advice, use it whenever the user asks why a score is what it is or how to raise it. Costs nothing; the AI work was done when the scan ran. Returns null if no scan with that id belongs to the user.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2760,7 +2760,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List library files",
     },
-    "description": "List every file the user has uploaded to their Content Library: name, MIME type, size in bytes, their tags and note, and when it was added — newest first. Use it to answer 'what have I uploaded' or to find the file_id the other files_* tools need. The CONTENTS are not readable through MCP and neither is a download link, so answer from the name, type and note only; if the user wants what is inside a PDF, ask them to paste it.",
+    "description": "List every file the user has uploaded to their Content Library: name, MIME type, size in bytes, their tags and note, and when it was added, newest first. Use it to answer 'what have I uploaded' or to find the file_id the other files_* tools need. The CONTENTS are not readable through MCP and neither is a download link, so answer from the name, type and note only; if the user wants what is inside a PDF, ask them to paste it.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -2784,7 +2784,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Update file metadata",
     },
-    "description": "Rename a library file or change its tags and note — the tool for tidying up ('tag this one as portfolio', 'rename it to CV 2026'). Send only what changes. tags REPLACE the existing list rather than being added to it, so read files_list first and send the full set; they are lowercased and de-duplicated, up to 20 of 30 characters. Send an empty string as note to clear it. This only touches labels; the file itself is untouched.",
+    "description": "Rename a library file or change its tags and note, the tool for tidying up ('tag this one as portfolio', 'rename it to CV 2026'). Send only what changes. tags REPLACE the existing list rather than being added to it, so read files_list first and send the full set; they are lowercased and de-duplicated, up to 20 of 30 characters. Send an empty string as note to clear it. This only touches labels; the file itself is untouched.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2831,7 +2831,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Delete file",
     },
-    "description": "Permanently delete one file — both the library entry and the stored bytes. file_id comes from files_list. This cannot be undone and the file cannot be re-created from anything CareerPack still holds; only call it when the user names that file and asks for it gone. It refuses, naming what it found, if the file is still used as a CV or profile photo, in a portfolio item, or as proof attached to a CV claim, because deleting it there would leave something broken the user cannot fix from here. Detaching it in the app first is the way through.",
+    "description": "Permanently delete one file, both the library entry and the stored bytes. file_id comes from files_list. This cannot be undone and the file cannot be re-created from anything CareerPack still holds; only call it when the user names that file and asks for it gone. It refuses, naming what it found, if the file is still used as a CV or profile photo, in a portfolio item, or as proof attached to a CV claim, because deleting it there would leave something broken the user cannot fix from here. Detaching it in the app first is the way through.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2863,7 +2863,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Get upload URL",
     },
-    "description": "Step 1 of 2 for putting a NEW file in the Content Library. Returns a one-shot upload_url; PUT the raw bytes to it with the file's Content-Type, read the storage_id out of the JSON response, then call files_register with that storage_id to make it a library entry. Nothing is saved until you call files_register — an upload_url you never use leaves no trace. Images MUST be image/webp and at most 10 MB; documents MUST be application/pdf and at most 50 MB. Those are the same limits the app enforces, so converting a PNG or JPEG to WebP first is on you.",
+    "description": "Step 1 of 2 for putting a NEW file in the Content Library. Returns a one-shot upload_url; PUT the raw bytes to it with the file's Content-Type, read the storage_id out of the JSON response, then call files_register with that storage_id to make it a library entry. Nothing is saved until you call files_register, an upload_url you never use leaves no trace. Images MUST be image/webp and at most 10 MB; documents MUST be application/pdf and at most 50 MB. Those are the same limits the app enforces, so converting a PNG or JPEG to WebP first is on you.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {},
@@ -2887,7 +2887,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Register uploaded file",
     },
-    "description": "Step 2 of 2: turn bytes you already PUT to a files_upload_url into a Content Library entry the user can see and reuse. storage_id is the value the upload response returned. file_name is what the user will see in their library — give it a real name, not 'upload.webp'. file_type must match what you uploaded (image/webp or application/pdf) and file_size is the byte count. Refuses if the blob was never uploaded, so call it after the PUT succeeds, not before.",
+    "description": "Step 2 of 2: turn bytes you already PUT to a files_upload_url into a Content Library entry the user can see and reuse. storage_id is the value the upload response returned. file_name is what the user will see in their library, give it a real name, not 'upload.webp'. file_type must match what you uploaded (image/webp or application/pdf) and file_size is the byte count. Refuses if the blob was never uploaded, so call it after the PUT succeeds, not before.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2934,7 +2934,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "Get temporary file link",
     },
-    "description": "Get a temporary link to the actual contents of one library file, so you can look at an image or hand the user a preview. The link EXPIRES ONE HOUR after it is issued and only works for this user's own files — treat it as short-lived, do not store it, and mint a fresh one rather than reusing an old one. Ask for it only when you genuinely need to see the file; the name, type and note from files_list answer most questions on their own.",
+    "description": "Get a temporary link to the actual contents of one library file, so you can look at an image or hand the user a preview. The link EXPIRES ONE HOUR after it is issued and only works for this user's own files, treat it as short-lived, do not store it, and mint a fresh one rather than reusing an old one. Ask for it only when you genuinely need to see the file; the name, type and note from files_list answer most questions on their own.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2966,7 +2966,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": true,
       "title": "List notifications",
     },
-    "description": "List the user's notifications, newest first: type, title, message, whether it has been read, and when it arrived. Use it for 'what did I miss' or 'anything new', and to get the notification_id the other notifications_* tools need. Set unread_only to answer 'what have I not seen yet' — that filter is applied in the index, so it really does return the newest UNREAD ones rather than the unread few among the newest.",
+    "description": "List the user's notifications, newest first: type, title, message, whether it has been read, and when it arrived. Use it for 'what did I miss' or 'anything new', and to get the notification_id the other notifications_* tools need. Set unread_only to answer 'what have I not seen yet', that filter is applied in the index, so it really does return the newest UNREAD ones rather than the unread few among the newest.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -2999,7 +2999,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Mark notification read",
     },
-    "description": "Mark one notification as read. notification_id comes from notifications_list. Use it after telling the user what a specific notification said, so the app's badge matches what they actually know about. Marking read only changes the badge — the notification stays in the inbox and can still be listed.",
+    "description": "Mark one notification as read. notification_id comes from notifications_list. Use it after telling the user what a specific notification said, so the app's badge matches what they actually know about. Marking read only changes the badge, the notification stays in the inbox and can still be listed.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {
@@ -3055,7 +3055,7 @@ exports[`tools/list snapshot > matches the committed contract 1`] = `
       "readOnlyHint": false,
       "title": "Delete notification",
     },
-    "description": "Permanently delete one notification. There is no undo. To clear the unread badge use notifications_mark_read instead — that keeps the message where the user can find it again.",
+    "description": "Permanently delete one notification. There is no undo. To clear the unread badge use notifications_mark_read instead, that keeps the message where the user can find it again.",
     "inputSchema": {
       "additionalProperties": false,
       "properties": {

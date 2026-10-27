@@ -37,9 +37,7 @@ export const DEMO_PROFILE = {
   interests: ["Web Development", "Product Design", "Open Source"],
 };
 
-// ---------------------------------------------------------------------
 // CV
-// ---------------------------------------------------------------------
 
 export const DEMO_CV = {
   title: "CV - Frontend Developer",
@@ -69,13 +67,13 @@ export const DEMO_CV = {
       achievements: [
         "Menurunkan Time-to-Interactive dashboard penjual 30% via code-splitting + lazy loading",
         "Membangun component library bersama (12 komponen) dipakai 4 tim internal",
-        "Mengintegrasikan a11y testing ke CI — menemukan + fix 23 issue WCAG sebelum production",
+        "Mengintegrasikan a11y testing ke CI, menemukan + fix 23 issue WCAG sebelum production",
       ],
     },
     {
       id: "exp-2",
       company: "Gojek (Internal Hackathon)",
-      position: "Frontend — Juara 2 kategori Inklusi Digital",
+      position: "Frontend, Juara 2 kategori Inklusi Digital",
       startDate: "2023-08",
       endDate: "2023-08",
       current: false,
@@ -158,7 +156,7 @@ export const DEMO_CV = {
       id: "p-1",
       name: "CareerPack Clone",
       description:
-        "Replika fitur pencari kerja — CV builder + roadmap + document checklist. Untuk belajar Next.js 15 + Convex.",
+        "Replika fitur pencari kerja, CV builder + roadmap + document checklist. Untuk belajar Next.js 15 + Convex.",
       technologies: ["Next.js", "Convex", "TypeScript", "Tailwind"],
       link: "https://github.com/rizky-demo/careerpack-clone",
     },
@@ -181,9 +179,7 @@ export const DEMO_CV = {
   ],
 };
 
-// ---------------------------------------------------------------------
 // Applications (job tracker)
-// ---------------------------------------------------------------------
 
 export interface DemoApplicationSeed {
   id: string;
@@ -234,7 +230,7 @@ export const DEMO_APPLICATIONS: ReadonlyArray<DemoApplicationSeed> = [
     position: "Web Engineer",
     status: "rejected",
     daysAgo: 21,
-    notes: "Rejected post-coding test — lemah di algoritma graf. Plan: latihan LeetCode 30 hari.",
+    notes: "Rejected post-coding test, lemah di algoritma graf. Plan: latihan LeetCode 30 hari.",
   },
   {
     id: "app-6",
@@ -261,9 +257,7 @@ export const DEMO_APPLICATIONS: ReadonlyArray<DemoApplicationSeed> = [
   },
 ];
 
-// ---------------------------------------------------------------------
 // Portfolio
-// ---------------------------------------------------------------------
 
 export interface DemoPortfolioSeed {
   id: string;
@@ -286,7 +280,7 @@ export const DEMO_PORTFOLIO: ReadonlyArray<DemoPortfolioSeed> = [
     id: "pf-1",
     title: "CareerPack Clone",
     description:
-      "Replika fitur pencari kerja — CV builder + roadmap + document checklist. 200+ commits, Lighthouse 95+.",
+      "Replika fitur pencari kerja, CV builder + roadmap + document checklist. 200+ commits, Lighthouse 95+.",
     category: "project",
     link: "https://github.com/rizky-demo/careerpack-clone",
     techStack: ["Next.js", "Convex", "TypeScript", "Tailwind"],
@@ -336,7 +330,7 @@ export const DEMO_PORTFOLIO: ReadonlyArray<DemoPortfolioSeed> = [
   {
     id: "pf-5",
     title: "Introduction to Web Accessibility",
-    description: "Course W3C/edX — WCAG 2.1 AA fundamentals + screen reader testing.",
+    description: "Course W3C/edX, WCAG 2.1 AA fundamentals + screen reader testing.",
     category: "certification",
     link: "https://www.edx.org/cert/rizky-demo",
     techStack: [],
@@ -347,9 +341,7 @@ export const DEMO_PORTFOLIO: ReadonlyArray<DemoPortfolioSeed> = [
   },
 ];
 
-// ---------------------------------------------------------------------
 // Contacts (Networking)
-// ---------------------------------------------------------------------
 
 export interface DemoContactSeed {
   id: string;
@@ -367,9 +359,7 @@ export interface DemoContactSeed {
   favorite: boolean;
 }
 
-// ---------------------------------------------------------------------
 // Calendar / Agenda
-// ---------------------------------------------------------------------
 
 export type DemoAgendaType =
   | "interview"
@@ -396,7 +386,7 @@ export interface DemoAgendaSeed {
 export const DEMO_AGENDA: ReadonlyArray<DemoAgendaSeed> = [
   {
     id: "ag-1",
-    title: "Final Interview — Tokopedia",
+    title: "Final Interview, Tokopedia",
     dateOffsetDays: 3,
     time: "10:00",
     location: "Google Meet",
@@ -405,7 +395,7 @@ export const DEMO_AGENDA: ReadonlyArray<DemoAgendaSeed> = [
   },
   {
     id: "ag-2",
-    title: "Follow-up Recruiter — Gojek",
+    title: "Follow-up Recruiter, Gojek",
     dateOffsetDays: 1,
     time: "14:00",
     location: "WhatsApp",
@@ -414,7 +404,7 @@ export const DEMO_AGENDA: ReadonlyArray<DemoAgendaSeed> = [
   },
   {
     id: "ag-3",
-    title: "Deadline Take-home — Kitabisa",
+    title: "Deadline Take-home, Kitabisa",
     dateOffsetDays: 5,
     time: "23:59",
     location: "GitHub PR",
@@ -423,7 +413,7 @@ export const DEMO_AGENDA: ReadonlyArray<DemoAgendaSeed> = [
   },
   {
     id: "ag-4",
-    title: "Coffee chat — Budi (mentor)",
+    title: "Coffee chat, Budi (mentor)",
     dateOffsetDays: 7,
     time: "09:30",
     location: "Anomali Coffee Setiabudi",
@@ -432,7 +422,7 @@ export const DEMO_AGENDA: ReadonlyArray<DemoAgendaSeed> = [
   },
   {
     id: "ag-5",
-    title: "Deadline Offer — Blibli",
+    title: "Deadline Offer, Blibli",
     dateOffsetDays: 10,
     time: "17:00",
     location: "Email HR",
@@ -441,9 +431,7 @@ export const DEMO_AGENDA: ReadonlyArray<DemoAgendaSeed> = [
   },
 ];
 
-// ---------------------------------------------------------------------
 // Notifications
-// ---------------------------------------------------------------------
 
 export type DemoNotificationType =
   | "deadline"
@@ -486,7 +474,7 @@ export const DEMO_NOTIFICATIONS: ReadonlyArray<DemoNotificationSeed> = [
     id: "n-3",
     type: "application",
     title: "Status Shopee diperbarui",
-    message: "HR membuka aplikasi Anda — biasanya screening dalam 3 hari kerja.",
+    message: "HR membuka aplikasi Anda, biasanya screening dalam 3 hari kerja.",
     read: false,
     hoursAgo: 18,
   },
@@ -509,10 +497,8 @@ export const DEMO_NOTIFICATIONS: ReadonlyArray<DemoNotificationSeed> = [
   },
 ];
 
-// ---------------------------------------------------------------------
 // Document checklist progress (frontend template lives in
 // shared/data/indonesianData.ts — we only persist completion + notes)
-// ---------------------------------------------------------------------
 
 export interface DemoChecklistEntry {
   /** Matches an item id from `indonesianDocumentChecklist`. */
@@ -532,13 +518,11 @@ export const DEMO_CHECKLIST_PROGRESS: ReadonlyArray<DemoChecklistEntry> = [
   { id: "doc-3", completed: true, notes: "Sudah scan + legalisir." }, // Ijazah & Transkrip
   { id: "doc-4", completed: true, notes: "Diperbarui Maret. Berlaku 6 bulan.", expiryDate: "2026-09-01" }, // SKCK
   { id: "doc-10", completed: false }, // Paspor
-  { id: "doc-11", completed: true, notes: "IELTS 7.0 — masih berlaku 1 tahun." }, // IELTS/TOEFL
+  { id: "doc-11", completed: true, notes: "IELTS 7.0, masih berlaku 1 tahun." }, // IELTS/TOEFL
   { id: "doc-15", completed: false, notes: "Tarik 3 bulan terakhir BCA." }, // Rekening koran
 ];
 
-// ---------------------------------------------------------------------
 // Personal branding (public profile)
-// ---------------------------------------------------------------------
 
 export interface DemoPBSeed {
   enabled: boolean;
@@ -620,7 +604,7 @@ export const DEMO_CONTACTS: ReadonlyArray<DemoContactSeed> = [
     position: "Senior Frontend Engineer",
     email: "budi.s@gojek.com",
     linkedinUrl: "https://linkedin.com/in/budi-santoso",
-    notes: "Mentor career — diskusi roadmap setiap akhir bulan.",
+    notes: "Mentor career, diskusi roadmap setiap akhir bulan.",
     avatarEmoji: "🧑‍🏫",
     avatarHue: "from-sky-400 to-sky-600",
     lastInteractionDays: 14,

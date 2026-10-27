@@ -54,9 +54,7 @@ export const getATSScansByCV = query({
   },
 });
 
-// ---------------------------------------------------------------------------
 // Internal helpers — used by cv/actions.ts (cover letter generator).
-// ---------------------------------------------------------------------------
 
 export const _getOwnedCV = internalQuery({
   args: { cvId: v.id("cvs"), userId: v.id("users") },

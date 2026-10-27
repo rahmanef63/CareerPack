@@ -11,7 +11,7 @@ describe("validateRewrite", () => {
     expect(r.violations).toEqual([]);
   });
 
-  it("preserves numeric tokens — accepts when all numbers carried through", () => {
+  it("preserves numeric tokens, accepts when all numbers carried through", () => {
     const r = validateRewrite(
       "Mengurangi response time API dari 800ms ke 120ms (-85%)",
       "Memangkas latensi API dari 800ms ke 120ms, turun -85%",

@@ -75,7 +75,7 @@ export function useCVHandlers(
   // whatever the user has already typed elsewhere on the form.
   const aiSuggestSummary = async () => {
     if (cvData.profile.summary.trim()) {
-      notify.info('Ringkasan sudah terisi — kosongkan dulu untuk memakai saran');
+      notify.info('Ringkasan sudah terisi, kosongkan dulu untuk memakai saran');
       return;
     }
     if (isSuggestingSummary) return;
@@ -105,7 +105,7 @@ export function useCVHandlers(
   const aiSuggestExperienceDesc = async (id: string) => {
     const exp = cvData.experience.find(e => e.id === id);
     if (exp?.description.trim()) {
-      notify.info('Deskripsi sudah terisi — kosongkan dulu untuk memakai saran');
+      notify.info('Deskripsi sudah terisi, kosongkan dulu untuk memakai saran');
       return;
     }
     if (!exp?.position.trim()) {

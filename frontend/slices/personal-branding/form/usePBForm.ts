@@ -225,7 +225,7 @@ export function usePBForm(): PBForm {
     setState(seeded);
   }, [data, isDemo, isAuthenticated, demoPB.state]);
 
-  // ---- custom page HTML ------------------------------------------------
+  // custom page HTML
   // `html` is the one field this form does NOT own outright: an AI host can
   // write it over MCP (branding_set_html) while the editor sits open. The
   // autosave loop fires every 1.5s off a whole-state snapshot, so without
@@ -344,7 +344,7 @@ export function usePBForm(): PBForm {
         if (!opts.silent) {
           notify.success(
             finalEnabled
-              ? `Tersimpan — careerpack.org/${slugTrimmed} update dalam beberapa detik (cache ISR ~60s).`
+              ? `Tersimpan, careerpack.org/${slugTrimmed} update dalam beberapa detik (cache ISR ~60s).`
               : "Tersimpan sebagai draft (belum publik)",
           );
         }
@@ -359,9 +359,7 @@ export function usePBForm(): PBForm {
     [state, saving, slugValidation, slugTrimmed, update, isDemo, demoPB],
   );
 
-  // ----------------------------------------------------------------
-  // Auto-save loop
-  // ----------------------------------------------------------------
+// Auto-save loop
   // Debounces 1500ms after the last edit, then silently calls submit.
   // Skipped in demo mode (no backend) and when the slug isn't valid
   // yet (would just throw and toast). The first effect run after

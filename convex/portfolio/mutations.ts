@@ -331,7 +331,6 @@ export const togglePortfolioBrandingShow = mutation({
   },
 });
 
-// ---------------------------------------------------------------------------
 // MCP (convex/mcp/tools/portfolio.ts). These duplicate the guards above rather
 // than reuse them because an MCP request carries no @convex-dev/auth session:
 // `requireUser` throws and `requireOwnedDoc` calls it, so identity arrives as
@@ -341,7 +340,6 @@ export const togglePortfolioBrandingShow = mutation({
 // Text fields only — media and typed links need a file picker and an owned
 // storage id, neither of which an MCP client has. `assertOwnedStorages` is
 // therefore never reachable from here, and no storage id is ever accepted.
-// ---------------------------------------------------------------------------
 
 /** Throws the same "not found" the UI shows for a deleted row — a distinct
  *  "forbidden" would confirm to a guesser which ids exist. */

@@ -14,7 +14,7 @@ function maskKey(key: string): string {
   return `${key.slice(0, 4)}${"•".repeat(Math.max(4, key.length - 8))}${key.slice(-4)}`;
 }
 
-// ----- AI Quota -----
+// AI Quota
 
 /**
  * Current user's remaining AI quota — minute + daily buckets.
@@ -74,7 +74,7 @@ export const getMyQuota = query({
   },
 });
 
-// ----- AI Settings -----
+// AI Settings
 
 export const listAIProviders = query({
   args: {},
@@ -137,7 +137,7 @@ export const _getAISettingsForUser = internalQuery({
   },
 });
 
-// ----- Global (admin-managed) AI settings -----
+// Global (admin-managed) AI settings
 
 export const _getGlobalAISettings = internalQuery({
   args: {},
@@ -171,7 +171,7 @@ export const getGlobalAISettings = query({
   },
 });
 
-// ----- Per-user model override (admin) -----
+// Per-user model override (admin)
 
 export const _getUserModelOverride = internalQuery({
   args: { userId: v.id("users") },
@@ -205,7 +205,7 @@ export const listAIOverrides = query({
   },
 });
 
-// ----- AI Skills (admin-curated prompt templates) -----
+// AI Skills (admin-curated prompt templates)
 
 export const listAISkills = query({
   args: {},
@@ -228,7 +228,7 @@ export const _getEnabledSkillBySlash = internalQuery({
   },
 });
 
-// ----- AI Tools (admin-curated action catalog) -----
+// AI Tools (admin-curated action catalog)
 
 export const listAITools = query({
   args: {},
@@ -249,7 +249,7 @@ export const _getEnabledTools = internalQuery({
   },
 });
 
-// ----- Chat sessions -----
+// Chat sessions
 
 export const listChatSessions = query({
   args: {},

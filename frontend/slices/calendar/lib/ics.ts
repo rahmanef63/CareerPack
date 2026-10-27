@@ -63,7 +63,7 @@ export function downloadIcs(filename: string, content: string): void {
   URL.revokeObjectURL(url);
 }
 
-// --- helpers ---
+// helpers
 
 /** "YYYY-MM-DD" + "HH:mm" → "YYYYMMDDTHHMMSS" (floating local time) */
 function combine(date: string, time: string): string | null {

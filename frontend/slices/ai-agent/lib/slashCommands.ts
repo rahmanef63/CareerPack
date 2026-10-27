@@ -111,7 +111,7 @@ export function runAgent(userInput: string): AgentReply {
   const lower = userInput.trim().toLowerCase();
   if (lower.startsWith("/")) {
     return {
-      text: "Coba lagi setelah beberapa saat — perintah slash sudah saya terima.",
+      text: "Coba lagi setelah beberapa saat, perintah slash sudah saya terima.",
       actions: [],
     };
   }
@@ -129,7 +129,7 @@ export function runAgent(userInput: string): AgentReply {
   }
   if (/(roadmap|skill|belajar)/.test(lower)) {
     return {
-      text: "Buka Roadmap Karir — pilih template atau racik milestone sendiri.",
+      text: "Buka Roadmap Karir, pilih template atau racik milestone sendiri.",
       actions: [],
     };
   }

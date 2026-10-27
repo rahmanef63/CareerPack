@@ -27,7 +27,7 @@ export function BatchHistoryPanel() {
     setBusyId(batchId);
     try {
       const res = await undoBatch({ batchId: batchId as Parameters<typeof undoBatch>[0]["batchId"] });
-      notify.success(`Dibatalkan — ${res.deleted} item dihapus`);
+      notify.success(`Dibatalkan, ${res.deleted} item dihapus`);
     } catch (err) {
       notify.fromError(err, "Gagal membatalkan");
     } finally {
@@ -46,7 +46,7 @@ export function BatchHistoryPanel() {
     return (
       <div className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
         Belum ada riwayat. Setelah Anda menjalankan Isi Cepat, semua import akan
-        muncul di sini — bisa di-undo individual kalau salah data.
+        muncul di sini, bisa di-undo individual kalau salah data.
       </div>
     );
   }

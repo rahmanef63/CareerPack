@@ -30,7 +30,7 @@ const emptyCv = (over: Partial<CurrentCV> = {}): CurrentCV => ({
 const profileNotes = (ids: { id: string }[]) => ids.filter((n) => n.id.startsWith("profile."));
 const cvNotes = (ids: { id: string }[]) => ids.filter((n) => n.id.startsWith("cv."));
 
-describe("buildMergePlan — the majority path", () => {
+describe("buildMergePlan, the majority path", () => {
   // The whole design lives or dies here: `bootstrapUser` leaves location /
   // targetRole / experienceLevel as "", so if blank-on-mine were a conflict
   // every new user would meet a review pager for fields they never filled in.
@@ -135,7 +135,7 @@ function fold(
   };
 }
 
-describe("buildMergePlan — idempotency", () => {
+describe("buildMergePlan, idempotency", () => {
   // The user's literal complaint: re-uploading the same CV duplicating rows or
   // creating a second `cvs` row.
   it("re-importing the same CV changes nothing the second time", () => {
@@ -173,7 +173,7 @@ describe("buildMergePlan — idempotency", () => {
   });
 });
 
-describe("buildMergePlan — record matching", () => {
+describe("buildMergePlan, record matching", () => {
   const tokopedia = {
     id: "exp_stored",
     company: "PT Tokopedia",
@@ -249,7 +249,7 @@ describe("buildMergePlan — record matching", () => {
   });
 });
 
-describe("buildMergePlan — caps", () => {
+describe("buildMergePlan, caps", () => {
   // `capStringArray` THROWS "Skill maksimal 50 entri"; going over would roll
   // back the entire import, so the engine has to stop at 50 itself.
   it("caps the profile skill union at 50 and reports the overflow", () => {
@@ -267,7 +267,7 @@ describe("buildMergePlan — caps", () => {
   });
 });
 
-describe("buildMergePlan — no CV yet", () => {
+describe("buildMergePlan, no CV yet", () => {
   it("turns every CV field into a pure addition and asks nothing", () => {
     const plan = buildMergePlan({
       profile: bootstrapped(),

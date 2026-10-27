@@ -25,7 +25,7 @@ export const VERDICT_HINT: Record<Verdict, string> = {
   salin: "Salin nilai ini ke kolom tersebut",
   pilih: "Pilih opsi ini",
   centang: "Centang kotak ini",
-  otomatis: "Sudah terisi sendiri — salin HANYA kalau kolomnya kosong",
+  otomatis: "Sudah terisi sendiri, salin HANYA kalau kolomnya kosong",
   kosongkan: "Biarkan kosong",
 };
 
@@ -105,7 +105,7 @@ export function buildGuides(v: ConnectorValues): HostGuide[] {
               field: "Connection",
               verdict: "pilih",
               value: "Server URL",
-              note: "Bukan “Tunnel” — itu untuk server yang jalan di komputer Anda sendiri.",
+              note: "Bukan “Tunnel”, itu untuk server yang jalan di komputer Anda sendiri.",
             },
             {
               field: "Server URL",
@@ -125,7 +125,7 @@ export function buildGuides(v: ConnectorValues): HostGuide[] {
               verdict: "pilih",
               value: "Dynamic Client Registration (DCR)",
               note:
-                "Server ini mendaftarkan klien secara dinamis, jadi tidak perlu Client ID sama sekali. Kalau opsinya tertulis “(Unavailable)”, berarti Registration URL gagal ditemukan — tempel nilainya di bagian 4, tutup dialognya, lalu buka lagi. Kalau tetap harus pakai “User-Defined OAuth Client”, buat pasangan Client ID + Secret di bagian API key pada kartu ini.",
+                "Server ini mendaftarkan klien secara dinamis, jadi tidak perlu Client ID sama sekali. Kalau opsinya tertulis “(Unavailable)”, berarti Registration URL gagal ditemukan, tempel nilainya di bagian 4, tutup dialognya, lalu buka lagi. Kalau tetap harus pakai “User-Defined OAuth Client”, buat pasangan Client ID + Secret di bagian API key pada kartu ini.",
             },
           ],
         },
@@ -136,7 +136,7 @@ export function buildGuides(v: ConnectorValues): HostGuide[] {
               field: "Default scopes",
               verdict: "salin",
               value: v.scopes.join("\n"),
-              note: "Satu per baris. mcp.read untuk membaca, mcp.write untuk mengubah — token yang hanya punya mcp.read akan ditolak 403 saat mencoba menulis.",
+              note: "Satu per baris. mcp.read untuk membaca, mcp.write untuk mengubah, token yang hanya punya mcp.read akan ditolak 403 saat mencoba menulis.",
             },
             {
               field: "Base scopes",
@@ -147,7 +147,7 @@ export function buildGuides(v: ConnectorValues): HostGuide[] {
         },
         {
           title: "4 · OAuth endpoints",
-          note: "Ditemukan otomatis dari server. Cocokkan saja — kalau ada yang kosong, tempel; kalau ada yang beda, yang salah dokumen discovery-nya, dan memperbaikinya di sana lebih benar daripada menambalnya di sini.",
+          note: "Ditemukan otomatis dari server. Cocokkan saja, kalau ada yang kosong, tempel; kalau ada yang beda, yang salah dokumen discovery-nya, dan memperbaikinya di sana lebih benar daripada menambalnya di sini.",
           rows: [
             { field: "Auth URL", verdict: "otomatis", value: v.authorize },
             { field: "Token URL", verdict: "otomatis", value: v.token },
@@ -163,7 +163,7 @@ export function buildGuides(v: ConnectorValues): HostGuide[] {
         },
         {
           title: "5 · OpenID support",
-          note: "Keempat kontrolnya tidak disentuh. “OIDC enabled” memang abu-abu karena server ini tidak mengumumkan OIDC configuration URL — itu kondisi normal, dan MCP tidak membutuhkannya.",
+          note: "Keempat kontrolnya tidak disentuh. “OIDC enabled” memang abu-abu karena server ini tidak mengumumkan OIDC configuration URL, itu kondisi normal, dan MCP tidak membutuhkannya.",
           rows: [
             { field: "OIDC enabled", verdict: "kosongkan" },
             { field: "OIDC configuration URL", verdict: "kosongkan" },
@@ -182,7 +182,7 @@ export function buildGuides(v: ConnectorValues): HostGuide[] {
       ],
       traps: [
         "Developer mode hanya ada di web. Kalau Settings → Apps tidak punya Advanced settings, cek Settings → Security and login.",
-        "Status 401 saat pertama kali menyambung itu wajar — artinya gerbang auth bekerja, bukan bahwa ada yang rusak.",
+        "Status 401 saat pertama kali menyambung itu wajar, artinya gerbang auth bekerja, bukan bahwa ada yang rusak.",
       ],
     },
 
@@ -210,7 +210,7 @@ export function buildGuides(v: ConnectorValues): HostGuide[] {
             {
               field: "OAuth Client ID (optional)",
               verdict: "kosongkan",
-              note: "Server ini mendaftarkan klien secara dinamis — biarkan kosong, Claude mengurusnya sendiri.",
+              note: "Server ini mendaftarkan klien secara dinamis, biarkan kosong, Claude mengurusnya sendiri.",
             },
             { field: "OAuth Client Secret (optional)", verdict: "kosongkan" },
           ],
@@ -218,7 +218,7 @@ export function buildGuides(v: ConnectorValues): HostGuide[] {
         { title: "3 · Selesai", rows: [{ field: "Add", verdict: "pilih", note: "Lalu setujui halaman izin yang muncul." }] },
       ],
       traps: [
-        "Connector tidak bisa diedit setelah ditambahkan — harus dihapus lalu dibuat ulang. Salah ketik URL berarti mengulang dari awal.",
+        "Connector tidak bisa diedit setelah ditambahkan, harus dihapus lalu dibuat ulang. Salah ketik URL berarti mengulang dari awal.",
         "Claude menghubungi server dari cloud Anthropic, bukan dari perangkat Anda. localhost tidak akan pernah tersambung.",
       ],
     },
@@ -236,13 +236,13 @@ export function buildGuides(v: ConnectorValues): HostGuide[] {
               field: "terminal",
               verdict: "salin",
               value: `claude mcp add --transport http ${v.slug} ${v.server} \\\n  --header "Authorization: Bearer MCP_TOKEN"`,
-              note: "Ganti MCP_TOKEN dengan token Anda. Menambahkan tidak memvalidasi apa pun — jalankan /mcp sesudahnya; token salah tampil sebagai failed.",
+              note: "Ganti MCP_TOKEN dengan token Anda. Menambahkan tidak memvalidasi apa pun, jalankan /mcp sesudahnya; token salah tampil sebagai failed.",
             },
           ],
         },
         {
           title: "Pilihan B · ikut masuk repo",
-          note: "Token tidak ikut ter-commit — ${MCP_TOKEN} diambil dari environment saat dimuat.",
+          note: "Token tidak ikut ter-commit, ${MCP_TOKEN} diambil dari environment saat dimuat.",
           rows: [
             {
               field: ".mcp.json",
@@ -258,7 +258,7 @@ export function buildGuides(v: ConnectorValues): HostGuide[] {
         },
       ],
       traps: [
-        "${MCP_TOKEN} yang belum di-set tidak menggagalkan pemuatan — Claude Code mengirim teksnya apa adanya dan server menjawab 401.",
+        "${MCP_TOKEN} yang belum di-set tidak menggagalkan pemuatan, Claude Code mengirim teksnya apa adanya dan server menjawab 401.",
       ],
     },
 
@@ -284,7 +284,7 @@ export function buildGuides(v: ConnectorValues): HostGuide[] {
         },
       ],
       traps: [
-        'Tidak ada kunci "type" di sini — bentuk remote Cursor tidak memakainya, sedangkan Claude Code error tanpanya.',
+        'Tidak ada kunci "type" di sini, bentuk remote Cursor tidak memakainya, sedangkan Claude Code error tanpanya.',
         "Sintaks variabelnya ${env:NAMA}. Tempel ${MCP_TOKEN} milik Claude Code ke sini dan Cursor mengirimnya sebagai teks biasa.",
       ],
     },

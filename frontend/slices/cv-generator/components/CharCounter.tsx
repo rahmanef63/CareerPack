@@ -37,7 +37,7 @@ export function CharCounter({ value, recommendedMax, className }: Props) {
       aria-live="polite"
       title={
         over
-          ? `Lewat target ideal (${recommendedMax} karakter) — masih boleh, tapi tampilan bisa terpotong di template tertentu.`
+          ? `Lewat target ideal (${recommendedMax} karakter), masih boleh, tapi tampilan bisa terpotong di template tertentu.`
           : undefined
       }
     >

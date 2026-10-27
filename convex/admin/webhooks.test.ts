@@ -86,7 +86,7 @@ async function countEvents(t: ReturnType<typeof setup>): Promise<number> {
   return t.run(async (ctx) => (await ctx.db.query("emailEvents").collect()).length);
 }
 
-describe("acceptUnverifiedEvents — opt-in grace flag", () => {
+describe("acceptUnverifiedEvents, opt-in grace flag", () => {
   const original = process.env.RESEND_WEBHOOK_ACCEPT_UNVERIFIED;
   afterEach(() => {
     if (original === undefined) delete process.env.RESEND_WEBHOOK_ACCEPT_UNVERIFIED;
@@ -147,7 +147,7 @@ describe("verifySvixSignature", () => {
   });
 });
 
-describe("handleResendWebhook — persistence gating", () => {
+describe("handleResendWebhook, persistence gating", () => {
   const originalSecret = process.env.RESEND_WEBHOOK_SECRET;
   const originalFlag = process.env.RESEND_WEBHOOK_ACCEPT_UNVERIFIED;
 

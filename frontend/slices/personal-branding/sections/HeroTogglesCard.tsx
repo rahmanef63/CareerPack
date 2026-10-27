@@ -47,7 +47,7 @@ const DEFAULT_TOGGLES: ReadonlyArray<ToggleSpec> = [
     key: "locationShow",
     label: "Lokasi",
     description:
-      "Kota / negara dari Profil Saya di hero. Default mati demi privasi — aktifkan untuk menampilkannya.",
+      "Kota / negara dari Profil Saya di hero. Default mati demi privasi, aktifkan untuk menampilkannya.",
     icon: MapPin,
   },
   {
@@ -198,7 +198,7 @@ export function HeroTogglesCard({
           <div className="min-w-0 space-y-0.5">
             <p className="text-sm font-medium">Tombol sosial</p>
             <p className="text-xs text-muted-foreground">
-              Baris ikon LinkedIn / Portfolio / Email di hero — diambil dari
+              Baris ikon LinkedIn / Portfolio / Email di hero, diambil dari
               kontak publik.
             </p>
           </div>

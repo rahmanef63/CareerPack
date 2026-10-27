@@ -37,10 +37,6 @@ const REGISTRY_URL = "/r/registry.json";
 
 export const DEFAULT_PRESET_NAME = "modern-minimal";
 
-// ---------------------------------------------------------------------------
-// Registry shapes
-// ---------------------------------------------------------------------------
-
 export interface ThemePresetItem {
   name: string;
   title: string;
@@ -58,9 +54,7 @@ export interface ThemeRegistry {
   items: ThemePresetItem[];
 }
 
-// ---------------------------------------------------------------------------
 // Token classification — drives how each registry value is emitted.
-// ---------------------------------------------------------------------------
 
 const COLOR_TOKENS = [
   "background",
@@ -131,10 +125,6 @@ const PASSTHROUGH_TOKENS = [
 ] as const;
 
 const FONT_TOKENS = ["font-sans", "font-serif", "font-mono"] as const;
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
 
 const OKLCH_RX = /^oklch\(\s*([^)]+?)\s*\)\s*$/i;
 const HSL_RX = /^hsl\(\s*([^)]+?)\s*\)\s*$/i;
@@ -211,10 +201,6 @@ function buildBrandBridge(light: Record<string, string>): string | null {
   ].join("\n");
 }
 
-// ---------------------------------------------------------------------------
-// Registry cache
-// ---------------------------------------------------------------------------
-
 let registryCache: ThemeRegistry | null = null;
 let registryPromise: Promise<ThemeRegistry> | null = null;
 
@@ -255,9 +241,7 @@ export function presetSwatches(preset: ThemePresetItem): string[] {
   ];
 }
 
-// ---------------------------------------------------------------------------
 // Style tag + transition pulse
-// ---------------------------------------------------------------------------
 
 function injectStyleTag(css: string): void {
   if (typeof document === "undefined") return;
@@ -288,9 +272,7 @@ function pulseTransition(): void {
   }, TRANSITION_MS);
 }
 
-// ---------------------------------------------------------------------------
 // Apply / preview / restore
-// ---------------------------------------------------------------------------
 
 async function writeVars(name: string): Promise<void> {
   const reg = await loadRegistry();

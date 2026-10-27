@@ -73,7 +73,7 @@ export function AudienceSection() {
         {/* Kept as prose, not a badge row: this is the one claim on the page
             that says what the product does NOT do, and a badge would bury it. */}
         <p className="mt-10 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          CareerPack tidak menjanjikan Anda mendapat pekerjaan — tidak ada alat
+          CareerPack tidak menjanjikan Anda mendapat pekerjaan, tidak ada alat
           yang bisa. Yang bisa dihapus adalah pekerjaan administratif di
           sekitarnya: CV yang rapi dan terbaca mesin, dokumen yang lengkap
           sebelum diminta, lamaran yang terpantau statusnya, dan latihan

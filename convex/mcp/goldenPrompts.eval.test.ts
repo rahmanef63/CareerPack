@@ -65,7 +65,7 @@ const API_KEY = env("MCP_EVAL_API_KEY") ?? "";
 const SYSTEM =
   "You are an assistant connected to the user's CareerPack account, an Indonesian career-management app. " +
   "Call a tool when one fits what the user is asking for. " +
-  "If no tool fits, just answer in words — do not force a call.";
+  "If no tool fits, just answer in words, do not force a call.";
 
 /** MCP tool -> OpenAI function. `inputSchema` is already a JSON Schema object,
  *  which is exactly what `parameters` expects. */
@@ -91,7 +91,7 @@ describe.skipIf(!ENABLED)("golden prompt evaluation (live model)", () => {
     // descriptions to fix an environment variable.
     expect(API_KEY, "MCP_EVAL_API_KEY is required when MCP_EVAL=1").toBeTruthy();
     expect(BASE_URL, `unknown provider "${PROVIDER}" and no MCP_EVAL_BASE_URL`).toBeTruthy();
-    expect(MODEL, "no model resolved — set MCP_EVAL_MODEL").toBeTruthy();
+    expect(MODEL, "no model resolved, set MCP_EVAL_MODEL").toBeTruthy();
 
     const cases = select();
     expect(cases.length, "filters matched no prompts").toBeGreaterThan(0);
@@ -121,7 +121,7 @@ describe.skipIf(!ENABLED)("golden prompt evaluation (live model)", () => {
       // Never let a broken run be reported as a bad score.
       const sample = [...new Set(s.failures.map((f) => f.failure!))].slice(0, 3);
       expect.fail(
-        `${s.failures.length}/${outcomes.length} requests failed outright — a setup or quota problem, not an accuracy result:\n  ${sample.join("\n  ")}`,
+        `${s.failures.length}/${outcomes.length} requests failed outright, a setup or quota problem, not an accuracy result:\n  ${sample.join("\n  ")}`,
       );
     }
 
@@ -130,7 +130,7 @@ describe.skipIf(!ENABLED)("golden prompt evaluation (live model)", () => {
     const floor = num("MCP_EVAL_MIN_ACCURACY", 0.8);
     expect(
       s.accuracy,
-      `accuracy ${(s.accuracy * 100).toFixed(1)}% is below the ${(floor * 100).toFixed(0)}% floor — see the grouped misses above`,
+      `accuracy ${(s.accuracy * 100).toFixed(1)}% is below the ${(floor * 100).toFixed(0)}% floor, see the grouped misses above`,
     ).toBeGreaterThanOrEqual(floor);
   }, 45 * 60 * 1000);
 });

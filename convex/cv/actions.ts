@@ -146,11 +146,9 @@ Return ONLY a JSON object of the shape { "translations": { "<key>": "<translated
   },
 });
 
-// ---------------------------------------------------------------------------
 // Cover Letter Generator — pairs a CV with a JD (raw text or jobListings
 // row) and produces a personalised cover letter. Output is plain text
 // the UI can edit / copy / download. Ephemeral — not persisted to DB.
-// ---------------------------------------------------------------------------
 
 const COVER_LETTER_LANG_NAMES: Record<string, string> = {
   id: "Bahasa Indonesia",
@@ -159,7 +157,7 @@ const COVER_LETTER_LANG_NAMES: Record<string, string> = {
 
 const COVER_LETTER_TONE_HINTS: Record<string, string> = {
   formal: "professional, polished, and respectful",
-  warm: "warm, personable, and confident — never cliché",
+  warm: "warm, personable, and confident, never cliché",
   enthusiastic: "energetic and enthusiastic without sounding desperate",
 };
 
@@ -232,17 +230,17 @@ async function generateCoverLetterImpl(
 Output: plain text, 240-360 words, 3-4 paragraphs, no salutation header (start at "Halo" or "Dear hiring team"), no physical address, no date.
 
 Structure:
-1. Opening (1-2 sentences) — name + role applying for + one specific reason this candidate is a fit.
-2. Why-fit (one paragraph) — pick 2-3 most relevant CV achievements that map to JD requirements. Use concrete numbers / impact when CV has them. Do NOT fabricate.
-3. Why-this-company (one short paragraph) — show genuine interest grounded in something specific from the JD (mission, product area, working style).
-4. Closing (1-2 sentences) — clear call-to-action for an interview, polite sign-off.
+1. Opening (1-2 sentences), name + role applying for + one specific reason this candidate is a fit.
+2. Why-fit (one paragraph), pick 2-3 most relevant CV achievements that map to JD requirements. Use concrete numbers / impact when CV has them. Do NOT fabricate.
+3. Why-this-company (one short paragraph), show genuine interest grounded in something specific from the JD (mission, product area, working style).
+4. Closing (1-2 sentences), clear call-to-action for an interview, polite sign-off.
 
 Hard rules:
 - ONLY use facts from the candidate's CV. NEVER invent experience, dates, employers, certifications, or numbers.
 - NO clichés ("I am writing to express my keen interest", "I am a hardworking team player", "synergy", "passionate about …").
-- NO bullet points — flowing prose only.
+- NO bullet points, flowing prose only.
 - NO markdown headers, NO emojis.
-- Match the language register of ${langName} — formal Bahasa for "id", professional but conversational for "en".`;
+- Match the language register of ${langName}, formal Bahasa for "id", professional but conversational for "en".`;
 
     const userPayload = `# TARGET JOB\n${cleanJD}\n\n# CANDIDATE CV\n${cvSummary}`;
 
@@ -285,7 +283,6 @@ Hard rules:
     return { text, jobMeta, language: lang, tone };
 }
 
-// ---------------------------------------------------------------------------
 // Field Suggest — the "Saran AI" chips on the summary and per-experience
 // description fields in the CV editor (PersonalInfoSection / ExperienceSection).
 // Both chips used to insert the SAME hardcoded Indonesian paragraph and toast
@@ -294,7 +291,6 @@ Hard rules:
 // already typed elsewhere on the form (target industry, most recent position,
 // skills). Ephemeral — returns text for the client to insert; does not touch
 // the CV row itself, same as generateCoverLetter above.
-// ---------------------------------------------------------------------------
 
 export const suggestCVText = action({
   args: {
@@ -351,15 +347,15 @@ async function suggestCVTextImpl(
   }
   const contextText = lines.length > 0
     ? lines.join("\n")
-    : "Tidak ada informasi tambahan dari pengguna — buat draf generik yang mudah disesuaikan.";
+    : "Tidak ada informasi tambahan dari pengguna, buat draf generik yang mudah disesuaikan.";
 
   const cfg = await resolveAI(ctx, "gpt-4.1-mini");
 
   const systemPrompt = args.field === "summary"
-    ? `You write a professional CV/resume summary in Bahasa Indonesia, grounded ONLY in the context given — never invent employers, numbers, or years of experience not stated.
+    ? `You write a professional CV/resume summary in Bahasa Indonesia, grounded ONLY in the context given, never invent employers, numbers, or years of experience not stated.
 Output: 2-3 sentences, 200-400 characters total, plain text, no quotes, no markdown, no preamble.
-If the context is sparse, write a generic but genuinely useful starter paragraph the candidate can edit — do not pad with clichés like "pekerja keras" or "team player yang solid".`
-    : `You write ONE resume bullet point in Bahasa Indonesia describing responsibilities/impact for the given position, grounded ONLY in the context given — never invent employers, metrics, or achievements not implied by the context.
+If the context is sparse, write a generic but genuinely useful starter paragraph the candidate can edit, do not pad with clichés like "pekerja keras" or "team player yang solid".`
+    : `You write ONE resume bullet point in Bahasa Indonesia describing responsibilities/impact for the given position, grounded ONLY in the context given, never invent employers, metrics, or achievements not implied by the context.
 Output: a single sentence, max 30 words, starting with a strong action verb (Memimpin, Membangun, Mengelola, Meningkatkan, …), plain text, no bullet marker, no quotes, no markdown.
 If little context is given, describe generic core responsibilities for that job title rather than fabricating specifics.`;
 
@@ -402,12 +398,10 @@ If little context is given, describe generic core responsibilities for that job 
   return { text };
 }
 
-// ---------------------------------------------------------------------------
 // Resume Tailor — given a JD, rewrite the user's CV achievements bullets
 // to incorporate JD keywords without fabricating facts. Returns per-bullet
 // suggestions the UI can apply selectively. Does NOT mutate the CV — the
 // frontend calls cv.mutations.updateCV with the user's selected rewrites.
-// ---------------------------------------------------------------------------
 
 interface TailorBulletChange {
   index: number;
@@ -510,7 +504,7 @@ Output WAJIB: a single JSON object of shape:
 Hard rules:
 - Output the SAME number of bullets per experience as input. Same order.
 - Preserve all factual claims (numbers, employers, dates, technologies actually mentioned).
-- Inject JD keywords ONLY when the original bullet plausibly relates — never fabricate. If a bullet is unrelated to the JD, return it AS-IS.
+- Inject JD keywords ONLY when the original bullet plausibly relates, never fabricate. If a bullet is unrelated to the JD, return it AS-IS.
 - Lead each bullet with a strong action verb (Built, Led, Shipped, Reduced, Improved …).
 - Add quantifiable impact ONLY if the original already implied it; never invent numbers.
 - Keep each bullet ≤ 30 words.
@@ -709,7 +703,7 @@ async function rewriteFromLedgerImpl(
 
 You MAY:
 - Reorder words.
-- Swap synonyms (Indonesian and English both fine — match the original language).
+- Swap synonyms (Indonesian and English both fine, match the original language).
 - Lead with a strong action verb (Membangun / Built, Memimpin / Led, Mengoptimasi / Optimised…).
 - Inject JD keywords ONLY when the original atom plausibly relates to that keyword.
 

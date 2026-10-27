@@ -112,7 +112,7 @@ export function PersonalBrandingView() {
     <PageContainer size="lg" className="space-y-6">
       <ResponsivePageHeader
         title="Personal Branding"
-        description="Pengganti Linktree / Bento — punya halaman publik dalam 1 menit, tanpa coding."
+        description="Pengganti Linktree / Bento, punya halaman publik dalam 1 menit, tanpa coding."
         actions={
           <div className="hidden flex-wrap gap-2 lg:flex">
             <Button
@@ -175,7 +175,7 @@ export function PersonalBrandingView() {
               Punya CV? Isi halaman ini dari sana
             </p>
             <p className="mb-3 mt-1 text-xs text-muted-foreground">
-              Unggah PDF atau tempel isinya — profil dan CV kamu terisi
+              Unggah PDF atau tempel isinya, profil dan CV kamu terisi
               sekaligus, dan kamu meninjau setiap perbedaan sebelum disimpan.
             </p>
             <CVImportButton variant="outline" size="sm" />
@@ -199,7 +199,7 @@ export function PersonalBrandingView() {
             profile={profileSnapshot}
             only="html"
             title="Ekspor sebagai kartu HTML"
-            description="Snippet HTML self-contained — tempel ke website mana pun (blog, portofolio sendiri, README)."
+            description="Snippet HTML self-contained, tempel ke website mana pun (blog, portofolio sendiri, README)."
           />
           <ExportCard
             bind={form.bind}
@@ -208,7 +208,7 @@ export function PersonalBrandingView() {
             profile={profileSnapshot}
             only="embed"
             title="Embed iframe"
-            description="Iframe yang menyematkan halaman publik Anda — cocok untuk Notion, Wix, Wordpress."
+            description="Iframe yang menyematkan halaman publik Anda, cocok untuk Notion, Wix, Wordpress."
           />
         </TabsContent>
       </Tabs>

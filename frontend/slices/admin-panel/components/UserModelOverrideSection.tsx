@@ -89,7 +89,7 @@ export function UserModelOverrideSection() {
         </CardTitle>
         <CardDescription>
           Model khusus untuk user tertentu, memakai provider dan kunci global di
-          atas — misal user premium ke model bagus, sisanya ke model murah.
+          atas, misal user premium ke model bagus, sisanya ke model murah.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

@@ -14,7 +14,6 @@ export const getUserRoadmap = query({
   },
 });
 
-// ---------------------------------------------------------------------------
 // Public SEO catalog — powers /roadmap and /roadmap/[slug], which are crawled
 // by Google with no session at all. Deliberately UNAUTHENTICATED: no
 // `requireUser`, no `optionalUser`. There is nothing user-scoped to gate here,
@@ -30,7 +29,6 @@ export const getUserRoadmap = query({
 // on purpose: those two shape the payload for the logged-in browser UI and
 // `getTemplateBySlug` intentionally ALSO serves non-public rows to their author
 // and to admins. That extra reach is exactly what a public page must not have.
-// ---------------------------------------------------------------------------
 
 /**
  * Index payload for /roadmap. Projected down to card fields — `nodes[]` is
@@ -85,11 +83,9 @@ export const getPublicRoadmap = query({
   },
 });
 
-// ---------------------------------------------------------------------------
 // MCP (convex/mcp/tools/roadmap.ts). `optionalUser` returns null in an MCP
 // request — no @convex-dev/auth session — so the user id arrives as an
 // explicit arg resolved from the bearer token and scopes the `by_user` read.
-// ---------------------------------------------------------------------------
 
 export const mcpGetRoadmap = internalQuery({
   args: { userId: v.id("users") },

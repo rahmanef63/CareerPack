@@ -4,12 +4,12 @@ export const GB_DOCS: SeedCountryDocs = {
   country: "GB",
   countryLabel: "Inggris (UK)",
   flag: "🇬🇧",
-  description: "Dokumen untuk Skilled Worker Visa — jalur utama profesional skilled ke Inggris, disponsori pemberi kerja berlisensi.",
+  description: "Dokumen untuk Skilled Worker Visa, jalur utama profesional skilled ke Inggris, disponsori pemberi kerja berlisensi.",
   documents: [
     {
       id: "gb-cos",
       title: "Certificate of Sponsorship (CoS)",
-      description: "Diterbitkan pemberi kerja berlisensi UKVI — syarat mutlak sebelum apply visa.",
+      description: "Diterbitkan pemberi kerja berlisensi UKVI, syarat mutlak sebelum apply visa.",
       category: "employment",
       required: true,
       issuingAuthority: "UK Visas and Immigration (UKVI)",
@@ -53,14 +53,14 @@ export const GB_DOCS: SeedCountryDocs = {
     {
       id: "gb-maintenance-funds",
       title: "Bukti Dana Cukup (Maintenance Funds)",
-      description: "Kecuali disertifikasi pemberi kerja — tunjukkan saldo tabungan minimum sesuai ketentuan UKVI terkini.",
+      description: "Kecuali disertifikasi pemberi kerja, tunjukkan saldo tabungan minimum sesuai ketentuan UKVI terkini.",
       category: "financial",
       required: false,
     },
     {
       id: "gb-criminal-record",
       title: "Surat Keterangan Catatan Kepolisian (SKCK, Dilegalisir)",
-      description: "Wajib untuk sektor tertentu (kesehatan, pendidikan, pekerjaan sensitif) — legalisir & terjemahan tersumpah.",
+      description: "Wajib untuk sektor tertentu (kesehatan, pendidikan, pekerjaan sensitif), legalisir & terjemahan tersumpah.",
       category: "legal",
       required: false,
     },
@@ -73,9 +73,9 @@ export const GB_DOCS: SeedCountryDocs = {
     },
   ],
   sources: [
-    { label: "GOV.UK — Skilled Worker visa", url: "https://www.gov.uk/skilled-worker-visa" },
-    { label: "GOV.UK — sponsor a Skilled Worker (CoS)", url: "https://www.gov.uk/guidance/sponsor-a-skilled-worker" },
-    { label: "GOV.UK — Immigration Rules Appendix Skilled Worker", url: "https://www.gov.uk/guidance/immigration-rules" },
+    { label: "GOV.UK, Skilled Worker visa", url: "https://www.gov.uk/skilled-worker-visa" },
+    { label: "GOV.UK, sponsor a Skilled Worker (CoS)", url: "https://www.gov.uk/guidance/sponsor-a-skilled-worker" },
+    { label: "GOV.UK, Immigration Rules Appendix Skilled Worker", url: "https://www.gov.uk/guidance/immigration-rules" },
   ],
   lastVerified: "2026-08-31",
 };

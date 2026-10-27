@@ -121,7 +121,7 @@ export function ATSScannerForm({ initialListing = null }: ATSScannerFormProps) {
           </label>
           {noCV ? (
             <p className="text-sm text-muted-foreground">
-              Belum ada CV — buat CV dulu di menu CV Generator.
+              Belum ada CV, buat CV dulu di menu CV Generator.
             </p>
           ) : (
             <ResponsiveSelect
@@ -200,7 +200,7 @@ export function ATSScannerForm({ initialListing = null }: ATSScannerFormProps) {
                 <ResponsiveSelectContent drawerTitle="Pilih lowongan">
                   {listings.map((l) => (
                     <ResponsiveSelectItem key={l._id} value={l._id}>
-                      {l.title} — {l.company}
+                      {l.title}, {l.company}
                     </ResponsiveSelectItem>
                   ))}
                 </ResponsiveSelectContent>

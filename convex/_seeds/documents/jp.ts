@@ -4,12 +4,12 @@ export const JP_DOCS: SeedCountryDocs = {
   country: "JP",
   countryLabel: "Jepang",
   flag: "🇯🇵",
-  description: "Dokumen untuk Specified Skilled Worker (SSW), Technical Intern (TITP — bertahap digantikan skema baru Ikusei Shuro mulai ±2027), atau Engineer/Specialist visa.",
+  description: "Dokumen untuk Specified Skilled Worker (SSW), Technical Intern (TITP, bertahap digantikan skema baru Ikusei Shuro mulai ±2027), atau Engineer/Specialist visa.",
   documents: [
     {
       id: "jp-ssw-cert",
       title: "Sertifikat SSW (lulus ujian keterampilan sektor)",
-      description: "Lulus JFT-Basic atau JLPT N4 (bahasa) + Skill Specific Test bidang yang relevan — ujian keterampilan diselenggarakan per-sektor (konstruksi, caregiving, F&B, dll), bukan oleh JLPT.",
+      description: "Lulus JFT-Basic atau JLPT N4 (bahasa) + Skill Specific Test bidang yang relevan, ujian keterampilan diselenggarakan per-sektor (konstruksi, caregiving, F&B, dll), bukan oleh JLPT.",
       category: "qualification",
       required: true,
       issuingAuthority: "SSW Portal (Kementerian Kehakiman Jepang) / badan uji per-sektor",
@@ -72,7 +72,7 @@ export const JP_DOCS: SeedCountryDocs = {
     {
       id: "jp-resume-japanese",
       title: "Rirekisho (履歴書) + Shokumukeirekisho (職務経歴書)",
-      description: "CV format Jepang. Format ketat — foto, hanko/cap nama, urut waktu mundur.",
+      description: "CV format Jepang. Format ketat, foto, hanko/cap nama, urut waktu mundur.",
       category: "career",
       required: true,
     },
@@ -94,10 +94,10 @@ export const JP_DOCS: SeedCountryDocs = {
     },
   ],
   sources: [
-    { label: "Support Portal for SSW (ISA — Kementerian Kehakiman Jepang)", url: "https://www.ssw.go.jp/en/" },
+    { label: "Support Portal for SSW (ISA, Kementerian Kehakiman Jepang)", url: "https://www.ssw.go.jp/en/" },
     { label: "Immigration Services Agency of Japan (COE / visa)", url: "https://www.isa.go.jp/en/index.html" },
     { label: "JLPT resmi (JEES)", url: "https://www.jlpt.jp/e/" },
-    { label: "JITCO — Technical Intern / Ikusei Shuro", url: "https://www.jitco.or.jp/en/" },
+    { label: "JITCO, Technical Intern / Ikusei Shuro", url: "https://www.jitco.or.jp/en/" },
   ],
   lastVerified: "2026-08-31",
 };

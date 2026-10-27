@@ -149,7 +149,7 @@ async function enforceGlobalCeiling(
   throw new ConvexError({
     message: isAnon
       ? `Pemakaian AI bersama sedang mencapai batas untuk jam ini. Sesi demo dibatasi lebih dulu agar akun terdaftar tetap terlayani. Coba lagi sekitar ${retryMin} menit lagi.`
-      : `Pemakaian AI bersama sedang mencapai batas untuk jam ini — bukan batas pribadi Anda. Coba lagi sekitar ${retryMin} menit lagi.`,
+      : `Pemakaian AI bersama sedang mencapai batas untuk jam ini, bukan batas pribadi Anda. Coba lagi sekitar ${retryMin} menit lagi.`,
   });
 }
 

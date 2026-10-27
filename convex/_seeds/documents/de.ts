@@ -91,8 +91,8 @@ export const DE_DOCS: SeedCountryDocs = {
     },
   ],
   sources: [
-    { label: "Make it in Germany — EU Blue Card", url: "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card" },
-    { label: "EU Immigration Portal — EU Blue Card Jerman", url: "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card/eu-blue-card-germany_en" },
+    { label: "Make it in Germany, EU Blue Card", url: "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card" },
+    { label: "EU Immigration Portal, EU Blue Card Jerman", url: "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card/eu-blue-card-germany_en" },
   ],
   lastVerified: "2026-08-31",
 };

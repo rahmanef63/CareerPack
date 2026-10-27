@@ -89,7 +89,7 @@ export async function sendEmail(
         { email: input.to.toLowerCase() },
       );
       if (unsubbed) {
-        console.log(`[email] skipped — unsubscribed to=${input.to} tag=${input.tag ?? "n/a"}`);
+        console.log(`[email] skipped, unsubscribed to=${input.to} tag=${input.tag ?? "n/a"}`);
         return { ok: true, provider: "suppressed" };
       }
     } catch (err) {
@@ -112,7 +112,7 @@ export async function sendEmail(
     // that reports success without sending is worse than one that is simply
     // down, because nothing anywhere alerts.
     console.error(
-      `[email] NOT SENT — RESEND_API_KEY unset. to=${input.to} subject="${input.subject}" tag=${input.tag ?? "n/a"}\n${input.text ?? stripHtml(input.html)}`,
+      `[email] NOT SENT, RESEND_API_KEY unset. to=${input.to} subject="${input.subject}" tag=${input.tag ?? "n/a"}\n${input.text ?? stripHtml(input.html)}`,
     );
     return { ok: false, reason: "email_unconfigured" };
   }
@@ -155,11 +155,9 @@ export async function sendEmail(
   }
 }
 
-// ---------------------------------------------------------------------------
 // Layout — every email rendered through `renderEmail` so header / footer /
 // branding / unsubscribe link stay consistent. Plain inline-style HTML so
 // every email client (Gmail, Outlook, Apple Mail) renders identically.
-// ---------------------------------------------------------------------------
 
 export interface RenderedEmail {
   subject: string;
@@ -221,7 +219,7 @@ export async function renderEmail(input: EmailLayoutInput, recipient: string): P
         <!-- Footer -->
         <tr><td style="padding:24px 28px;border-top:1px solid #e5e7eb;background:${FOOTER_BG}">
           <p style="margin:0 0 8px;font-size:12px;color:${MUTED};line-height:1.55">
-            <strong style="color:${TEXT}">${APP_NAME}</strong> — ${escapeHtml(APP_TAGLINE)}<br/>
+            <strong style="color:${TEXT}">${APP_NAME}</strong>, ${escapeHtml(APP_TAGLINE)}<br/>
             Kamu menerima email ini karena terdaftar sebagai user di <a href="${safeAppUrl}" style="color:${MUTED}">careerpack.org</a>.
           </p>
           <p style="margin:8px 0 0;font-size:12px;color:${MUTED}">
@@ -244,22 +242,20 @@ export async function renderEmail(input: EmailLayoutInput, recipient: string): P
 </body></html>`;
 
   const ctaText = input.ctaUrl && input.ctaLabel ? `\n\n${input.ctaLabel}: ${input.ctaUrl}\n` : "\n";
-  const text = `${input.bodyText}${ctaText}\n--\n${APP_NAME} — ${APP_TAGLINE}\n${appUrl}\n\nUnsubscribe: ${unsubUrl}\nTidak menerima email seperti ini? Cek folder Spam dan tandai "Bukan Spam".`;
+  const text = `${input.bodyText}${ctaText}\n--\n${APP_NAME}, ${APP_TAGLINE}\n${appUrl}\n\nUnsubscribe: ${unsubUrl}\nTidak menerima email seperti ini? Cek folder Spam dan tandai "Bukan Spam".`;
 
   return { subject: input.subject, html, text };
 }
 
-// ---------------------------------------------------------------------------
 // Per-template render functions — each returns RenderedEmail. All run
 // through renderEmail so layout stays consistent.
-// ---------------------------------------------------------------------------
 
 export async function renderResetEmail(resetLink: string, recipient: string): Promise<RenderedEmail> {
   const safeUrl = escapeHtml(resetLink);
   const bodyHtml = `<p style="margin:0 0 12px">Halo,</p>
 <p style="margin:0 0 12px">Kami menerima permintaan untuk mengatur ulang kata sandi akun CareerPack kamu. Klik tombol di bawah untuk membuat kata sandi baru. Link berlaku 30 menit.</p>
 <p style="margin:0 0 12px;font-size:13px;color:${MUTED}">Kalau tombol tidak bekerja, salin link berikut ke browser:<br/><span style="word-break:break-all">${safeUrl}</span></p>
-<p style="margin:0;font-size:13px;color:${MUTED}">Tidak meminta reset? Abaikan email ini — akun kamu tetap aman.</p>`;
+<p style="margin:0;font-size:13px;color:${MUTED}">Tidak meminta reset? Abaikan email ini, akun kamu tetap aman.</p>`;
   const bodyText = `Halo,\n\nKami menerima permintaan untuk mengatur ulang kata sandi akun CareerPack kamu. Buka link berikut untuk membuat kata sandi baru (berlaku 30 menit):\n\n${resetLink}\n\nTidak meminta reset? Abaikan email ini.`;
 
   return renderEmail({
@@ -277,8 +273,8 @@ export async function renderWelcomeEmail(fullName: string, dashboardUrl: string,
   const greeting = safeName ? `Halo ${safeName},` : "Halo,";
   const bodyHtml = `<p style="margin:0 0 12px">${greeting}</p>
 <p style="margin:0 0 12px">Akun CareerPack kamu sudah aktif. Kami juga menyiapkan starter data (CV draft, checklist dokumen, dan roadmap skill) supaya kamu tidak mulai dari halaman kosong.</p>
-<p style="margin:0 0 12px">Kalau ada pertanyaan, balas email ini langsung — kami yang baca.</p>`;
-  const bodyText = `${greeting}\n\nAkun CareerPack kamu sudah aktif. Kami juga menyiapkan starter data (CV draft, checklist dokumen, dan roadmap skill) supaya kamu tidak mulai dari halaman kosong.\n\nKalau ada pertanyaan, balas email ini langsung — kami yang baca.`;
+<p style="margin:0 0 12px">Kalau ada pertanyaan, balas email ini langsung, kami yang baca.</p>`;
+  const bodyText = `${greeting}\n\nAkun CareerPack kamu sudah aktif. Kami juga menyiapkan starter data (CV draft, checklist dokumen, dan roadmap skill) supaya kamu tidak mulai dari halaman kosong.\n\nKalau ada pertanyaan, balas email ini langsung, kami yang baca.`;
 
   return renderEmail({
     subject: "Akun CareerPack kamu sudah aktif",
@@ -346,7 +342,7 @@ ${cards}
 
   return renderEmail(
     {
-      subject: `${jobs.length} lowongan cocok untukmu — CareerPack`,
+      subject: `${jobs.length} lowongan cocok untukmu, CareerPack`,
       preheader: `Top ${jobs.length} lowongan minggu ini berdasarkan target role + skills kamu.`,
       bodyHtml,
       bodyText,
@@ -357,10 +353,8 @@ ${cards}
   );
 }
 
-// ---------------------------------------------------------------------------
 // Unsubscribe — HMAC-signed token over the recipient email so users can
 // only unsubscribe themselves, not arbitrary addresses.
-// ---------------------------------------------------------------------------
 
 /**
  * Build a one-click unsubscribe URL with HMAC-signed token. Verifying:
@@ -414,10 +408,6 @@ function timingSafeEqualStr(a: string, b: string): boolean {
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
 }
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
 
 /** Pull `addr@host` out of `Display Name <addr@host>` form. */
 function extractAddress(from: string): string {

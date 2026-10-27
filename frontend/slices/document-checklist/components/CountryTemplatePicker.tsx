@@ -190,7 +190,7 @@ export function CountryTemplatePicker() {
                 phrasing of it that would earn its place either. */}
           </CardTitle>
           <CardDescription className="text-xs">
-            Pilih negara tujuan kerja/migrasi — impor master list dokumen
+            Pilih negara tujuan kerja/migrasi, impor master list dokumen
             jadi checklist personal kamu. Progres item yang sudah selesai
             tetap dipertahankan saat re-import.
           </CardDescription>
@@ -499,7 +499,7 @@ function TemplatePreviewDialog({ country, onClose }: PreviewDialogProps) {
                     year: "numeric",
                   })}
                 </span>
-                . Persyaratan resmi bisa berubah — selalu cek ulang di sumber
+                . Persyaratan resmi bisa berubah, selalu cek ulang di sumber
                 di bawah sebelum submit dokumen.
               </p>
             )}

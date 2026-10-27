@@ -140,7 +140,7 @@ export function AIUsagePanel() {
           <CardHeader>
             <CardTitle className="text-base">Top error 30 hari</CardTitle>
             <CardDescription>
-              Sumber dengan error terbanyak — fokus debugging di sini.
+              Sumber dengan error terbanyak, fokus debugging di sini.
             </CardDescription>
           </CardHeader>
           <CardContent>

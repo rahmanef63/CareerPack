@@ -149,7 +149,7 @@ export function UploadStep({
       {isDemo && (
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
-          <AlertTitle>Mode demo — impor dimatikan</AlertTitle>
+          <AlertTitle>Mode demo, impor dimatikan</AlertTitle>
           <AlertDescription className="space-y-3">
             <p>
               Akun demo menyimpan data hanya di browser ini. Impor menulis ke
@@ -166,7 +166,7 @@ export function UploadStep({
       <div className="rounded-xl border border-dashed border-border bg-muted/30 p-6 text-center">
         <FileUp className="mx-auto mb-3 h-7 w-7 text-brand" aria-hidden />
         <p className="mx-auto max-w-sm text-sm leading-relaxed text-muted-foreground">
-          Unggah CV kamu — PDF atau foto. Kami baca isinya, lalu tunjukkan apa
+          Unggah CV kamu, PDF atau foto. Kami baca isinya, lalu tunjukkan apa
           yang berubah sebelum menyimpan.
         </p>
         <input
@@ -301,7 +301,7 @@ function Busy({
         ? `Membaca halaman ${progress.page} dari ${progress.total}…`
         : "Membuka file…"
       : ocrRunning
-        ? "PDF ini hasil scan — kami baca pakai AI, sekitar 15 detik."
+        ? "PDF ini hasil scan, kami baca pakai AI, sekitar 15 detik."
         : "AI sedang menyusun isi CV kamu…";
 
   return (

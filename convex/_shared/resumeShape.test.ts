@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { coerceResumeShape } from "./resumeShape";
 
-describe("coerceResumeShape — omit, never default", () => {
+describe("coerceResumeShape, omit, never default", () => {
   it("drops every empty, whitespace-only and empty-array field", () => {
     const out = coerceResumeShape({
       fullName: "",
@@ -40,7 +40,7 @@ describe("coerceResumeShape — omit, never default", () => {
   });
 });
 
-describe("coerceResumeShape — rows", () => {
+describe("coerceResumeShape, rows", () => {
   it("drops rows missing their identity field", () => {
     const out = coerceResumeShape({
       experience: [{ company: "Tokopedia", position: "BE" }, { position: "FE" }, { company: "  " }],
@@ -78,7 +78,7 @@ describe("coerceResumeShape — rows", () => {
   });
 });
 
-describe("coerceResumeShape — input shapes", () => {
+describe("coerceResumeShape, input shapes", () => {
   it("reads a bare object and a `{ profile: … }` wrapper alike", () => {
     const bare = coerceResumeShape({ fullName: "Budi", skills: ["Go"] });
     const nested = coerceResumeShape({ profile: { fullName: "Budi", skills: ["Go"] } });

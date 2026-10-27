@@ -199,7 +199,7 @@ describe("server-selected destinations and presentation", () => {
     vi.stubEnv("RESEND_API_KEY", "");
     await expect(signUnsubscribeToken("owner@example.test")).rejects.toThrow(/belum diset/);
   });
-  it("accepts any public host — BYOK needs no operator pre-approval", () => {
+  it("accepts any public host, BYOK needs no operator pre-approval", () => {
     // The old contract was an exact-match allowlist in AI_ALLOWED_BASE_URLS,
     // which made every user's own gateway an admin ticket. BYOK means the
     // endpoint is the user's; the SSRF question is answered by what it can

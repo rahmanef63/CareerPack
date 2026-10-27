@@ -64,10 +64,10 @@ export const EMPTY_DRAFT: TemplateDraft = {
 
 export const THEME_OPTIONS = [
   { value: "__none__", label: "(default)" },
-  { value: "warrior", label: "Warrior — agresif, prajurit" },
-  { value: "scholar", label: "Scholar — analitis, akademisi" },
-  { value: "explorer", label: "Explorer — penjelajah, kreatif" },
-  { value: "artisan", label: "Artisan — pengrajin, teliti" },
+  { value: "warrior", label: "Warrior, agresif, prajurit" },
+  { value: "scholar", label: "Scholar, analitis, akademisi" },
+  { value: "explorer", label: "Explorer, penjelajah, kreatif" },
+  { value: "artisan", label: "Artisan, pengrajin, teliti" },
 ];
 
 export const DOMAIN_OPTIONS = [

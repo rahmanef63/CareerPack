@@ -64,7 +64,7 @@ function planScalar(ctx: PlanCtx, spec: ScalarSpec): ScalarOutcome {
       id: spec.id,
       group: spec.group,
       label: spec.label,
-      detail: `Nilai dari CV diabaikan — ${checked.reason}.`,
+      detail: `Nilai dari CV diabaikan, ${checked.reason}.`,
     });
     return { outcome: "none" };
   }

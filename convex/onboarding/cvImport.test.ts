@@ -163,7 +163,7 @@ describe("applyCvImport", () => {
     expect(profile.bio).toBe("Bio lama");
     expect(profile.location).toBe("Jakarta");
     expect(result.warnings).toContainEqual(
-      "Bio dilewati — kamu mengubahnya di tempat lain sejak meninjau impor ini.",
+      "Bio dilewati, kamu mengubahnya di tempat lain sejak meninjau impor ini.",
     );
   });
 

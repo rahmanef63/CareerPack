@@ -78,7 +78,7 @@ export async function registerUploadedFile(ctx: MutationCtx, userId: Id<"users">
     return existing[0]._id;
   }
   const upload = await ctx.db.query("uploadIntents").withIndex("by_storage", q => q.eq("storageId", args.storageId)).unique();
-  if (!upload || upload.userId !== userId || upload.expiresAt <= Date.now()) throw new Error("File tidak ditemukan — unggah ulang");
+  if (!upload || upload.userId !== userId || upload.expiresAt <= Date.now()) throw new Error("File tidak ditemukan, unggah ulang");
   const meta = await ctx.db.system.get(upload.storageId as Id<"_storage">);
   if (!meta || !upload.fileType || upload.fileType !== args.fileType || upload.fileSize !== args.fileSize || meta.size !== args.fileSize || (meta.contentType !== undefined && meta.contentType !== upload.fileType)) throw new Error("Metadata file tidak sesuai");
   assertAllowedFile(upload.fileType, meta.size);

@@ -24,7 +24,7 @@ export function DatabaseView() {
           Tampilan tabel lintas-fitur untuk edit massal, ekspor, dan
           impor JSON. Halaman fitur (CV, Lamaran, Jaringan, Portofolio,
           dst.) tetap jadi tempat utama untuk membuat &amp; edit per
-          item — halaman ini fokus pada operasi massal &amp; transfer data.
+          item, halaman ini fokus pada operasi massal &amp; transfer data.
         </p>
       </header>
 

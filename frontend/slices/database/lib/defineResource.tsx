@@ -126,8 +126,8 @@ export function defineResource<T extends { _id: string }>(
           if (wrappedPayload === null) {
             notify.error(
               mode === "array"
-                ? `Format tidak dikenali — kirim array atau objek \`{ ${wrapperKey}: [...] }\`.`
-                : `Format tidak dikenali — kirim objek atau \`{ ${wrapperKey}: {...} }\`.`,
+                ? `Format tidak dikenali, kirim array atau objek \`{ ${wrapperKey}: [...] }\`.`
+                : `Format tidak dikenali, kirim objek atau \`{ ${wrapperKey}: {...} }\`.`,
             );
             return;
           }
@@ -141,7 +141,7 @@ export function defineResource<T extends { _id: string }>(
           } else {
             notify.error(
               res.warnings[0] ??
-                `${config.resourceLabel} tidak dapat diimpor — periksa format JSON.`,
+                `${config.resourceLabel} tidak dapat diimpor, periksa format JSON.`,
             );
           }
         }
@@ -174,7 +174,7 @@ export function defineResource<T extends { _id: string }>(
           onImport={isDemo ? undefined : handleImport}
           emptyMessage={
             isDemo
-              ? "Mode demo menyimpan data di browser, bukan di server — halaman ini kosong. Daftar akun untuk memakai Data Saya."
+              ? "Mode demo menyimpan data di browser, bukan di server, halaman ini kosong. Daftar akun untuk memakai Data Saya."
               : config.emptyMessage
           }
           onRowClick={config.relatedDrawer ? setDrawerRow : undefined}

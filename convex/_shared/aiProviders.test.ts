@@ -60,7 +60,7 @@ describe("public provider payload", () => {
     expect(byId.get("custom")?.docsUrl).toBeUndefined();
   });
 
-  it("carries no credential material — listAIProviders is unauthenticated", () => {
+  it("carries no credential material, listAIProviders is unauthenticated", () => {
     const serialized = JSON.stringify(listProvidersPublic());
     for (const leak of ["clientId", "client_id", "apiKey\":\"", "secret", "token"]) {
       expect(serialized).not.toContain(leak);
@@ -68,7 +68,7 @@ describe("public provider payload", () => {
   });
 });
 
-describe("assertTrustedAIBaseUrl — the reason must survive prod redaction", () => {
+describe("assertTrustedAIBaseUrl, the reason must survive prod redaction", () => {
   // Prod Convex turns an uncaught Error into a bare "Server Error", which is
   // how a rejected custom endpoint became indistinguishable from a broken
   // feature. Every rejection is a ConvexError carrying a readable message.

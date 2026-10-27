@@ -147,7 +147,7 @@ export const patchProfile = mutation({
       .withIndex("by_user", (q) => q.eq("userId", userId))
       .first();
     if (!existing) {
-      throw new Error("Profil belum ada — selesaikan onboarding dulu");
+      throw new Error("Profil belum ada, selesaikan onboarding dulu");
     }
 
     const patch = validateProfileFields(args);
@@ -189,7 +189,7 @@ export const _patchProfileFor = internalMutation({
       .withIndex("by_user", (q) => q.eq("userId", args.userId))
       .first();
     if (!existing) {
-      throw new Error("Profil belum ada — selesaikan onboarding dulu");
+      throw new Error("Profil belum ada, selesaikan onboarding dulu");
     }
 
     const { userId: _userId, ...fields } = args;
@@ -281,7 +281,6 @@ export const updateMyPublicProfile = mutation({
     allowIndex: v.optional(v.boolean()),
     avatarShow: v.optional(v.boolean()),
     portfolioShow: v.optional(v.boolean()),
-    /* ----- Personal Branding --------------------------------------- */
     /**
      * Custom page HTML. `""` (or null) clears it and falls back to the
      * built-in template. See `PUBLIC_HTML_MAX`.
@@ -393,7 +392,7 @@ export const updateMyPublicProfile = mutation({
       .withIndex("by_user", (q) => q.eq("userId", userId))
       .first();
     if (!profile) {
-      throw new Error("Profil belum dibuat — lengkapi profil dulu di Pengaturan");
+      throw new Error("Profil belum dibuat, lengkapi profil dulu di Pengaturan");
     }
 
     const patch: Record<string, unknown> = {};

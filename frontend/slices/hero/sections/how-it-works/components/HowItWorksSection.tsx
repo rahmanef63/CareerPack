@@ -20,22 +20,22 @@ const STEPS: Step[] = [
   {
     Icon: FileText,
     title: "Susun CV yang terbaca mesin",
-    body: "Isi data diri, pengalaman, pendidikan, keterampilan, dan proyek satu per satu di editor terstruktur. Preview langsung menunjukkan hasilnya dalam tiga template — modern, klasik, minimal — skor kelengkapan menandai bagian yang masih kosong, dan hasil akhirnya diekspor ke PDF. Pilih format internasional tanpa foto agar lolos pembacaan ATS, atau format nasional dengan pasfoto untuk lowongan di Indonesia.",
+    body: "Isi data diri, pengalaman, pendidikan, keterampilan, dan proyek satu per satu di editor terstruktur. Preview langsung menunjukkan hasilnya dalam tiga template, modern, klasik, minimal, skor kelengkapan menandai bagian yang masih kosong, dan hasil akhirnya diekspor ke PDF. Pilih format internasional tanpa foto agar lolos pembacaan ATS, atau format nasional dengan pasfoto untuk lowongan di Indonesia.",
   },
   {
     Icon: Table2,
     title: "Lacak setiap lamaran",
-    body: "Setiap lowongan yang Anda kirimi masuk ke satu papan dengan status yang jelas: terkirim, screening, wawancara, penawaran, diterima, atau ditolak. Lihat sebagai tabel atau papan Kanban, simpan catatan dan tanggal wawancara, lalu tambahkan agendanya ke kalender karier supaya pengingat datang sebelum harinya — bukan sesudah.",
+    body: "Setiap lowongan yang Anda kirimi masuk ke satu papan dengan status yang jelas: terkirim, screening, wawancara, penawaran, diterima, atau ditolak. Lihat sebagai tabel atau papan Kanban, simpan catatan dan tanggal wawancara, lalu tambahkan agendanya ke kalender karier supaya pengingat datang sebelum harinya, bukan sesudah.",
   },
   {
     Icon: ListChecks,
     title: "Lengkapi dokumen sebelum diminta",
-    body: "Ceklis dokumen memisahkan berkas untuk kerja di Indonesia dan berkas untuk kerja di luar negeri. Tiap item punya penanda wajib atau opsional, catatan pribadi, dan tanggal kedaluwarsa — supaya paspor yang tinggal empat bulan ketahuan sekarang, bukan seminggu sebelum berangkat. Lembaga penerbitnya bisa dilihat di panduan dokumen per negara sebelum ceklisnya Anda impor.",
+    body: "Ceklis dokumen memisahkan berkas untuk kerja di Indonesia dan berkas untuk kerja di luar negeri. Tiap item punya penanda wajib atau opsional, catatan pribadi, dan tanggal kedaluwarsa, supaya paspor yang tinggal empat bulan ketahuan sekarang, bukan seminggu sebelum berangkat. Lembaga penerbitnya bisa dilihat di panduan dokumen per negara sebelum ceklisnya Anda impor.",
   },
   {
     Icon: Route,
     title: "Kejar skill yang masih kurang",
-    body: "Roadmap skill memecah satu jalur karier menjadi langkah berurutan, lengkap dengan perkiraan jam belajar dan sumber belajarnya. Tandai yang sudah dikuasai, dan sisanya berubah menjadi daftar kerja yang konkret. Menjelang hari wawancara, latihan wawancara memberi Anda bank pertanyaan berbahasa Indonesia yang bisa disaring per kategori, masing-masing dengan contoh jawaban dan tips, plus timer per pertanyaan. Di akhir sesi Anda melihat berapa persen pertanyaan yang sudah Anda jawab — bukan nilai kualitas.",
+    body: "Roadmap skill memecah satu jalur karier menjadi langkah berurutan, lengkap dengan perkiraan jam belajar dan sumber belajarnya. Tandai yang sudah dikuasai, dan sisanya berubah menjadi daftar kerja yang konkret. Menjelang hari wawancara, latihan wawancara memberi Anda bank pertanyaan berbahasa Indonesia yang bisa disaring per kategori, masing-masing dengan contoh jawaban dan tips, plus timer per pertanyaan. Di akhir sesi Anda melihat berapa persen pertanyaan yang sudah Anda jawab, bukan nilai kualitas.",
   },
 ];
 
@@ -51,7 +51,7 @@ export function HowItWorksSection() {
             Bagaimana CareerPack bekerja
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            Empat langkah, satu akun. Urutannya tidak mengikat — kebanyakan
+            Empat langkah, satu akun. Urutannya tidak mengikat, kebanyakan
             orang mulai dari CV, lalu menambahkan sisanya begitu lamaran pertama
             terkirim. Semua bagian memakai data yang sama, jadi pengalaman kerja
             yang Anda tulis sekali langsung dipakai ulang di CV berikutnya, di

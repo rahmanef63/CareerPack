@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { parseEventStart, APP_UTC_OFFSET } from "./reminders";
 
-describe("parseEventStart — WIB anchoring", () => {
+describe("parseEventStart, WIB anchoring", () => {
   it("interprets the stored wall-clock as WIB (UTC+7), not UTC", () => {
     // 09:00 WIB == 02:00 UTC. The old code parsed with `Z`, yielding
     // 09:00 UTC — 7h late for every Indonesian user.

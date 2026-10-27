@@ -4,7 +4,7 @@ import { assessExtraction, normalizeExtractedText } from "./cvExtract";
 /** ~2500 chars of a real-shaped Indonesian resume, with an email and years. */
 const REAL_RESUME = `
 Budi Santoso
-Backend Engineer — Jakarta, Indonesia
+Backend Engineer, Jakarta, Indonesia
 budi.santoso@example.com | +62 812 3456 7890 | linkedin.com/in/budisantoso
 
 RINGKASAN
@@ -14,26 +14,26 @@ uptime di atas 99.9%, dan menurunkan biaya infrastruktur lewat konsolidasi
 layanan. Fokus pada Go, Node.js, PostgreSQL, dan arsitektur event-driven.
 
 PENGALAMAN KERJA
-PT Tokopedia — Senior Backend Engineer
+PT Tokopedia, Senior Backend Engineer
 Maret 2020 - sekarang, Jakarta
 - Memimpin migrasi layanan pembayaran dari monolit ke tujuh layanan terpisah,
   menurunkan waktu rilis dari dua minggu menjadi satu hari.
 - Merancang sistem rekonsiliasi harian yang memproses 12 juta transaksi.
 - Membimbing empat engineer junior lewat sesi review mingguan.
 
-PT Gojek — Backend Engineer
+PT Gojek, Backend Engineer
 Januari 2018 - Februari 2020, Jakarta
 - Membangun layanan notifikasi yang melayani 40 juta pengguna aktif bulanan.
 - Menurunkan latensi p99 endpoint pemesanan dari 800ms menjadi 210ms.
 - Menulis ulang lapisan cache dan memangkas biaya Redis sebesar 35 persen.
 
-PT Bukalapak — Junior Backend Engineer
+PT Bukalapak, Junior Backend Engineer
 Agustus 2016 - Desember 2017, Bandung
 - Mengelola integrasi dengan enam bank untuk fitur transfer instan.
 - Menambahkan pengujian otomatis hingga cakupan mencapai 70 persen.
 
 PENDIDIKAN
-Institut Teknologi Bandung — Sarjana Teknik Informatika, 2012 - 2016
+Institut Teknologi Bandung, Sarjana Teknik Informatika, 2012 - 2016
 IPK 3.62. Skripsi tentang penjadwalan tugas terdistribusi.
 
 SERTIFIKASI

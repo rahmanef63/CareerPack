@@ -40,7 +40,7 @@ const TIPS: ReadonlyArray<Tip> = [
   {
     icon: Sparkles,
     title: "Roadmap membantu fokus",
-    body: "Pilih career path — kami susun urutan skill yang perlu dikuasai.",
+    body: "Pilih career path, kami susun urutan skill yang perlu dikuasai.",
     ctaLabel: "Lihat Roadmap",
     href: "/dashboard/roadmap",
   },

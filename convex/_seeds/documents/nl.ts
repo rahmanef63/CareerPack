@@ -91,7 +91,7 @@ export const NL_DOCS: SeedCountryDocs = {
     },
   ],
   sources: [
-    { label: "IND — required amounts / income requirements", url: "https://ind.nl/en/required-amounts-income-requirements" },
+    { label: "IND, required amounts / income requirements", url: "https://ind.nl/en/required-amounts-income-requirements" },
   ],
   lastVerified: "2026-08-31",
 };

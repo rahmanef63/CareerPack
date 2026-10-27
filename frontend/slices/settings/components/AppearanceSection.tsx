@@ -250,7 +250,7 @@ export function AppearanceSection() {
             ariaLabel="Gaya bar navigasi"
           />
           <p className="text-xs text-muted-foreground">
-            Lihat ke bar navigasi di bawah — perubahan langsung terlihat.
+            Lihat ke bar navigasi di bawah, perubahan langsung terlihat.
           </p>
         </CardContent>
       </Card>

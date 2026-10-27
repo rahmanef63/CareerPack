@@ -275,7 +275,7 @@ describe("coerceProfileShape", () => {
     expect(coerceProfileShape(aiOutput)).toEqual(aiOutput);
   });
 
-  it("accepts flat object (no profile wrapper) — AI sometimes drops it", () => {
+  it("accepts flat object (no profile wrapper), AI sometimes drops it", () => {
     const aiOutput = {
       fullName: "Jane",
       location: "Jakarta",

@@ -183,11 +183,11 @@ export type QuickFillScope =
 export const SCOPE_LABELS: Record<QuickFillScope, { title: string; description: string }> = {
   all: {
     title: "Lengkap",
-    description: "Profil + CV + Portofolio + Goals + Lamaran + Kontak — paket lengkap untuk akun baru.",
+    description: "Profil + CV + Portofolio + Goals + Lamaran + Kontak, paket lengkap untuk akun baru.",
   },
   "profile-cv": {
     title: "Profil + CV",
-    description: "Esensial — informasi pribadi + CV terstruktur.",
+    description: "Esensial, informasi pribadi + CV terstruktur.",
   },
   profile: {
     title: "Profil saja",

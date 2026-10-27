@@ -178,7 +178,7 @@ export function OutcomeReporter({
             </ResponsiveDialogTitle>
             <ResponsiveDialogDescription>
               Data ini dipakai untuk kalibrasi prediksi P(callback) per
-              cohort. Disimpan terikat akun kamu — agregat (jumlah +
+              cohort. Disimpan terikat akun kamu, agregat (jumlah +
               persen) terlihat publik, detail per-user privat.
             </ResponsiveDialogDescription>
           </ResponsiveDialogHeader>

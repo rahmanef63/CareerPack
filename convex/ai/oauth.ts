@@ -112,7 +112,7 @@ export const startOAuthConnect = mutation({
     // know had leaked — storing it unencrypted is a risk nobody accepted.
     if (!credEncryptionAvailable()) {
       throw connectError(
-        "Login provider belum aktif — admin perlu mengatur AI_CRED_SECRET dulu.",
+        "Login provider belum aktif, admin perlu mengatur AI_CRED_SECRET dulu.",
       );
     }
 
@@ -172,7 +172,7 @@ export const finishOAuthConnect = action({
   },
 });
 
-// ----- flow state -----
+// flow state
 
 export const _getFlow = internalQuery({
   args: { userId: v.id("users"), provider: v.string() },

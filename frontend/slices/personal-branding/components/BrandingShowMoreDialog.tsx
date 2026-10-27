@@ -183,9 +183,9 @@ function ExperienceList({ items }: { items: BrandingPayload["experience"] }) {
     <div className="space-y-3">
       {items.map((e, i) => {
         const period = e.current
-          ? `${e.startDate} — Sekarang`
+          ? `${e.startDate}, Sekarang`
           : e.startDate && e.endDate
-            ? `${e.startDate} — ${e.endDate}`
+            ? `${e.startDate}, ${e.endDate}`
             : e.startDate || e.endDate || "";
         return (
           <article key={i} className={cardClass}>
@@ -228,7 +228,7 @@ function EducationList({ items }: { items: BrandingPayload["education"] }) {
       {items.map((e, i) => {
         const period =
           e.startDate && e.endDate
-            ? `${e.startDate} — ${e.endDate}`
+            ? `${e.startDate}, ${e.endDate}`
             : e.startDate || e.endDate || "";
         return (
           <article key={i} className={cardClass}>

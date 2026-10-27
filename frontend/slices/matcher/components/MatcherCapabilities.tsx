@@ -74,7 +74,7 @@ export function MatcherCapabilities() {
           const company = asString(parsed.company).trim();
           if (title.length < 2 || company.length < 1) {
             notify.error(
-              "AI gagal mengekstrak judul/perusahaan — coba paste teks lebih lengkap",
+              "AI gagal mengekstrak judul/perusahaan, coba paste teks lebih lengkap",
             );
             return;
           }

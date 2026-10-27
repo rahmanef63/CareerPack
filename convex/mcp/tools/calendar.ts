@@ -46,13 +46,13 @@ function optionalNumber(
  * that helpfully converts the user's "9 pagi" to UTC schedules 16:00.
  */
 const TIME_RULE =
-  "date is YYYY-MM-DD and time is HH:MM on a 24-hour clock, both written as the user's own wall clock (Indonesian users, WIB) — do NOT convert to UTC.";
+  "date is YYYY-MM-DD and time is HH:MM on a 24-hour clock, both written as the user's own wall clock (Indonesian users, WIB), do NOT convert to UTC.";
 
 export const calendarTools: ToolDef[] = [
   {
     name: "calendar_list_events",
     description:
-      `List the user's calendar entries with their event_id, title, date, time, location, type, notes and reminder. USE THIS FIRST for anything about the schedule — 'what do I have tomorrow', 'when is the Tokopedia interview' — and before calendar_update_event or calendar_delete_event, which both need an event_id. Narrow with from/to (both YYYY-MM-DD, inclusive) instead of listing everything and filtering yourself; omitting both returns the earliest 200 events, which for an established user is mostly the past. ${TIME_RULE}`,
+      `List the user's calendar entries with their event_id, title, date, time, location, type, notes and reminder. USE THIS FIRST for anything about the schedule, 'what do I have tomorrow', 'when is the Tokopedia interview', and before calendar_update_event or calendar_delete_event, which both need an event_id. Narrow with from/to (both YYYY-MM-DD, inclusive) instead of listing everything and filtering yourself; omitting both returns the earliest 200 events, which for an established user is mostly the past. ${TIME_RULE}`,
     inputSchema: {
       type: "object",
       properties: {
@@ -82,7 +82,7 @@ export const calendarTools: ToolDef[] = [
   {
     name: "calendar_create_event",
     description:
-      `Put an entry on the user's calendar — use it for anything they mention with a future date or time: an interview, an application deadline, a study session. ${TIME_RULE} Resolve relative dates ('besok', 'Senin depan') against today before calling. Use type 'interview' for interviews, 'deadline' for cut-off dates, 'reminder' for study or follow-up nudges, 'other' otherwise. When the user gives no hour, default time to '09:00' and say so. reminder_minutes schedules a notification that many minutes before the start (15, 60, 1440 for a day ahead); leave it out when they did not ask to be reminded. application_id links the entry to a tracked job — take it from applications_list.`,
+      `Put an entry on the user's calendar, use it for anything they mention with a future date or time: an interview, an application deadline, a study session. ${TIME_RULE} Resolve relative dates ('besok', 'Senin depan') against today before calling. Use type 'interview' for interviews, 'deadline' for cut-off dates, 'reminder' for study or follow-up nudges, 'other' otherwise. When the user gives no hour, default time to '09:00' and say so. reminder_minutes schedules a notification that many minutes before the start (15, 60, 1440 for a day ahead); leave it out when they did not ask to be reminded. application_id links the entry to a tracked job, take it from applications_list.`,
     inputSchema: {
       type: "object",
       properties: {
@@ -139,7 +139,7 @@ export const calendarTools: ToolDef[] = [
   {
     name: "calendar_update_event",
     description:
-      `Change fields on an existing calendar entry — rescheduling, a new location, an added note. Needs an event_id from calendar_list_events. Send ONLY the fields that change; anything omitted is left alone, and every field sent REPLACES the old value rather than appending to it. Moving the date, the time or the reminder re-arms the reminder, so a notification already sent will fire again for the new slot. ${TIME_RULE}`,
+      `Change fields on an existing calendar entry, rescheduling, a new location, an added note. Needs an event_id from calendar_list_events. Send ONLY the fields that change; anything omitted is left alone, and every field sent REPLACES the old value rather than appending to it. Moving the date, the time or the reminder re-arms the reminder, so a notification already sent will fire again for the new slot. ${TIME_RULE}`,
     inputSchema: {
       type: "object",
       properties: {
@@ -189,7 +189,7 @@ export const calendarTools: ToolDef[] = [
   {
     name: "calendar_delete_event",
     description:
-      "Permanently remove one calendar entry. There is no undo, so confirm with the user first. When they are moving something rather than cancelling it, use calendar_update_event — deleting and recreating loses the link to any job application the entry was attached to.",
+      "Permanently remove one calendar entry. There is no undo, so confirm with the user first. When they are moving something rather than cancelling it, use calendar_update_event, deleting and recreating loses the link to any job application the entry was attached to.",
     inputSchema: {
       type: "object",
       properties: {

@@ -32,7 +32,7 @@ describe("verifyPkce", () => {
     expect(await verifyPkce({ verifier: RFC_VERIFIER, ...S256 })).toBeNull();
   });
 
-  it("rejects plain — the challenge would equal the verifier, so anyone who saw the authorize URL could redeem the code", async () => {
+  it("rejects plain, the challenge would equal the verifier, so anyone who saw the authorize URL could redeem the code", async () => {
     expect(
       await verifyPkce({
         verifier: RFC_VERIFIER,

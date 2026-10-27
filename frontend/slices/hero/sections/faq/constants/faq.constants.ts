@@ -35,7 +35,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   },
   {
     q: "Apakah CV yang dibuat ramah ATS?",
-    a: "Ya. CV disimpan sebagai data terstruktur — bukan kotak teks di atas gambar — lalu dirender ke PDF yang teksnya tetap terbaca mesin. Tersedia format internasional tanpa foto untuk sistem ATS, dan format nasional dengan pasfoto untuk lowongan di Indonesia. Pemindai ATS bawaan membandingkan CV Anda dengan deskripsi lowongan lalu menunjukkan kata kunci yang belum ada.",
+    a: "Ya. CV disimpan sebagai data terstruktur, bukan kotak teks di atas gambar, lalu dirender ke PDF yang teksnya tetap terbaca mesin. Tersedia format internasional tanpa foto untuk sistem ATS, dan format nasional dengan pasfoto untuk lowongan di Indonesia. Pemindai ATS bawaan membandingkan CV Anda dengan deskripsi lowongan lalu menunjukkan kata kunci yang belum ada.",
   },
   {
     q: "Bisakah CareerPack dipakai melamar kerja ke luar negeri?",
@@ -47,7 +47,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   },
   {
     q: "Apakah data saya aman?",
-    a: "Data Anda privat secara bawaan — hanya akun Anda yang bisa membaca dan menulisnya, dan kami tidak menjualnya. Halaman profil publik hanya aktif kalau Anda sendiri yang menyalakannya, termasuk pilihan boleh atau tidaknya mesin pencari mengindeks halaman itu. Kata sandi disimpan sebagai hash PBKDF2-SHA256 seratus ribu iterasi, dan Anda bisa menghapus akun beserta seluruh datanya kapan saja dari halaman Pengaturan.",
+    a: "Data Anda privat secara bawaan, hanya akun Anda yang bisa membaca dan menulisnya, dan kami tidak menjualnya. Halaman profil publik hanya aktif kalau Anda sendiri yang menyalakannya, termasuk pilihan boleh atau tidaknya mesin pencari mengindeks halaman itu. Kata sandi disimpan sebagai hash PBKDF2-SHA256 seratus ribu iterasi, dan Anda bisa menghapus akun beserta seluruh datanya kapan saja dari halaman Pengaturan.",
   },
   {
     q: "Bisakah mencoba tanpa mendaftar?",
@@ -55,7 +55,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   },
   {
     q: "Apakah saya perlu API key AI sendiri?",
-    a: "Tidak. Asisten AI, saran per bagian CV, dan pemindai ATS sudah tersedia dengan kuota harian per akun. Kalau Anda ingin memakai penyedia atau model sendiri — misalnya OpenAI, OpenRouter, atau Groq — masukkan kunci Anda di Pengaturan AI dan permintaan Anda akan memakai kunci itu.",
+    a: "Tidak. Asisten AI, saran per bagian CV, dan pemindai ATS sudah tersedia dengan kuota harian per akun. Kalau Anda ingin memakai penyedia atau model sendiri, misalnya OpenAI, OpenRouter, atau Groq, masukkan kunci Anda di Pengaturan AI dan permintaan Anda akan memakai kunci itu.",
   },
   {
     q: "Perlu memasang aplikasi?",

@@ -35,7 +35,7 @@ const SITE_URL = "https://careerpack.org";
 
 const PAGE_TITLE = "Roadmap Skill & Karir";
 const PAGE_DESCRIPTION =
-  "Kumpulan roadmap belajar untuk puluhan jalur karir — teknologi, bisnis, kreatif, kesehatan, keuangan, dan lainnya. Setiap roadmap berisi urutan materi, perkiraan jam belajar, dan sumber belajar gratis maupun berbayar.";
+  "Kumpulan roadmap belajar untuk puluhan jalur karir, teknologi, bisnis, kreatif, kesehatan, keuangan, dan lainnya. Setiap roadmap berisi urutan materi, perkiraan jam belajar, dan sumber belajar gratis maupun berbayar.";
 
 /**
  * Tailwind JIT only generates classes it can see as literals in the scanned

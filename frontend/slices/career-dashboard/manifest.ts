@@ -43,7 +43,7 @@ export const careerDashboardManifest: SliceManifest = {
       id: "applications.update-status",
       label: "Update status lamaran",
       description:
-        "Ubah status lamaran yang sudah ada (mis. dari 'applied' ke 'interview'). WAJIB applicationId — panggil applications.list dulu kalau belum punya. Status valid: applied, screening, interview, offer, rejected, accepted.",
+        "Ubah status lamaran yang sudah ada (mis. dari 'applied' ke 'interview'). WAJIB applicationId, panggil applications.list dulu kalau belum punya. Status valid: applied, screening, interview, offer, rejected, accepted.",
       kind: "mutation",
       cta: "Update status",
       args: {
@@ -56,7 +56,7 @@ export const careerDashboardManifest: SliceManifest = {
       id: "applications.delete",
       label: "Hapus lamaran",
       description:
-        "Hapus 1 lamaran berdasarkan applicationId. Panggil applications.list dulu kalau belum punya ID. Aksi destructive — selalu butuh persetujuan user.",
+        "Hapus 1 lamaran berdasarkan applicationId. Panggil applications.list dulu kalau belum punya ID. Aksi destructive, selalu butuh persetujuan user.",
       kind: "mutation",
       cta: "Hapus lamaran",
       args: {

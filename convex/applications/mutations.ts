@@ -167,13 +167,11 @@ export const bulkDeleteApplications = mutation({
   },
 });
 
-// ---------------------------------------------------------------------------
 // MCP (convex/mcp/tools/applications.ts). These duplicate the guards above
 // rather than reuse them because an MCP request carries no @convex-dev/auth
 // session: `requireUser` throws and `requireOwnedDoc` calls it, so identity
 // arrives as an explicit `userId` resolved from the bearer token and every
 // document is re-checked against it here.
-// ---------------------------------------------------------------------------
 
 /** Throws the same "not found" the UI shows for a deleted row — a distinct
  *  "forbidden" would confirm to a guesser which ids exist. */

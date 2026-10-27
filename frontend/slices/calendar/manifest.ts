@@ -75,7 +75,7 @@ export const calendarManifest: SliceManifest = {
       id: "calendar.update-event",
       label: "Edit event kalender",
       description:
-        "Ubah field event yang sudah ada. WAJIB punya eventId — kalau belum punya, panggil calendar.list-events dulu untuk dapat ID-nya. Hanya kirim field yang mau diubah; field yang tidak dikirim tetap.",
+        "Ubah field event yang sudah ada. WAJIB punya eventId, kalau belum punya, panggil calendar.list-events dulu untuk dapat ID-nya. Hanya kirim field yang mau diubah; field yang tidak dikirim tetap.",
       kind: "mutation",
       cta: "Simpan perubahan",
       args: {
@@ -111,7 +111,7 @@ export const calendarManifest: SliceManifest = {
       id: "calendar.delete-event",
       label: "Hapus event kalender",
       description:
-        "Hapus event dari kalender berdasarkan eventId. WAJIB panggil calendar.list-events dulu kalau belum punya ID. Aksi destructive — selalu butuh persetujuan user di UI.",
+        "Hapus event dari kalender berdasarkan eventId. WAJIB panggil calendar.list-events dulu kalau belum punya ID. Aksi destructive, selalu butuh persetujuan user di UI.",
       kind: "mutation",
       cta: "Hapus event",
       args: {

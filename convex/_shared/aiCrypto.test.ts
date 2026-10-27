@@ -44,7 +44,7 @@ describe("encrypt/decrypt round trip", () => {
   });
 });
 
-describe("plaintext fallback — the branch production depends on", () => {
+describe("plaintext fallback, the branch production depends on", () => {
   it("passes an untagged value straight through", async () => {
     // This is the LIVE global key on prod the day this deploys: still
     // plaintext, still has to work on the very first request.

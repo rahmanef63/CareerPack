@@ -6,7 +6,7 @@ import { maybeEncryptCred } from "../_shared/aiCrypto";
 import { enforceRateLimit, AI_RATE_LIMITS } from "../_shared/rateLimit";
 import { DEFAULT_AI_SKILLS, DEFAULT_AI_TOOLS } from "../_seeds/aiDefaults";
 
-// ----- AI Settings -----
+// AI Settings
 
 export const setMyAISettings = mutation({
   args: {
@@ -88,7 +88,7 @@ export const clearMyAISettings = mutation({
   },
 });
 
-// ----- Global (admin-managed) AI settings -----
+// Global (admin-managed) AI settings
 
 export const setGlobalAISettings = mutation({
   args: {
@@ -148,7 +148,7 @@ export const clearGlobalAISettings = mutation({
   },
 });
 
-// ----- Per-user model override (admin) -----
+// Per-user model override (admin)
 
 export const setUserAIModelOverride = mutation({
   args: { email: v.string(), model: v.string() },
@@ -201,7 +201,7 @@ export const clearUserAIModelOverride = mutation({
   },
 });
 
-// ----- AI Skills (admin) -----
+// AI Skills (admin)
 
 export const seedAISkills = mutation({
   args: {},
@@ -318,13 +318,13 @@ export const deleteAISkill = mutation({
     const row = await ctx.db.get(args.id);
     if (!row) return;
     if (row.isSeed) {
-      throw new Error("Skill default tidak bisa dihapus — nonaktifkan saja.");
+      throw new Error("Skill default tidak bisa dihapus, nonaktifkan saja.");
     }
     await ctx.db.delete(args.id);
   },
 });
 
-// ----- AI Tools (admin) -----
+// AI Tools (admin)
 
 export const seedAITools = mutation({
   args: {},
@@ -431,13 +431,13 @@ export const deleteAITool = mutation({
     const row = await ctx.db.get(args.id);
     if (!row) return;
     if (row.isSeed) {
-      throw new Error("Tool default tidak bisa dihapus — nonaktifkan saja.");
+      throw new Error("Tool default tidak bisa dihapus, nonaktifkan saja.");
     }
     await ctx.db.delete(args.id);
   },
 });
 
-// ----- AI quota internal helper -----
+// AI quota internal helper
 
 export const _checkAIQuota = internalMutation({
   args: { userId: v.id("users") },
@@ -479,7 +479,7 @@ export const _refundAIQuota = internalMutation({
   },
 });
 
-// ----- Chat sessions -----
+// Chat sessions
 
 const MAX_SESSION_ID_LEN = 100;
 const MAX_TITLE_LEN = 200;

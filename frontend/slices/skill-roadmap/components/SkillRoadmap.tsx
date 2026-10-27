@@ -251,8 +251,8 @@ export function SkillRoadmap() {
           <ResponsiveAlertDialogHeader>
             <ResponsiveAlertDialogTitle>Ganti skill aktif?</ResponsiveAlertDialogTitle>
             <ResponsiveAlertDialogDescription>
-              Progres roadmap yang sedang aktif — topik selesai, XP, dan
-              pencapaian — akan hilang dan tidak bisa dikembalikan.
+              Progres roadmap yang sedang aktif, topik selesai, XP, dan
+              pencapaian, akan hilang dan tidak bisa dikembalikan.
             </ResponsiveAlertDialogDescription>
           </ResponsiveAlertDialogHeader>
           <ResponsiveAlertDialogFooter>

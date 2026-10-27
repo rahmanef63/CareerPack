@@ -88,7 +88,7 @@ describe("fetchWithTimeout", () => {
     ).rejects.toThrow(/network down/);
   });
 
-  it("respects caller's AbortSignal — cancel before timeout", async () => {
+  it("respects caller's AbortSignal, cancel before timeout", async () => {
     const controller = new AbortController();
     global.fetch = vi.fn(
       (_, init) =>
@@ -129,7 +129,7 @@ describe("fetchWithTimeout", () => {
     ).rejects.toThrow(/cancelled/);
   });
 
-  it("clears the timer after success — no late abort", async () => {
+  it("clears the timer after success, no late abort", async () => {
     global.fetch = vi.fn(async () => new Response("ok"));
     const r = await fetchWithTimeout("https://example.com", { timeoutMs: 50 });
     expect(await r.text()).toBe("ok");

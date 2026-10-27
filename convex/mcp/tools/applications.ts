@@ -55,7 +55,7 @@ export const applicationsTools: ToolDef[] = [
   {
     name: "applications_list",
     description:
-      "List the user's job applications, newest first: company, position, location, status, source, salary, notes, when they applied, and any interview dates already logged. USE THIS FIRST for anything about applications — every other applications_* tool needs an application_id and this is the only place ids come from. Also the tool for counting questions ('how many jobs have I applied to', 'what is still in interview'). Optional status filter narrows server-side; omit it to see everything. Capped at 200 rows.",
+      "List the user's job applications, newest first: company, position, location, status, source, salary, notes, when they applied, and any interview dates already logged. USE THIS FIRST for anything about applications, every other applications_* tool needs an application_id and this is the only place ids come from. Also the tool for counting questions ('how many jobs have I applied to', 'what is still in interview'). Optional status filter narrows server-side; omit it to see everything. Capped at 200 rows.",
     inputSchema: {
       type: "object",
       properties: {
@@ -85,7 +85,7 @@ export const applicationsTools: ToolDef[] = [
   {
     name: "applications_create",
     description:
-      "Record a new job application. company, position, location and source are all required — source is where the job was found ('LinkedIn', 'JobStreet', 'referral', 'company website'); ask the user rather than guessing it. status defaults to 'applied'; set it only when the user says they are already further along ('I have an interview next week' -> 'interview'). The applied date is set to now, so do not use this to backfill an application from months ago without telling the user the date will be today. cv_id links the CV that was sent — get it from cv_list.",
+      "Record a new job application. company, position, location and source are all required, source is where the job was found ('LinkedIn', 'JobStreet', 'referral', 'company website'); ask the user rather than guessing it. status defaults to 'applied'; set it only when the user says they are already further along ('I have an interview next week' -> 'interview'). The applied date is set to now, so do not use this to backfill an application from months ago without telling the user the date will be today. cv_id links the CV that was sent, get it from cv_list.",
     inputSchema: {
       type: "object",
       properties: {
@@ -112,7 +112,7 @@ export const applicationsTools: ToolDef[] = [
         },
         cv_id: {
           type: "string",
-          description: "Id from cv_list — the CV sent with this application.",
+          description: "Id from cv_list, the CV sent with this application.",
         },
       },
       required: ["company", "position", "location", "source"],
@@ -144,7 +144,7 @@ export const applicationsTools: ToolDef[] = [
   {
     name: "applications_update_status",
     description:
-      "Move one application to a new stage — the tool for 'I got rejected by X', 'they invited me to interview', 'I accepted the offer'. Needs an application_id from applications_list. Passing notes REPLACES the existing notes; omit it to keep them. Use applications_add_interview instead when the user is telling you WHEN an interview is, not that the stage changed.",
+      "Move one application to a new stage, the tool for 'I got rejected by X', 'they invited me to interview', 'I accepted the offer'. Needs an application_id from applications_list. Passing notes REPLACES the existing notes; omit it to keep them. Use applications_add_interview instead when the user is telling you WHEN an interview is, not that the stage changed.",
     inputSchema: {
       type: "object",
       properties: {
@@ -184,7 +184,7 @@ export const applicationsTools: ToolDef[] = [
   {
     name: "applications_add_interview",
     description:
-      "Append a scheduled interview to one application. `type` is the round as the user describes it ('HR screening', 'technical', 'user interview', 'final'). `date` is an ISO 8601 instant — include the time and an offset, e.g. '2026-08-14T10:00:00+07:00'; the app's users are on WIB (UTC+7), so a bare '2026-08-14T10:00:00' is read as UTC and lands 7 hours early. This only records the round on the application — it does NOT put anything in the calendar, so call calendar_create_event too when the user wants a reminder.",
+      "Append a scheduled interview to one application. `type` is the round as the user describes it ('HR screening', 'technical', 'user interview', 'final'). `date` is an ISO 8601 instant, include the time and an offset, e.g. '2026-08-14T10:00:00+07:00'; the app's users are on WIB (UTC+7), so a bare '2026-08-14T10:00:00' is read as UTC and lands 7 hours early. This only records the round on the application, it does NOT put anything in the calendar, so call calendar_create_event too when the user wants a reminder.",
     inputSchema: {
       type: "object",
       properties: {
@@ -227,7 +227,7 @@ export const applicationsTools: ToolDef[] = [
   {
     name: "applications_delete",
     description:
-      "Permanently delete one job application and its logged interview rounds. There is no undo, so confirm with the user first and never infer this from a status change — a rejected application is still worth keeping, use applications_update_status with 'rejected'. Calendar events booked against it survive but lose the link back.",
+      "Permanently delete one job application and its logged interview rounds. There is no undo, so confirm with the user first and never infer this from a status change, a rejected application is still worth keeping, use applications_update_status with 'rejected'. Calendar events booked against it survive but lose the link back.",
     inputSchema: {
       type: "object",
       properties: {

@@ -205,7 +205,7 @@ export function DashboardHome() {
                   <ResponsiveTooltipContent>
                     <p className="font-medium">Metode STAR</p>
                     <p className="text-muted-foreground">
-                      Situation, Task, Action, Result — kerangka jawab
+                      Situation, Task, Action, Result, kerangka jawab
                       pertanyaan wawancara perilaku. Ceritakan situasi + tugas
                       + aksi yang kamu ambil + hasilnya.
                     </p>

@@ -9,7 +9,7 @@ export const HK_DOCS: SeedCountryDocs = {
     {
       id: "hk-id988",
       title: "Formulir ID988A + ID988B",
-      description: "ID988A diisi calon pekerja, ID988B diisi pemberi kerja — pengajuan visa FDH.",
+      description: "ID988A diisi calon pekerja, ID988B diisi pemberi kerja, pengajuan visa FDH.",
       category: "visa",
       required: true,
       issuingAuthority: "Immigration Department Hong Kong",
@@ -33,7 +33,7 @@ export const HK_DOCS: SeedCountryDocs = {
     {
       id: "hk-id407",
       title: "Kontrak Standar ID407",
-      description: "Kontrak kerja baku wajib untuk FDH — cakup gaji minimum, jam kerja, hari libur, akomodasi.",
+      description: "Kontrak kerja baku wajib untuk FDH, cakup gaji minimum, jam kerja, hari libur, akomodasi.",
       category: "employment",
       required: true,
     },
@@ -43,7 +43,7 @@ export const HK_DOCS: SeedCountryDocs = {
       description: "Employer membuktikan kesanggupan finansial + alamat tempat tinggal di HK.",
       category: "financial",
       required: true,
-      notes: "Disiapkan pihak pemberi kerja, bukan pekerja — cek status sebelum berangkat.",
+      notes: "Disiapkan pihak pemberi kerja, bukan pekerja, cek status sebelum berangkat.",
     },
     {
       id: "hk-medical",
@@ -62,15 +62,15 @@ export const HK_DOCS: SeedCountryDocs = {
     {
       id: "hk-employment-visa",
       title: "Employment Visa (jalur profesional)",
-      description: "Untuk posisi non-FDH/profesional — proses terpisah dari FDH, syarat kualifikasi & gaji lebih tinggi.",
+      description: "Untuk posisi non-FDH/profesional, proses terpisah dari FDH, syarat kualifikasi & gaji lebih tinggi.",
       category: "visa",
       required: false,
     },
   ],
   sources: [
-    { label: "Immigration Department Hong Kong — Foreign Domestic Helpers", url: "https://www.immd.gov.hk/eng/services/visas/foreign_domestic_helpers.html" },
-    { label: "Form ID407 — kontrak standar FDH", url: "https://www.immd.gov.hk/eng/forms/forms/id407.html" },
-    { label: "Labour Department — FDH portal", url: "https://www.fdh.labour.gov.hk/en/home.html" },
+    { label: "Immigration Department Hong Kong, Foreign Domestic Helpers", url: "https://www.immd.gov.hk/eng/services/visas/foreign_domestic_helpers.html" },
+    { label: "Form ID407, kontrak standar FDH", url: "https://www.immd.gov.hk/eng/forms/forms/id407.html" },
+    { label: "Labour Department, FDH portal", url: "https://www.fdh.labour.gov.hk/en/home.html" },
   ],
   lastVerified: "2026-08-31",
 };

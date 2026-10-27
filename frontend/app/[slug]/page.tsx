@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const description =
     profile.headline ||
-    (profile.targetRole ? `${profile.targetRole} — CareerPack` : "Personal brand CareerPack");
+    (profile.targetRole ? `${profile.targetRole}, CareerPack` : "Personal brand CareerPack");
 
   return {
     // Root layout title.template = "%s · CareerPack" appends the suffix —

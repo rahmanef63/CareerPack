@@ -36,7 +36,7 @@ export const notificationsTools: ToolDef[] = [
   {
     name: "notifications_list",
     description:
-      "List the user's notifications, newest first: type, title, message, whether it has been read, and when it arrived. Use it for 'what did I miss' or 'anything new', and to get the notification_id the other notifications_* tools need. Set unread_only to answer 'what have I not seen yet' — that filter is applied in the index, so it really does return the newest UNREAD ones rather than the unread few among the newest.",
+      "List the user's notifications, newest first: type, title, message, whether it has been read, and when it arrived. Use it for 'what did I miss' or 'anything new', and to get the notification_id the other notifications_* tools need. Set unread_only to answer 'what have I not seen yet', that filter is applied in the index, so it really does return the newest UNREAD ones rather than the unread few among the newest.",
     inputSchema: {
       type: "object",
       properties: {
@@ -69,7 +69,7 @@ export const notificationsTools: ToolDef[] = [
   {
     name: "notifications_mark_read",
     description:
-      "Mark one notification as read. notification_id comes from notifications_list. Use it after telling the user what a specific notification said, so the app's badge matches what they actually know about. Marking read only changes the badge — the notification stays in the inbox and can still be listed.",
+      "Mark one notification as read. notification_id comes from notifications_list. Use it after telling the user what a specific notification said, so the app's badge matches what they actually know about. Marking read only changes the badge, the notification stays in the inbox and can still be listed.",
     inputSchema: {
       type: "object",
       properties: {
@@ -116,7 +116,7 @@ export const notificationsTools: ToolDef[] = [
   {
     name: "notifications_delete",
     description:
-      "Permanently delete one notification. There is no undo. To clear the unread badge use notifications_mark_read instead — that keeps the message where the user can find it again.",
+      "Permanently delete one notification. There is no undo. To clear the unread badge use notifications_mark_read instead, that keeps the message where the user can find it again.",
     inputSchema: {
       type: "object",
       properties: {

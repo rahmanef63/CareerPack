@@ -71,7 +71,7 @@ const EXPECTED_MORE = [
   { id: "admin-panel", label: "Admin Panel", href: "/dashboard/admin-panel", hue: "from-red-500 to-rose-700", badge: undefined, superAdminOnly: true },
 ];
 
-describe("dashboardRegistry — derived routing + nav equivalence", () => {
+describe("dashboardRegistry, derived routing + nav equivalence", () => {
   it("DASHBOARD_VIEWS has exactly the expected slug set", () => {
     expect(new Set(Object.keys(DASHBOARD_VIEWS))).toEqual(new Set(EXPECTED_SLUGS));
   });

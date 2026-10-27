@@ -103,7 +103,7 @@ export const recordUserCountry = internalMutation({
   },
 });
 
-// ---- Roadmap admin CRUD ----
+// Roadmap admin CRUD
 
 export const adminDeleteRoadmap = mutation({
   args: { roadmapId: v.id("skillRoadmaps") },
@@ -160,7 +160,7 @@ export const adminRemoveSkill = mutation({
   },
 });
 
-// ---- Roadmap Template admin CRUD ----
+// Roadmap Template admin CRUD
 // Validator + domain whitelist live in roadmap/schema.ts so the publish
 // mutation can reuse exactly the same shape (one source of truth).
 

@@ -46,7 +46,7 @@ export const contactsTools: ToolDef[] = [
   {
     name: "contacts_list",
     description:
-      "List the user's professional contacts with contact_id, name, role, company, position, email, phone, LinkedIn, notes, whether they are starred, and when the user last spoke to them. USE THIS FIRST for anything about people — every other contacts_* tool needs a contact_id and this is the only place they come from. Also the tool to answer 'who do I know at X' or 'who have I not followed up with'. Capped at 300, most recently added first.",
+      "List the user's professional contacts with contact_id, name, role, company, position, email, phone, LinkedIn, notes, whether they are starred, and when the user last spoke to them. USE THIS FIRST for anything about people, every other contacts_* tool needs a contact_id and this is the only place they come from. Also the tool to answer 'who do I know at X' or 'who have I not followed up with'. Capped at 300, most recently added first.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: {
       title: "List contacts",
@@ -62,7 +62,7 @@ export const contactsTools: ToolDef[] = [
   {
     name: "contacts_create",
     description:
-      "Add someone to the user's network. name and role are required; role must be one of recruiter, mentor, peer, other — pick 'other' rather than inventing a value. Everything else is optional, so save a contact with just a name rather than interrogating the user for fields they did not offer. Check contacts_list first when the person may already be there: this always inserts a new row and will happily create a duplicate.",
+      "Add someone to the user's network. name and role are required; role must be one of recruiter, mentor, peer, other, pick 'other' rather than inventing a value. Everything else is optional, so save a contact with just a name rather than interrogating the user for fields they did not offer. Check contacts_list first when the person may already be there: this always inserts a new row and will happily create a duplicate.",
     inputSchema: {
       type: "object",
       properties: {
@@ -114,7 +114,7 @@ export const contactsTools: ToolDef[] = [
   {
     name: "contacts_update",
     description:
-      "Edit an existing contact — a job change, a new email, a starred flag. Needs a contact_id from contacts_list. Send ONLY the fields that change; every field sent REPLACES the stored value, so passing notes wipes the previous note instead of appending to it. Read the current notes with contacts_list and send the merged text when the user wants to add to them. Use contacts_log_interaction, not this, when all that happened is that they talked.",
+      "Edit an existing contact, a job change, a new email, a starred flag. Needs a contact_id from contacts_list. Send ONLY the fields that change; every field sent REPLACES the stored value, so passing notes wipes the previous note instead of appending to it. Read the current notes with contacts_list and send the merged text when the user wants to add to them. Use contacts_log_interaction, not this, when all that happened is that they talked.",
     inputSchema: {
       type: "object",
       properties: {
@@ -162,7 +162,7 @@ export const contactsTools: ToolDef[] = [
   {
     name: "contacts_log_interaction",
     description:
-      "Stamp a contact as spoken-to just now — the tool for 'I messaged Budi today', 'just had a call with my mentor'. This only moves the last-contacted timestamp that drives the 'who have I gone quiet on' view; it writes no note. When the user also says WHAT was discussed, call contacts_update with the merged notes as well.",
+      "Stamp a contact as spoken-to just now, the tool for 'I messaged Budi today', 'just had a call with my mentor'. This only moves the last-contacted timestamp that drives the 'who have I gone quiet on' view; it writes no note. When the user also says WHAT was discussed, call contacts_update with the merged notes as well.",
     inputSchema: {
       type: "object",
       properties: {
@@ -188,7 +188,7 @@ export const contactsTools: ToolDef[] = [
   {
     name: "contacts_delete",
     description:
-      "Permanently remove one contact and everything recorded about them. There is no undo, so confirm with the user first — and prefer contacts_update when they only want to correct or unstar the entry.",
+      "Permanently remove one contact and everything recorded about them. There is no undo, so confirm with the user first, and prefer contacts_update when they only want to correct or unstar the entry.",
     inputSchema: {
       type: "object",
       properties: {

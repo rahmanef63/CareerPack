@@ -48,7 +48,7 @@ const FAQ: ReadonlyArray<FAQItem> = [
   },
   {
     q: "Apakah data saya aman?",
-    a: "Semua data tersimpan di database Convex yang dimiliki CareerPack. Password di-hash dengan PBKDF2-SHA256 (100.000 iterasi). Setiap mutasi dilindungi oleh pengecekan kepemilikan — pengguna lain tidak bisa membaca atau mengubah data Anda. Lihat halaman Pengaturan untuk ekspor / hapus data (fitur akan hadir).",
+    a: "Semua data tersimpan di database Convex yang dimiliki CareerPack. Password di-hash dengan PBKDF2-SHA256 (100.000 iterasi). Setiap mutasi dilindungi oleh pengecekan kepemilikan, pengguna lain tidak bisa membaca atau mengubah data Anda. Lihat halaman Pengaturan untuk ekspor / hapus data (fitur akan hadir).",
   },
   {
     q: "Saya lupa password, bagaimana reset?",
@@ -56,7 +56,7 @@ const FAQ: ReadonlyArray<FAQItem> = [
   },
   {
     q: "Bagaimana cara menggunakan AI Assistant?",
-    a: "AI Assistant ada sebagai tombol bulat (FAB) di pojok kanan bawah (mobile) atau Sidebar (desktop). Anda bisa minta bantuan menulis ringkasan CV, review pengalaman, draft surat lamaran, atau strategi wawancara. AI memakai kuota harian/jam — lihat Pengaturan → AI & Integrasi untuk detail.",
+    a: "AI Assistant ada sebagai tombol bulat (FAB) di pojok kanan bawah (mobile) atau Sidebar (desktop). Anda bisa minta bantuan menulis ringkasan CV, review pengalaman, draft surat lamaran, atau strategi wawancara. AI memakai kuota harian/jam, lihat Pengaturan → AI & Integrasi untuk detail.",
   },
   {
     q: "Export data saya ke tempat lain?",
@@ -64,7 +64,7 @@ const FAQ: ReadonlyArray<FAQItem> = [
   },
   {
     q: "Apakah CareerPack gratis?",
-    a: "Semua fitur inti tersedia gratis. AI Assistant memakai kuota bersama — batas 10 permintaan/menit dan 100/hari per pengguna. Jika kuota habis, tunggu reset otomatis atau hubungi admin.",
+    a: "Semua fitur inti tersedia gratis. AI Assistant memakai kuota bersama, batas 10 permintaan/menit dan 100/hari per pengguna. Jika kuota habis, tunggu reset otomatis atau hubungi admin.",
   },
   {
     q: "Aplikasi mobile tersedia?",
@@ -359,7 +359,7 @@ function FeedbackSection() {
     setSubmitting(true);
     try {
       await submit({ subject, message });
-      notify.success("Terima kasih — masukan Anda sudah terkirim.");
+      notify.success("Terima kasih, masukan Anda sudah terkirim.");
       setSubject("");
       setMessage("");
     } catch (err) {

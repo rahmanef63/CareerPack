@@ -60,7 +60,7 @@ export function CopyButton({
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), COPIED_MS);
     } catch {
-      notify.warning("Gagal menyalin — pilih teksnya lalu tekan Ctrl+C");
+      notify.warning("Gagal menyalin, pilih teksnya lalu tekan Ctrl+C");
     }
   };
 
@@ -80,7 +80,7 @@ export function CopyButton({
       {/* Rendered empty rather than mounted on copy: a live region has to exist
           before its content changes or the announcement is skipped. */}
       <span role="status" aria-live="polite" className="sr-only">
-        {copied ? `${label} — disalin` : ""}
+        {copied ? `${label}, disalin` : ""}
       </span>
     </>
   );

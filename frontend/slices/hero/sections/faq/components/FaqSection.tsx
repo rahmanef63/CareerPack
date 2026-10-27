@@ -28,7 +28,7 @@ export function FaqSection() {
         </h2>
         <p className="mt-3 text-muted-foreground">
           Kalau pertanyaan Anda tidak ada di sini, jawabannya biasanya lebih
-          cepat ditemukan dengan mencoba sesi demo — tidak perlu email.
+          cepat ditemukan dengan mencoba sesi demo, tidak perlu email.
         </p>
 
         <div className="mt-10">

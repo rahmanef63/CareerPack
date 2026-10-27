@@ -61,7 +61,7 @@ export default function ForgotPasswordPage() {
                 <strong className="block">Email belum masuk?</strong>
                 <span className="block text-sm text-muted-foreground">
                   Cek folder <strong>Spam</strong> atau <strong>Promotions</strong>.
-                  Domain kami baru — sebagian provider belum mengenali. Tandai email
+                  Domain kami baru, sebagian provider belum mengenali. Tandai email
                   dari <code>support@careerpack.org</code> sebagai &quot;Bukan Spam&quot;
                   supaya pesan berikutnya masuk inbox.
                 </span>

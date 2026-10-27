@@ -192,7 +192,7 @@ export function useChatAttachments() {
         // characters, not empty — assessExtraction's verdict is what
         // actually catches that, not a length check on its own.
         if (!body || (p.scanned && body.length < 40)) {
-          return `\n\n[Lampiran: ${p.fileName} — tampaknya hasil scan, teks tidak dapat diekstrak otomatis]`;
+          return `\n\n[Lampiran: ${p.fileName}, tampaknya hasil scan, teks tidak dapat diekstrak otomatis]`;
         }
         return `\n\n[Lampiran: ${p.fileName}]\n${body}`;
       })

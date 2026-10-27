@@ -50,7 +50,7 @@ function AutoSaveIndicator({
     return (
       <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
         <CloudOff className="h-3 w-3" />
-        Auto-save off — set slug dulu
+        Auto-save off, set slug dulu
       </span>
     );
   }

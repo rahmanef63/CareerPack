@@ -78,7 +78,7 @@ function appendShowMoreButton(anchor, listName, totalCount) {
 }
 
 // Per-list defaults. Override per-list with data-cp-list-max="<N>" on
-// the container. Tuned tight — public page should feel curated, not
+// the container. Tuned tight, public page should feel curated, not
 // exhaustive. Users dive into the dialog to see everything.
 var TRUNCATE_DEFAULTS = {
   projects: 3,
@@ -90,7 +90,7 @@ var TRUNCATE_DEFAULTS = {
 };
 // Sub-lists that live INSIDE a parent list-item (proj-tech in each
 // project clone, exp-achievements in each experience clone). Never
-// truncate these — they're inline detail, not list-of-cards.
+// truncate these, they're inline detail, not list-of-cards.
 var SUBLIST_NAMES = {
   'proj-tech': true,
   'exp-achievements': true,
@@ -121,7 +121,7 @@ function isNestedInListOrTemplate(el) {
   return false;
 }
 
-// Pass 1 — data-cp-list containers (v1, v3, partial v2).
+// Pass 1, data-cp-list containers (v1, v3, partial v2).
 try {
   var listContainers = document.querySelectorAll('[data-cp-list]');
   for (var li = 0; li < listContainers.length; li++) {
@@ -144,7 +144,7 @@ try {
   try { console.warn('[CareerPack hydrator] truncate pass1 failed', passErr); } catch (_) {}
 }
 
-// Pass 2 — v2's mount-id pattern (its own inline JS fills these via
+// Pass 2, v2's mount-id pattern (its own inline JS fills these via
 // innerHTML reads from cp.* directly, so they don't carry data-cp-list
 // markers).
 try {

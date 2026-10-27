@@ -50,7 +50,7 @@ const ORGANIZATION_LD = {
   url: SITE_URL,
   logo: `${SITE_URL}/icons/icon-512.png`,
   description:
-    "CV ATS-friendly, roadmap karir, ceklis dokumen, asisten AI — satu paket untuk karir Anda.",
+    "CV ATS-friendly, roadmap karir, ceklis dokumen, asisten AI, satu paket untuk karir Anda.",
   sameAs: [],
   inLanguage: "id-ID",
 };

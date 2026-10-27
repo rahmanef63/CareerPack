@@ -84,7 +84,7 @@ export async function decryptCred(stored: string): Promise<string> {
     // the generic "Server Error" this used to become sends whoever is on call
     // hunting the provider instead of the env var.
     throw new Error(
-      "Kredensial AI tidak bisa didekripsi — AI_CRED_SECRET berubah atau salah.",
+      "Kredensial AI tidak bisa didekripsi, AI_CRED_SECRET berubah atau salah.",
     );
   }
 }

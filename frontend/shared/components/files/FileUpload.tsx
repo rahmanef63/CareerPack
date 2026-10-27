@@ -280,10 +280,6 @@ export function FileUpload({
     onCleared?.();
   };
 
-  // ------------------------------------------------------------
-  // render
-  // ------------------------------------------------------------
-
   if (state.kind === "done") {
     const { result, previewUrl } = state;
     const isImg = result.fileType.startsWith("image/");

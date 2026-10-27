@@ -57,7 +57,7 @@ export const WELCOME: Message = {
   id: "welcome",
   role: "assistant",
   text:
-    "Halo, saya **Asisten AI** CareerPack. Saya bisa **melakukan tindakan** di aplikasi ini — " +
+    "Halo, saya **Asisten AI** CareerPack. Saya bisa **melakukan tindakan** di aplikasi ini, " +
     "auto-isi CV, buat roadmap, mulai simulasi wawancara, dan lain-lain. " +
     "Coba ketik `/` untuk melihat perintah, atau tanya bebas.",
   ts: Date.now(),

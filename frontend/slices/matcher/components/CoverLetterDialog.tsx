@@ -68,7 +68,7 @@ export function CoverLetterDialog({ job, open, onOpenChange }: CoverLetterDialog
         idempotencyKey: makeIdempotencyKey("cover", [job._id, language, tone]),
       });
       setText(res.text);
-      notify.success("Cover letter siap — edit lalu salin", {
+      notify.success("Cover letter siap, edit lalu salin", {
         description: res.jobMeta,
       });
     } catch (err) {
@@ -169,7 +169,7 @@ export function CoverLetterDialog({ job, open, onOpenChange }: CoverLetterDialog
           {/* Output */}
           {text && (
             <div className="space-y-2">
-              <Label htmlFor="cl-output">Hasil — edit sebelum kirim</Label>
+              <Label htmlFor="cl-output">Hasil, edit sebelum kirim</Label>
               <Textarea
                 id="cl-output"
                 value={text}

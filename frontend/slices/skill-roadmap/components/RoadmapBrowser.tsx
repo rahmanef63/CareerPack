@@ -15,7 +15,7 @@ import {
 import { cn } from "@/shared/lib/utils";
 import { RoadmapTable } from "./RoadmapTable";
 
-// ---- Public shape ------------------------------------------------------
+// Public shape
 
 export interface BrowserCategory {
   id: string;            // slug
@@ -46,7 +46,7 @@ export type SortKey =
 
 export type ViewMode = "grid" | "table";
 
-// ---- UI options --------------------------------------------------------
+// UI options
 
 const SORT_OPTIONS: ReadonlyArray<{ value: SortKey; label: string }> = [
   { value: "popularity", label: "Paling populer" },

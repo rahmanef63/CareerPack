@@ -54,7 +54,7 @@ export function ScheduleCard() {
           </>
         ) : todays.length === 0 ? (
           <p className="text-xs text-muted-foreground py-2">
-            Tidak ada agenda hari ini. Nikmati harimu — atau tambahkan
+            Tidak ada agenda hari ini. Nikmati harimu, atau tambahkan
             tenggat baru untuk tetap on-track.
           </p>
         ) : (

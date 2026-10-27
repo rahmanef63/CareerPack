@@ -64,7 +64,7 @@ export function ResultPanel({ result, onDone, onRunAgain }: Props) {
           <div className="flex items-center gap-2 text-amber-700 dark:text-amber-300">
             <AlertCircle className="h-5 w-5" />
             <p className="text-sm font-semibold">
-              Sebagian masuk — {totalAdded} berhasil, {totalSkipped} dilewati
+              Sebagian masuk, {totalAdded} berhasil, {totalSkipped} dilewati
             </p>
           </div>
           <p className="mt-1 text-xs text-amber-700/90 dark:text-amber-300/90">
@@ -75,7 +75,7 @@ export function ResultPanel({ result, onDone, onRunAgain }: Props) {
         <div className="rounded-xl border border-emerald-500/40 bg-emerald-50 p-4 dark:bg-emerald-950/30">
           <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
             <CheckCircle2 className="h-5 w-5" />
-            <p className="text-sm font-semibold">Import selesai — {totalAdded} item masuk</p>
+            <p className="text-sm font-semibold">Import selesai, {totalAdded} item masuk</p>
           </div>
         </div>
       )}
@@ -141,8 +141,8 @@ export function ResultPanel({ result, onDone, onRunAgain }: Props) {
             success toast used to: what it copies AND where to paste it. */}
         <CopyButton
           value={JSON.stringify(result, null, 2)}
-          label="Salin debug log — paste di chat support"
-          title="Salin debug log — paste di chat support"
+          label="Salin debug log, paste di chat support"
+          title="Salin debug log, paste di chat support"
           variant="outline"
         />
         <Button type="button" variant="outline" onClick={onRunAgain}>

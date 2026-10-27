@@ -85,7 +85,7 @@ export const matcherTools: ToolDef[] = [
   {
     name: "matcher_list_jobs",
     description:
-      "Browse job listings: title, company, location, work mode, seniority, salary range, required skills and a 300-character description preview. The feed is shared by every CareerPack user (imported from RemoteOK and WeWorkRemotely, plus listings people paste in) — set mine=true to see only the ones THIS user saved. Use it to answer 'what is out there' and to get the job_id matcher_scan_ats needs. The preview is truncated; the ATS scan reads the full text server-side, so there is no need to fetch more.",
+      "Browse job listings: title, company, location, work mode, seniority, salary range, required skills and a 300-character description preview. The feed is shared by every CareerPack user (imported from RemoteOK and WeWorkRemotely, plus listings people paste in), set mine=true to see only the ones THIS user saved. Use it to answer 'what is out there' and to get the job_id matcher_scan_ats needs. The preview is truncated; the ATS scan reads the full text server-side, so there is no need to fetch more.",
     inputSchema: {
       type: "object",
       properties: {
@@ -125,7 +125,7 @@ export const matcherTools: ToolDef[] = [
   {
     name: "matcher_add_job",
     description:
-      "Save a job the user found elsewhere, so it can be scanned against their CV and kept alongside the rest. YOU do the parsing: read the posting the user pasted and fill these fields in — there is no AI parser behind this tool and none is needed. Keep `description` as the substantive requirements text, at least 40 characters, because that is what the ATS scan scores against; a one-line summary produces a meaningless score. The listing is marked as the user's own and appears under mine=true.",
+      "Save a job the user found elsewhere, so it can be scanned against their CV and kept alongside the rest. YOU do the parsing: read the posting the user pasted and fill these fields in, there is no AI parser behind this tool and none is needed. Keep `description` as the substantive requirements text, at least 40 characters, because that is what the ATS scan scores against; a one-line summary produces a meaningless score. The listing is marked as the user's own and appears under mine=true.",
     inputSchema: {
       type: "object",
       properties: {
@@ -149,7 +149,7 @@ export const matcherTools: ToolDef[] = [
         description: {
           type: "string",
           description:
-            "The requirements and responsibilities, 40-8000 characters. This is what the ATS scan reads — keep the real wording.",
+            "The requirements and responsibilities, 40-8000 characters. This is what the ATS scan reads, keep the real wording.",
         },
         required_skills: {
           type: "array",
@@ -220,7 +220,7 @@ export const matcherTools: ToolDef[] = [
   {
     name: "matcher_scan_ats",
     description:
-      "Score one of the user's CVs against one job description the way an applicant tracking system would, and save the result. Give it a cv_id (from cv_list) plus EITHER a job_id from matcher_list_jobs OR the description text in jd_text — not both; job_id is preferred because the stored listing is the full posting. Returns the score and grade; call matcher_get_scan afterwards for the keyword-by-keyword breakdown. THIS ONE COSTS: it runs a server-side AI call against a shared budget, so use it when the user asks how well they match a specific job, not to survey a list of them. If it comes back saying the limit is reached, tell the user what it said — the wait is real and retrying immediately just fails again.",
+      "Score one of the user's CVs against one job description the way an applicant tracking system would, and save the result. Give it a cv_id (from cv_list) plus EITHER a job_id from matcher_list_jobs OR the description text in jd_text, not both; job_id is preferred because the stored listing is the full posting. Returns the score and grade; call matcher_get_scan afterwards for the keyword-by-keyword breakdown. THIS ONE COSTS: it runs a server-side AI call against a shared budget, so use it when the user asks how well they match a specific job, not to survey a list of them. If it comes back saying the limit is reached, tell the user what it said, the wait is real and retrying immediately just fails again.",
     inputSchema: {
       type: "object",
       properties: {
@@ -290,7 +290,7 @@ export const matcherTools: ToolDef[] = [
   {
     name: "matcher_list_scans",
     description:
-      "List past ATS scans, newest first: which CV was scanned against which job, the score and grade, and when. Use it for 'what did I score' or to track whether CV edits are helping, and to get the scan_id for matcher_get_scan. Reading history is free — prefer it over re-running matcher_scan_ats on a job that was already scanned.",
+      "List past ATS scans, newest first: which CV was scanned against which job, the score and grade, and when. Use it for 'what did I score' or to track whether CV edits are helping, and to get the scan_id for matcher_get_scan. Reading history is free, prefer it over re-running matcher_scan_ats on a job that was already scanned.",
     inputSchema: {
       type: "object",
       properties: {
@@ -318,7 +318,7 @@ export const matcherTools: ToolDef[] = [
   {
     name: "matcher_get_scan",
     description:
-      "Read one ATS scan in full — scan_id comes from matcher_list_scans, or from what matcher_scan_ats just returned: the five sub-scores (keyword coverage, hard skills, experience fit, section completeness, parseability), which keywords were matched and which are missing, formatting problems, and the recommendations. This is what turns a bare number into advice — use it whenever the user asks why a score is what it is or how to raise it. Costs nothing; the AI work was done when the scan ran. Returns null if no scan with that id belongs to the user.",
+      "Read one ATS scan in full, scan_id comes from matcher_list_scans, or from what matcher_scan_ats just returned: the five sub-scores (keyword coverage, hard skills, experience fit, section completeness, parseability), which keywords were matched and which are missing, formatting problems, and the recommendations. This is what turns a bare number into advice, use it whenever the user asks why a score is what it is or how to raise it. Costs nothing; the AI work was done when the scan ran. Returns null if no scan with that id belongs to the user.",
     inputSchema: {
       type: "object",
       properties: {

@@ -22,7 +22,7 @@ function clampPageSize(limit: number | undefined): number {
   return Math.min(limit, MAX_PAGE_SIZE);
 }
 
-// --- Admin (role-gated) ---
+// Admin (role-gated)
 
 /**
  * Reads denormalized counters from the `adminStats` singleton (recomputed
@@ -309,7 +309,7 @@ export const listFeedback = query({
   },
 });
 
-// --- Analytics (super-admin only) ---
+// Analytics (super-admin only)
 
 export const amISuperAdmin = query({
   args: {},

@@ -145,9 +145,9 @@ export function AIAgentConsole({
     input.startsWith("/") && !input.includes(" ") && !thinking;
 
   const contextHint = useMemo(() => {
-    if (currentView === "cv") return "Di CV — coba /review atau /cv";
-    if (currentView === "roadmap") return "Di Roadmap — coba /roadmap";
-    if (currentView === "interview") return "Di Interview — coba /interview";
+    if (currentView === "cv") return "Di CV, coba /review atau /cv";
+    if (currentView === "roadmap") return "Di Roadmap, coba /roadmap";
+    if (currentView === "interview") return "Di Interview, coba /interview";
     return "Ketik / untuk perintah, atau tanya bebas";
   }, [currentView]);
 
@@ -283,7 +283,7 @@ export function AIAgentConsole({
           const human = humanMessage(err, "Gangguan layanan AI");
           assistantText = /batas|rate limit|kuota|limit/i.test(human)
             ? `⚠️ ${human}\n\n${fallback.text}`
-            : `⚠️ Layanan AI sedang terganggu — menampilkan respons cadangan.\n\n${fallback.text}`;
+            : `⚠️ Layanan AI sedang terganggu, menampilkan respons cadangan.\n\n${fallback.text}`;
           assistantProgress = {
             steps: [
               {

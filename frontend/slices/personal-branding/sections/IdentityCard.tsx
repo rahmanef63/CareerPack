@@ -48,7 +48,7 @@ export function IdentityCard({
   slugTrimmed,
   canEnable,
   title = "Identitas halaman",
-  description = "Slug URL, headline, dan saklar publish — landasan halaman publik Anda.",
+  description = "Slug URL, headline, dan saklar publish, landasan halaman publik Anda.",
   className,
   slugHint = SLUG_HINT_DEFAULT,
   slugMax = FIELD_LIMITS.slugMax,

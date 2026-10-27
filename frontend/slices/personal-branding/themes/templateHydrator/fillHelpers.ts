@@ -10,7 +10,7 @@ function setText(el, val) {
   if (val === undefined || val === null) val = '';
   el.textContent = String(val);
 }
-// An empty src/href does not just clear the attribute — it hides the node.
+// An empty src/href does not just clear the attribute, it hides the node.
 // Without this a user with no LinkedIn kept a visible "LinkedIn" button that
 // went nowhere, wearing the template's mock label, on every published page.
 // The reverse (a value arriving later) unhides, so re-fills are idempotent.
@@ -53,7 +53,7 @@ function renderList(name, items, fillItem) {
     var c = containers[i];
     var tpl = c.querySelector('[data-cp-template]');
     if (!tpl) continue;
-    // Strip designer mock siblings — only the data-cp-template clones
+    // Strip designer mock siblings, only the data-cp-template clones
     // should populate the list.
     var children = Array.prototype.slice.call(c.children);
     for (var j = 0; j < children.length; j++) {

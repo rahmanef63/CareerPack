@@ -27,7 +27,7 @@ export const roadmapTools: ToolDef[] = [
   {
     name: "roadmap_get",
     description:
-      "Read the user's active learning roadmap: its career path, overall progress percentage, and every skill with its skill_id, level, status, estimated hours, prerequisites and learning resources. USE THIS FIRST for anything about learning progress — roadmap_set_skill_status and roadmap_toggle_resource both need a skill_id and this is the only place they come from. Returns null when the user has no roadmap yet; offer roadmap_list_templates then. A user has exactly one active roadmap, so there is no id to pass.",
+      "Read the user's active learning roadmap: its career path, overall progress percentage, and every skill with its skill_id, level, status, estimated hours, prerequisites and learning resources. USE THIS FIRST for anything about learning progress, roadmap_set_skill_status and roadmap_toggle_resource both need a skill_id and this is the only place they come from. Returns null when the user has no roadmap yet; offer roadmap_list_templates then. A user has exactly one active roadmap, so there is no id to pass.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: {
       title: "Get roadmap",
@@ -43,7 +43,7 @@ export const roadmapTools: ToolDef[] = [
   {
     name: "roadmap_list_templates",
     description:
-      "Browse the public roadmap catalog: slug, title, domain, description, tags, skill count and total estimated hours for each. Use it to answer 'what roadmaps are there' and ALWAYS before roadmap_start_from_template, because that tool takes a slug and an invented one is rejected. This lists what the app ships — it is not a web search, so if nothing matches say so rather than inventing a slug.",
+      "Browse the public roadmap catalog: slug, title, domain, description, tags, skill count and total estimated hours for each. Use it to answer 'what roadmaps are there' and ALWAYS before roadmap_start_from_template, because that tool takes a slug and an invented one is rejected. This lists what the app ships, it is not a web search, so if nothing matches say so rather than inventing a slug.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: {
       title: "List roadmap templates",
@@ -59,7 +59,7 @@ export const roadmapTools: ToolDef[] = [
   {
     name: "roadmap_start_from_template",
     description:
-      "Start a roadmap from a catalog template — 'begin the React roadmap', 'set my plan to data-engineer'. slug must match roadmap_list_templates exactly (lowercase, hyphenated). This REPLACES any active roadmap and its progress is lost, so when roadmap_get shows an existing roadmap, tell the user what they are about to lose and get a yes first. The template stays bookmarked either way.",
+      "Start a roadmap from a catalog template, 'begin the React roadmap', 'set my plan to data-engineer'. slug must match roadmap_list_templates exactly (lowercase, hyphenated). This REPLACES any active roadmap and its progress is lost, so when roadmap_get shows an existing roadmap, tell the user what they are about to lose and get a yes first. The template stays bookmarked either way.",
     inputSchema: {
       type: "object",
       properties: {
@@ -91,7 +91,7 @@ export const roadmapTools: ToolDef[] = [
   {
     name: "roadmap_set_skill_status",
     description:
-      "Move one skill on the active roadmap between not-started, in-progress and completed — the tool for 'I finished React', 'I started learning TypeScript'. Needs a skill_id from roadmap_get; that id is a slug-like template key, NOT a database id, and the status strings are hyphenated ('in-progress', never 'in_progress'). Setting 'completed' stamps the completion time and recomputes the roadmap's overall progress. Use roadmap_toggle_resource instead when the user finished one course or article rather than the whole skill.",
+      "Move one skill on the active roadmap between not-started, in-progress and completed, the tool for 'I finished React', 'I started learning TypeScript'. Needs a skill_id from roadmap_get; that id is a slug-like template key, NOT a database id, and the status strings are hyphenated ('in-progress', never 'in_progress'). Setting 'completed' stamps the completion time and recomputes the roadmap's overall progress. Use roadmap_toggle_resource instead when the user finished one course or article rather than the whole skill.",
     inputSchema: {
       type: "object",
       properties: {
@@ -123,7 +123,7 @@ export const roadmapTools: ToolDef[] = [
   {
     name: "roadmap_toggle_resource",
     description:
-      "Tick one learning resource (a course, book, article or video) inside a skill as done or not done — 'I finished the Dicoding course', 'I read that article'. resource_title must match the resource's title from roadmap_get character for character; there is no fuzzy match and a near-miss is rejected. Note that titles are not unique within a skill, so two identically-titled resources flip together. This does not change the skill's own status — use roadmap_set_skill_status for that.",
+      "Tick one learning resource (a course, book, article or video) inside a skill as done or not done, 'I finished the Dicoding course', 'I read that article'. resource_title must match the resource's title from roadmap_get character for character; there is no fuzzy match and a near-miss is rejected. Note that titles are not unique within a skill, so two identically-titled resources flip together. This does not change the skill's own status, use roadmap_set_skill_status for that.",
     inputSchema: {
       type: "object",
       properties: {
@@ -164,7 +164,7 @@ export const roadmapTools: ToolDef[] = [
   {
     name: "roadmap_reset",
     description:
-      "Delete the active roadmap and all progress on it. There is no undo and no partial version — confirm with the user first. If they actually want a DIFFERENT roadmap, call roadmap_start_from_template instead; it replaces the old one in a single step. Bookmarked templates survive, so they can start over later.",
+      "Delete the active roadmap and all progress on it. There is no undo and no partial version, confirm with the user first. If they actually want a DIFFERENT roadmap, call roadmap_start_from_template instead; it replaces the old one in a single step. Bookmarked templates survive, so they can start over later.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: {
       title: "Reset roadmap",

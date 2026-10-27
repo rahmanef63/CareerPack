@@ -75,7 +75,7 @@ afterEach(() => {
   }
 });
 
-describe("resolveAI — path 1: per-user settings win", () => {
+describe("resolveAI, path 1: per-user settings win", () => {
   it("returns the user's own provider/key/model with source 'user' and skips global/override", async () => {
     getAuthUserId.mockResolvedValue(uid("u1"));
     const { ctx, runQuery } = makeCtx({
@@ -117,7 +117,7 @@ describe("resolveAI — path 1: per-user settings win", () => {
   });
 });
 
-describe("resolveAI — path 2: admin-global fallback", () => {
+describe("resolveAI, path 2: admin-global fallback", () => {
   it("falls back to admin-global settings (source 'global') when the user has none", async () => {
     getAuthUserId.mockResolvedValue(uid("u1"));
     const { ctx, runQuery } = makeCtx({
@@ -155,7 +155,7 @@ describe("resolveAI — path 2: admin-global fallback", () => {
   });
 });
 
-describe("resolveAI — path 3: per-user model override on top of admin-global", () => {
+describe("resolveAI, path 3: per-user model override on top of admin-global", () => {
   it("keeps the global provider/key but swaps in the override model", async () => {
     // This is the exact regression the file's header documents: 4 of 5 prior
     // copies dropped this override, so a premium user stayed on the base model.
@@ -177,7 +177,7 @@ describe("resolveAI — path 3: per-user model override on top of admin-global",
   });
 });
 
-describe("resolveAI — path 4: env default", () => {
+describe("resolveAI, path 4: env default", () => {
   it("uses the env credentials with the fallback model and source 'default'", async () => {
     getAuthUserId.mockResolvedValue(uid("u1"));
     process.env.CONVEX_OPENAI_BASE_URL = "https://proxy.internal/v1/";
@@ -206,7 +206,7 @@ describe("resolveAI — path 4: env default", () => {
   });
 });
 
-describe("resolveAI — nothing configured anywhere", () => {
+describe("resolveAI, nothing configured anywhere", () => {
   it("returns null when authed but no user/global settings and no env creds", async () => {
     getAuthUserId.mockResolvedValue(uid("u1"));
     delete process.env.CONVEX_OPENAI_BASE_URL;
@@ -243,7 +243,7 @@ describe("resolveAI — nothing configured anywhere", () => {
  * is not a JWT: it THROWS. The MCP server authenticates with an opaque bearer,
  * so every AI-backed tool died on that line before reading a single credential.
  */
-describe("resolveAI — path 5: no session (MCP)", () => {
+describe("resolveAI, path 5: no session (MCP)", () => {
   it("uses the caller-supplied userId and never reads the request identity", async () => {
     getAuthUserId.mockRejectedValue(new Error("Could not parse JWT payload."));
     const { ctx } = makeCtx({

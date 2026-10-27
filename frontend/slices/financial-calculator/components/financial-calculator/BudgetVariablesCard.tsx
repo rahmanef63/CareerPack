@@ -31,7 +31,7 @@ export function BudgetVariablesCard({
             Variabel Anggaran Bulanan
           </CardTitle>
           <p className="mt-1 text-sm text-muted-foreground">
-            Pengeluaran &amp; tabungan — drag slider, edit label, atau tambah baru.
+            Pengeluaran &amp; tabungan, drag slider, edit label, atau tambah baru.
           </p>
         </div>
         <BudgetVariableForm />

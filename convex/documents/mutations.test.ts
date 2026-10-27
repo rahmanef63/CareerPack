@@ -67,7 +67,7 @@ async function readChecklist(t: Tester, userId: Id<"users">) {
   return row;
 }
 
-describe("documents mutations — country template import", () => {
+describe("documents mutations, country template import", () => {
   it("keeps local documents and their progress when a country is imported", async () => {
     const t = setup();
     const userId = await insertUser(t);

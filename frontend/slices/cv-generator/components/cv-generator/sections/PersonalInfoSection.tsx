@@ -125,7 +125,7 @@ export function PersonalInfoSection({
               className="min-h-[100px]"
             />
             <p className="text-xs text-muted-foreground">
-              Target ideal: 200–400 karakter. Singkat tapi padat — rekruter scan 6 detik pertama.
+              Target ideal: 200–400 karakter. Singkat tapi padat, rekruter scan 6 detik pertama.
             </p>
           </div>
         </div>

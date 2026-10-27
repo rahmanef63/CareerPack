@@ -136,7 +136,7 @@ export function GamificationPanel({ stats, domainLabel }: GamificationPanelProps
                 return (
                   <li
                     key={a.id}
-                    title={`${a.title} — ${a.description}`}
+                    title={`${a.title}, ${a.description}`}
                     className={cn(
                       "flex items-center gap-1.5 px-2.5 py-1.5 rounded-full ring-1",
                       TIER_RING[a.tier],

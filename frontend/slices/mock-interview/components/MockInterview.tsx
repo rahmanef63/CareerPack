@@ -28,7 +28,7 @@ export function MockInterview() {
         title="Simulasi Wawancara"
         description={
           s.historyLabel
-            ? `Latih dengan pertanyaan wawancara umum — ${s.historyLabel}.`
+            ? `Latih dengan pertanyaan wawancara umum, ${s.historyLabel}.`
             : "Latih dengan pertanyaan wawancara umum dan dapatkan feedback instan"
         }
       />
@@ -46,7 +46,7 @@ export function MockInterview() {
           <p className="text-xs text-muted-foreground">
             {s.activeTab === "practice"
               ? "Jawab satu per satu dengan timer berjalan."
-              : "Jelajahi kumpulan pertanyaan tanpa sesi — baik untuk persiapan."}
+              : "Jelajahi kumpulan pertanyaan tanpa sesi, baik untuk persiapan."}
           </p>
         </div>
 

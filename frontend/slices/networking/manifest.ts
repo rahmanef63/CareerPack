@@ -42,7 +42,7 @@ export const networkingManifest: SliceManifest = {
       id: "contacts.update",
       label: "Edit kontak",
       description:
-        "Ubah field kontak yang sudah ada. WAJIB contactId — panggil contacts.list kalau belum punya. Hanya kirim field yang mau diubah.",
+        "Ubah field kontak yang sudah ada. WAJIB contactId, panggil contacts.list kalau belum punya. Hanya kirim field yang mau diubah.",
       kind: "mutation",
       cta: "Simpan perubahan",
       args: {
@@ -61,7 +61,7 @@ export const networkingManifest: SliceManifest = {
       id: "contacts.delete",
       label: "Hapus kontak",
       description:
-        "Hapus 1 kontak berdasarkan contactId. Aksi destructive — butuh persetujuan user.",
+        "Hapus 1 kontak berdasarkan contactId. Aksi destructive, butuh persetujuan user.",
       kind: "mutation",
       cta: "Hapus kontak",
       args: {

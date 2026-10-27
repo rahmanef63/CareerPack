@@ -24,7 +24,7 @@ export const documentChecklistManifest: SliceManifest = {
       id: "documents.toggle",
       label: "Tandai status dokumen",
       description:
-        "Set status completed (true/false) untuk satu item ceklis. WAJIB documentId — panggil documents.list dulu. Optional notes + expiry (YYYY-MM-DD).",
+        "Set status completed (true/false) untuk satu item ceklis. WAJIB documentId, panggil documents.list dulu. Optional notes + expiry (YYYY-MM-DD).",
       kind: "mutation",
       cta: "Simpan status",
       args: {

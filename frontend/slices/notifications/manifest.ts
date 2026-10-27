@@ -33,7 +33,7 @@ export const notificationsManifest: SliceManifest = {
       id: "notifications.delete-all",
       label: "Hapus semua notifikasi",
       description:
-        "Hapus semua notifikasi user. Aksi destructive — perlu approval. Pakai HANYA bila user eksplisit minta 'hapus semua notifikasi', 'kosongkan inbox'.",
+        "Hapus semua notifikasi user. Aksi destructive, perlu approval. Pakai HANYA bila user eksplisit minta 'hapus semua notifikasi', 'kosongkan inbox'.",
       kind: "mutation",
       cta: "Hapus semua",
     },

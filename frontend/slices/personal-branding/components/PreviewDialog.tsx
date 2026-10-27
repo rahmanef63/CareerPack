@@ -130,7 +130,7 @@ export function PreviewDialog({
         <div className="bg-muted/20">
           {mode === "template" && (
             <p className="border-b border-border bg-warning/10 px-4 py-2 text-xs text-warning-text">
-              💡 Mode <strong>Template</strong> — menampilkan konten contoh
+              💡 Mode <strong>Template</strong>, menampilkan konten contoh
               template (testimoni, metrik, lorem ipsum). Pakai untuk menilai
               desain sebelum mengisi data.
             </p>

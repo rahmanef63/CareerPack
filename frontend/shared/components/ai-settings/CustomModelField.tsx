@@ -76,7 +76,7 @@ export function CustomModelField({
       if (!value.trim() || !models.some((m) => m.id === value.trim())) {
         onChange(models[0].id);
       }
-      notify.success(`Tersambung — ${models.length} model tersedia`);
+      notify.success(`Tersambung, ${models.length} model tersedia`);
     } catch (err) {
       onVerified(null);
       notify.fromError(err, "Gagal menyambung endpoint");

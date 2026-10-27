@@ -133,7 +133,7 @@ export function Composer({
           )}
           {visionUncertain && ready.some((p) => p.kind === "image") && (
             <p className="text-xs text-amber-600 dark:text-amber-400 mb-1.5">
-              Model AI saat ini mungkin tidak bisa membaca gambar — ganti model
+              Model AI saat ini mungkin tidak bisa membaca gambar, ganti model
               di Setelan → AI bila balasan tidak menyebut isinya.
             </p>
           )}

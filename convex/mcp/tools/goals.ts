@@ -56,7 +56,7 @@ export const goalsTools: ToolDef[] = [
   {
     name: "goals_create",
     description:
-      "Create a career goal with a target date and the milestones that make it up. Break the goal into concrete, checkable steps — milestones are how progress is measured, and a goal with none stays at 0% forever. Write title, description and milestones in the language the user is speaking (usually Indonesian). Progress and status are derived from the milestones, so do not try to set them.",
+      "Create a career goal with a target date and the milestones that make it up. Break the goal into concrete, checkable steps, milestones are how progress is measured, and a goal with none stays at 0% forever. Write title, description and milestones in the language the user is speaking (usually Indonesian). Progress and status are derived from the milestones, so do not try to set them.",
     inputSchema: {
       type: "object",
       properties: {
@@ -159,7 +159,7 @@ export const goalsTools: ToolDef[] = [
   {
     name: "goals_delete",
     description:
-      "Permanently delete one goal and all of its milestones. goal_id comes from goals_list. There is no undo. A goal the user has given up on is usually better left in place — the record of what was attempted is the point — so only call this when they ask for that specific goal to be removed.",
+      "Permanently delete one goal and all of its milestones. goal_id comes from goals_list. There is no undo. A goal the user has given up on is usually better left in place, the record of what was attempted is the point, so only call this when they ask for that specific goal to be removed.",
     inputSchema: {
       type: "object",
       properties: {

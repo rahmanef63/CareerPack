@@ -180,7 +180,7 @@ describe("pruneOrphanStorage", () => {
   });
 });
 
-describe("pruneAppendOnlyTables — OAuth tables", () => {
+describe("pruneAppendOnlyTables, OAuth tables", () => {
   const HOUR = 60 * 60 * 1000;
   const DAY = 24 * HOUR;
 

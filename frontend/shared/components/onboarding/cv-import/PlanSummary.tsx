@@ -83,7 +83,7 @@ export function PlanSummary({
           <Check className="h-4 w-4" />
           <AlertTitle>Semua sudah sinkron</AlertTitle>
           <AlertDescription>
-            Tidak ada perubahan — CV ini sudah sinkron dengan profil kamu.
+            Tidak ada perubahan, CV ini sudah sinkron dengan profil kamu.
           </AlertDescription>
         </Alert>
         <IgnoredList notes={plan.ignored} />
@@ -161,11 +161,11 @@ export function PlanSummary({
         {conflicts > 0 && (
           <Row
             icon={<TriangleAlert className="h-4 w-4 text-warning" aria-hidden />}
-            label={`${conflicts} perbedaan — nilai kamu dipertahankan`}
+            label={`${conflicts} perbedaan, nilai kamu dipertahankan`}
             notes={plan.conflicts.map((c) => ({
               id: c.id,
               group: c.group,
-              label: c.sublabel ? `${c.label} — ${c.sublabel}` : c.label,
+              label: c.sublabel ? `${c.label}, ${c.sublabel}` : c.label,
             }))}
           />
         )}
@@ -305,7 +305,7 @@ function Row({
         {notes.map((note) => (
           <li key={note.id}>
             <span className="font-medium text-foreground">{note.label}</span>
-            {note.detail && <span> — {note.detail}</span>}
+            {note.detail && <span>, {note.detail}</span>}
           </li>
         ))}
       </ul>
@@ -324,7 +324,7 @@ function IgnoredList({ notes }: { notes: Note[] }) {
           {notes.map((note) => (
             <li key={note.id}>
               <span className="font-medium">{note.label}</span>
-              {note.detail && <span> — {note.detail}</span>}
+              {note.detail && <span>, {note.detail}</span>}
             </li>
           ))}
         </ul>

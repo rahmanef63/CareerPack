@@ -4,7 +4,7 @@
  * All wrapped in try/catch so a single failure doesn't tank the page.
  */
 export const HYDRATOR_PAGE_EXTRAS = String.raw`
-// ---- Hero "Available for hire" badge --------------------------
+// Hero "Available for hire" badge
 // Inject after the first heading we find so it lands inside the
 // hero regardless of template structure. Template-side HTML is
 // untouched. Skipped silently when availability is omitted.
@@ -47,7 +47,7 @@ try {
   try { console.warn('[CareerPack hydrator] availability badge failed', e); } catch (_) {}
 }
 
-// ---- Hero primary CTA button ----------------------------------
+// Hero primary CTA button
 // Render as a top-of-document fixed-position-friendly button. We
 // place it just after the hero headline so it inherits hero text
 // colour / typography. Templates can opt out by adding
@@ -123,7 +123,7 @@ try {
   try { console.warn('[CareerPack hydrator] cta render failed', e); } catch (_) {}
 }
 
-// ---- Section reorder ------------------------------------------
+// Section reorder
 // Reorder [data-cp-section] siblings within their shared parent
 // based on the user's saved order. Sections not listed keep their
 // template-default position. Same DOM scope only.
@@ -172,10 +172,10 @@ try {
   try { console.warn('[CareerPack hydrator] section reorder failed', e); } catch (_) {}
 }
 
-// ---- Fluff sections (no user-data source) ---------------------
+// Fluff sections (no user-data source)
 // Templates ship with editorial fluff (testimonials, fake metrics,
 // process steps, FAQ, blog grids) with no equivalent in CV/profile.
-// When real branding data is present we always hide them — otherwise
+// When real branding data is present we always hide them, otherwise
 // the live page shows quotes from people who don't exist + made-up
 // stats. Designers can preview them by removing the data-cp-fluff
 // attribute (picker thumbnails render WITHOUT __cp_data so fluff
@@ -186,7 +186,7 @@ for (var f = 0; f < fluffNodes.length; f++) {
   fluffNodes[f].setAttribute('data-cp-hidden', '1');
 }
 
-// ---- Empty placeholders ---------------------------------------
+// Empty placeholders
 // data-cp-empty="<name>" is inverse: shown ONLY when the section is
 // empty. Useful for "Belum ada proyek" hints inside a section the
 // designer wants kept visible.
@@ -203,10 +203,10 @@ Object.keys(emptyMap).forEach(function(k) {
   }
 });
 
-// ---- Nav link -> hidden section sync ---------------------------
+// Nav link -> hidden section sync
 // Both hideSection() (has.* driven) and the fluff-hider above mark
 // their target with data-cp-hidden="1". Nav markup (.desktop-nav,
-// .drawer/.mobile-drawer, .footer-nav, .bottom-nav) is static HTML —
+// .drawer/.mobile-drawer, .footer-nav, .bottom-nav) is static HTML, 
 // it has no idea a section it links to just disappeared. Without
 // this, a user who hasn't filled in e.g. Skills still ships a "Skills"
 // nav item that scrolls to a display:none target and looks broken.
@@ -232,12 +232,12 @@ try {
   try { console.warn('[CareerPack hydrator] nav sync failed', e); } catch (_) {}
 }
 
-// ---- Hero shrink after fluff removal ---------------------------
+// Hero shrink after fluff removal
 // Some templates size a hero/grid section with a large viewport-based
 // min-height tuned for its FULL column count. Fluff columns inside
 // that grid (e.g. a "Guiding Principles" aside) are always hidden on
 // real-data pages, so the section keeps its full-viewport height with
-// nothing left to fill it — a large dead gap before the next section.
+// nothing left to fill it, a large dead gap before the next section.
 // Clearing min-height on the immediate grid/flex parent of a just-
 // hidden fluff node lets it shrink to fit the content that's actually
 // left. Scoped to the direct parent only, so it never touches

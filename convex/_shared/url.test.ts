@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { sanitizeActionUrl } from "./url";
 
-describe("sanitizeActionUrl — allowlist basics", () => {
+describe("sanitizeActionUrl, allowlist basics", () => {
   it("rejects javascript: / data: / file: / vbscript: schemes", () => {
     expect(sanitizeActionUrl("javascript:alert(1)")).toBe("");
     expect(sanitizeActionUrl("data:text/html,x")).toBe("");
@@ -30,7 +30,7 @@ describe("sanitizeActionUrl — allowlist basics", () => {
   });
 });
 
-describe("sanitizeActionUrl — protocol-relative open-redirect regression", () => {
+describe("sanitizeActionUrl, protocol-relative open-redirect regression", () => {
   // `//evil.com`, `/\evil.com`, `//\evil.com`, `///evil.com` all start with
   // `/` so a char[1]-only guard accepted them, but the browser resolves them
   // OFF-origin (open-redirect / phishing via a notification actionUrl Link).
@@ -51,7 +51,7 @@ describe("sanitizeActionUrl — protocol-relative open-redirect regression", () 
   });
 });
 
-describe("sanitizeActionUrl — interior-whitespace open-redirect regression (2026-06-15)", () => {
+describe("sanitizeActionUrl, interior-whitespace open-redirect regression (2026-06-15)", () => {
   // trimSafe keeps interior tab/newline/CR/space for prose, and the browser
   // collapses interior whitespace out of a URL at parse time — so a
   // slash + <whitespace> + slash candidate resolves to a protocol-relative
@@ -77,7 +77,7 @@ describe("sanitizeActionUrl — interior-whitespace open-redirect regression (20
   });
 });
 
-describe("sanitizeActionUrl — whitespace-split dangerous scheme regression", () => {
+describe("sanitizeActionUrl, whitespace-split dangerous scheme regression", () => {
   it("rejects tab-split javascript:", () => {
     expect(sanitizeActionUrl("java\tscript:alert(1)")).toBe("");
   });
@@ -98,7 +98,7 @@ describe("sanitizeActionUrl — whitespace-split dangerous scheme regression", (
   });
 });
 
-describe("sanitizeActionUrl — does not over-strip legitimate values", () => {
+describe("sanitizeActionUrl, does not over-strip legitimate values", () => {
   it("does not mangle a legit port colon", () => {
     expect(sanitizeActionUrl("https://example.com:8080/p")).toBe(
       "https://example.com:8080/p",

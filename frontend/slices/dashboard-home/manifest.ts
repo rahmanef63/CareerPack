@@ -19,7 +19,7 @@ export const dashboardHomeManifest: SliceManifest = {
       id: "dashboard.get-overview",
       label: "Ringkasan dashboard saya",
       description:
-        "Ambil ringkasan profil user — completeness %, daftar field yang missing, role, target role. Pakai untuk 'gimana progres profil saya', 'apa yang harus saya lengkapi'.",
+        "Ambil ringkasan profil user, completeness %, daftar field yang missing, role, target role. Pakai untuk 'gimana progres profil saya', 'apa yang harus saya lengkapi'.",
       kind: "query",
     },
   ],

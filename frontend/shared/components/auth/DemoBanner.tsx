@@ -44,7 +44,7 @@ export function DemoBanner() {
               forgive, so the banner now says the true thing up front. */}
           <p className="text-xs text-muted-foreground">
             Coba semua fitur tanpa daftar. Yang Anda buat di sini tersimpan di
-            browser ini saja dan tidak ikut terbawa saat mendaftar — daftar
+            browser ini saja dan tidak ikut terbawa saat mendaftar, daftar
             gratis kalau sudah siap menyimpan pekerjaan Anda sungguhan.
           </p>
         </div>

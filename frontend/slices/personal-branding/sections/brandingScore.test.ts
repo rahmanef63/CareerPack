@@ -49,7 +49,7 @@ describe("scoreBranding", () => {
     }
   });
 
-  it("name carries 10 pt — present awards full, absent zero", () => {
+  it("name carries 10 pt, present awards full, absent zero", () => {
     const filled = scoreBranding(
       emptyBranding({
         identity: {

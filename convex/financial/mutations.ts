@@ -144,7 +144,7 @@ export const deleteFinancialPlan = mutation({
   },
 });
 
-// ----- Budget envelopes -----
+// Budget envelopes
 
 const VALID_ICONS = [
   "Home",

@@ -120,7 +120,7 @@ describe("malformed hashes return false without throwing", () => {
     ).resolves.toBe(false);
   });
 
-  it("crafted empty salt segment (pbkdf2v2__<derived>) — false, not a throw", async () => {
+  it("crafted empty salt segment (pbkdf2v2__<derived>), false, not a throw", async () => {
     // Known prefix + exactly 3 parts, but the salt segment is empty, so the
     // old `parts[1].match(/.{2}/g)!.map(...)` dereferenced null and threw a
     // TypeError. The salt guard must short-circuit to false without throwing.
@@ -132,7 +132,7 @@ describe("malformed hashes return false without throwing", () => {
     ).resolves.toBe(false);
   });
 
-  it("odd-length / non-hex salt segment — false, not a throw", async () => {
+  it("odd-length / non-hex salt segment, false, not a throw", async () => {
     // Odd-length salt also makes `.match(/.{2}/g)` drop the trailing nibble
     // (or return null for length 1); a non-hex char yields NaN bytes. Both
     // are malformed and must be rejected without throwing.

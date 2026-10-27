@@ -35,7 +35,7 @@ describe("aiUnavailableError", () => {
     expect(ours).not.toContain("Setelan → AI");
   });
 
-  it("never says 'quota' — notify.ts rewrites that word into the per-user-limit copy", () => {
+  it("never says 'quota', notify.ts rewrites that word into the per-user-limit copy", () => {
     // A KNOWN_ERRORS hit would replace these messages with "Anda sudah mencapai
     // batas pemakaian", i.e. blame the user for our empty balance. "kuota" (the
     // Indonesian spelling, used in the 402 copy) does not match that pattern.

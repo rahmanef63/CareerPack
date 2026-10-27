@@ -219,7 +219,7 @@ export function PhotoPicker({
       {/* Status hint when photo is set via external URL */}
       {hasPhoto && !hasStorage && (
         <p className="text-xs text-muted-foreground">
-          Foto via URL eksternal — pastikan link tetap aktif.
+          Foto via URL eksternal, pastikan link tetap aktif.
         </p>
       )}
 

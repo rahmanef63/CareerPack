@@ -386,7 +386,7 @@ export const appendExperience = mutation({
   handler: async (ctx, args) => {
     const userId = await requireUser(ctx);
     const cvId = args.cvId ?? (await resolveCVId(ctx, userId));
-    if (!cvId) throw new Error("Belum ada CV — buat CV dulu sebelum tambah pengalaman.");
+    if (!cvId) throw new Error("Belum ada CV, buat CV dulu sebelum tambah pengalaman.");
     await requireOwnedDoc(ctx, cvId, "CV");
     const cv = await ctx.db.get(cvId);
     if (!cv) throw new Error("CV tidak ditemukan");
@@ -418,7 +418,7 @@ export const appendSkills = mutation({
   handler: async (ctx, args) => {
     const userId = await requireUser(ctx);
     const cvId = args.cvId ?? (await resolveCVId(ctx, userId));
-    if (!cvId) throw new Error("Belum ada CV — buat CV dulu sebelum tambah skill.");
+    if (!cvId) throw new Error("Belum ada CV, buat CV dulu sebelum tambah skill.");
     await requireOwnedDoc(ctx, cvId, "CV");
     const cv = await ctx.db.get(cvId);
     if (!cv) throw new Error("CV tidak ditemukan");
@@ -454,7 +454,7 @@ export const setSummary = mutation({
   handler: async (ctx, args) => {
     const userId = await requireUser(ctx);
     const cvId = args.cvId ?? (await resolveCVId(ctx, userId));
-    if (!cvId) throw new Error("Belum ada CV — buat CV dulu sebelum edit ringkasan.");
+    if (!cvId) throw new Error("Belum ada CV, buat CV dulu sebelum edit ringkasan.");
     await requireOwnedDoc(ctx, cvId, "CV");
     const cv = await ctx.db.get(cvId);
     if (!cv) throw new Error("CV tidak ditemukan");
@@ -489,7 +489,6 @@ export const _checkTranslateQuota = internalMutation({
   },
 });
 
-// ---------------------------------------------------------------------------
 // MCP write path (convex/mcp/tools/cv.ts). The read path and set-summary live
 // in convex/mcp/data/cv.ts; these four are here because they need
 // `cascadeRemoveCV` and `resolveCVId`, which are module-private to this file.
@@ -498,7 +497,6 @@ export const _checkTranslateQuota = internalMutation({
 // request carries no @convex-dev/auth session: `requireUser` throws and
 // `requireOwnedDoc` calls it, so identity arrives as an explicit `userId`
 // resolved from the bearer token and every document is re-checked here.
-// ---------------------------------------------------------------------------
 
 /** Mirrors CV_TEMPLATES in frontend/slices/cv-generator/constants. The public
  *  mutation takes any string; an MCP model inventing "professional" would
@@ -520,7 +518,7 @@ async function mcpTargetCV(
   cvId: Id<"cvs"> | undefined,
 ) {
   const resolved = cvId ?? (await resolveCVId(ctx, userId));
-  if (!resolved) throw new Error("Belum ada CV — buat CV dulu.");
+  if (!resolved) throw new Error("Belum ada CV, buat CV dulu.");
   const cv = await ctx.db.get(resolved);
   if (!cv || cv.userId !== userId) throw new Error("CV tidak ditemukan");
   return cv;

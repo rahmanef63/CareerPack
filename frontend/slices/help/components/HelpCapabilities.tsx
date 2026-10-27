@@ -36,7 +36,7 @@ export function HelpCapabilities() {
         }
         try {
           await submit({ subject, message });
-          notify.success("Feedback terkirim — terima kasih!");
+          notify.success("Feedback terkirim, terima kasih!");
         } catch (err) {
           notify.fromError(err, "Gagal kirim feedback");
         }

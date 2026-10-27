@@ -210,7 +210,7 @@ export function ResourceTable<T>({
             </ResponsiveAlertDialogTitle>
             <ResponsiveAlertDialogDescription>
               Tindakan ini tidak bisa dibatalkan. Data yang dihapus
-              tidak masuk ke riwayat batch — pertimbangkan untuk
+              tidak masuk ke riwayat batch, pertimbangkan untuk
               mengekspor JSON lebih dulu.
             </ResponsiveAlertDialogDescription>
           </ResponsiveAlertDialogHeader>

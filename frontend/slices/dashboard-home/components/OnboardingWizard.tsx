@@ -82,7 +82,7 @@ export function OnboardingWizard({ open, onOpenChange }: OnboardingWizardProps) 
     if (!v) return;
     if (skills.includes(v)) return;
     if (skills.length >= 12) {
-      notify.error("Maksimum 12 skill dulu — bisa tambah lebih banyak nanti");
+      notify.error("Maksimum 12 skill dulu, bisa tambah lebih banyak nanti");
       return;
     }
     setSkills([...skills, v]);
@@ -123,7 +123,7 @@ export function OnboardingWizard({ open, onOpenChange }: OnboardingWizardProps) 
   };
 
   const handleFinish = () => {
-    notify.success("Setup selesai — selamat menggunakan CareerPack 🎉");
+    notify.success("Setup selesai, selamat menggunakan CareerPack 🎉");
     handleClose();
   };
 
@@ -138,7 +138,7 @@ export function OnboardingWizard({ open, onOpenChange }: OnboardingWizardProps) 
         <ResponsiveDialogHeader>
           <ResponsiveDialogTitle className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-brand" />
-            Setup Cepat — 60 detik
+            Setup Cepat, 60 detik
           </ResponsiveDialogTitle>
           <ResponsiveDialogDescription>
             Empat langkah untuk personalisasi rekomendasi lowongan + ATS scan.
@@ -267,13 +267,13 @@ export function OnboardingWizard({ open, onOpenChange }: OnboardingWizardProps) 
             <div className="space-y-4">
               <h3 className="text-sm font-semibold">4. Import CV (opsional)</h3>
               <p className="text-sm text-muted-foreground">
-                Punya CV existing? Paste teks atau upload PDF — AI ekstrak otomatis ke
+                Punya CV existing? Paste teks atau upload PDF, AI ekstrak otomatis ke
                 pengalaman, pendidikan, projects.
               </p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-xl border border-dashed border-border bg-muted/30 p-4 text-center">
                   <Sparkles className="mx-auto mb-2 h-5 w-5 text-brand" />
-                  <p className="mb-3 text-xs font-medium">Quick Fill — paste teks</p>
+                  <p className="mb-3 text-xs font-medium">Quick Fill, paste teks</p>
                   <QuickFillButton variant="default" size="sm" className="gap-1.5 bg-brand hover:bg-brand" />
                 </div>
                 <div className="rounded-xl border border-dashed border-border bg-muted/30 p-4 text-center">

@@ -18,12 +18,12 @@ import type { AutoToggles } from "../../../../convex/profile/autoBlocks";
 export type CtaType = "link" | "email" | "calendly" | "download";
 
 export interface FormState {
-  // ---- identity ----------------------------------------------------
+  // identity
   enabled: boolean;
   slug: string;
   headline: string;
 
-  // ---- hero opt-in toggles ----------------------------------------
+  // hero opt-in toggles
   avatarShow: boolean;
   bioShow: boolean;
   skillsShow: boolean;
@@ -31,15 +31,15 @@ export interface FormState {
   locationShow: boolean;
   portfolioShow: boolean;
 
-  // ---- contact ----------------------------------------------------
+  // contact
   contactEmail: string;
   linkedinUrl: string;
   portfolioUrl: string;
 
-  // ---- discovery --------------------------------------------------
+  // discovery
   allowIndex: boolean;
 
-  // ---- page ---------------------------------------------------------
+  // page
   /** Which built-in template renders when `html` is empty. */
   theme: PersonalBrandingTheme;
   autoToggles: AutoToggles;
@@ -53,12 +53,12 @@ export interface FormState {
    */
   html: string;
 
-  // ---- share & export (opt-in per-format) -------------------------
+  // share & export (opt-in per-format)
   htmlExport: boolean;
   embedExport: boolean;
   promptExport: boolean;
 
-  // ---- availability + CTA + section order -------------------------
+  // availability + CTA + section order
   availableForHire: boolean;
   availabilityNote: string;
   ctaLabel: string;

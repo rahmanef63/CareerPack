@@ -67,7 +67,7 @@ export function AISkillsPanel() {
     try {
       const r = await seed({});
       notify.success(
-        `Seed selesai — ${r.inserted} baru, ${r.updated} diperbarui, ${r.skipped} dilewati / ${r.total} total`,
+        `Seed selesai, ${r.inserted} baru, ${r.updated} diperbarui, ${r.skipped} dilewati / ${r.total} total`,
       );
     } catch (err) {
       notify.fromError(err, "Gagal memuat default");

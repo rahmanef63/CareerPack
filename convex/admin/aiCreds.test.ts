@@ -105,7 +105,7 @@ describe("reencryptAICreds", () => {
     expect(rows.user).toContain("");
   });
 
-  it("is idempotent — a second pass finds nothing left to do", async () => {
+  it("is idempotent, a second pass finds nothing left to do", async () => {
     process.env[SECRET] = "passphrase-uji";
     const t = convexTest(schema, modules);
     await seed(t);

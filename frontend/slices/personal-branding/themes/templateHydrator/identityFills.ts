@@ -5,7 +5,7 @@
  * section-visibility flags.
  */
 export const HYDRATOR_IDENTITY_FILLS = String.raw`
-// ---- Identity ---------------------------------------------------
+// Identity
 var id = d.identity || {};
 fill(document, 'name', id.name);
 fill(document, 'headline', id.headline);
@@ -48,22 +48,22 @@ if (!id.avatarUrl) {
   }
 }
 
-// ---- About ------------------------------------------------------
+// About
 fill(document, 'bio', (d.about && d.about.bio) || '');
 fill(document, 'summary', (d.about && d.about.summary) || '');
 
-// ---- Skills (chips) --------------------------------------------
+// Skills (chips)
 renderList('skills', d.skills || [], function(node, name) {
   fill(node, 'skill-name', name);
 });
 
-// ---- Experience -------------------------------------------------
+// Experience
 renderList('experience', d.experience || [], function(node, item) {
   fill(node, 'exp-company', item.company);
   fill(node, 'exp-position', item.position);
   var period;
-  if (item.current) period = item.startDate + ' — Sekarang';
-  else if (item.startDate && item.endDate) period = item.startDate + ' — ' + item.endDate;
+  if (item.current) period = item.startDate + ', Sekarang';
+  else if (item.startDate && item.endDate) period = item.startDate + ', ' + item.endDate;
   else period = item.startDate || item.endDate || '';
   fill(node, 'exp-period', period);
   fill(node, 'exp-description', item.description);
@@ -95,19 +95,19 @@ renderList('experience', d.experience || [], function(node, item) {
   }
 });
 
-// ---- Education -------------------------------------------------
+// Education
 renderList('education', d.education || [], function(node, item) {
   fill(node, 'edu-institution', item.institution);
   fill(node, 'edu-degree', item.degree);
   fill(node, 'edu-field', item.field);
   var period;
-  if (item.startDate && item.endDate) period = item.startDate + ' — ' + item.endDate;
+  if (item.startDate && item.endDate) period = item.startDate + ', ' + item.endDate;
   else period = item.startDate || item.endDate || '';
   fill(node, 'edu-period', period);
   fill(node, 'edu-gpa', item.gpa);
 });
 
-// ---- Projects --------------------------------------------------
+// Projects
 renderList('projects', d.projects || [], function(node, item) {
   fill(node, 'proj-title', item.title);
   fill(node, 'proj-description', item.description);
@@ -116,7 +116,7 @@ renderList('projects', d.projects || [], function(node, item) {
   fill(node, 'proj-link', item.link || '');
   // Cover photo: only ever show the user's OWN coverUrl. Templates
   // ship this <img> with a hardcoded placeholder photo in their
-  // markup (no data-cp binding) — with no per-item fallback, cloning
+  // markup (no data-cp binding), with no per-item fallback, cloning
   // it for N projects put the identical stock photo on every single
   // card. Hide the image and flag the card as cover-less when there's
   // no real photo so template CSS can show the emoji/category treatment
@@ -162,25 +162,25 @@ renderList('projects', d.projects || [], function(node, item) {
   }
 });
 
-// ---- Certifications --------------------------------------------
+// Certifications
 renderList('certifications', d.certifications || [], function(node, item) {
   fill(node, 'cert-name', item.name);
   fill(node, 'cert-issuer', item.issuer);
   fill(node, 'cert-date', item.date);
 });
 
-// ---- Languages -------------------------------------------------
+// Languages
 renderList('languages', d.languages || [], function(node, item) {
   fill(node, 'lang-name', item.language);
   fill(node, 'lang-proficiency', item.proficiency);
 });
 
-// ---- Force reveal animations active --------------------------
+// Force reveal animations active
 // Templates wrap content in .reveal / .js-reveal which start at
 // opacity:0 and fade in only after IntersectionObserver fires
 // .is-visible / .in-view. In a sandboxed srcdoc iframe the IO
 // races against the iframe's initial 0x0 size and frequently
-// never fires, leaving the hero stuck invisible — even though
+// never fires, leaving the hero stuck invisible, even though
 // the hydrator filled the text. Force the visible state here
 // (and inject a CSS override) so real-data renders are
 // bullet-proof. Mock previews in the picker still animate.
@@ -202,7 +202,7 @@ try {
   try { console.warn('[CareerPack hydrator] reveal override failed', e); } catch (_) {}
 }
 
-// ---- Section visibility ---------------------------------------
+// Section visibility
 var has = d.has || {};
 hideSection('about', !has.about);
 hideSection('skills', !has.skills);

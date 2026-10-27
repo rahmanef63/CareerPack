@@ -76,7 +76,7 @@ export const financialCalculatorManifest: SliceManifest = {
       id: "financial.delete-budget",
       label: "Hapus variabel anggaran",
       description:
-        "Hapus 1 variabel anggaran berdasarkan id. Aksi destructive — perlu approval.",
+        "Hapus 1 variabel anggaran berdasarkan id. Aksi destructive, perlu approval.",
       kind: "mutation",
       cta: "Hapus variabel",
       args: {

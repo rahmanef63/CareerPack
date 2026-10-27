@@ -67,7 +67,7 @@ export function ActionEfficacyCard() {
         </CardTitle>
         <CardDescription className="text-xs">
           Rasio penyelesaian per kategori aksi quest kamu. Engine pakai
-          ini buat rekomendasi alokasi waktu — kategori dengan
+          ini buat rekomendasi alokasi waktu, kategori dengan
           completion rate tinggi diprioritaskan di plan berikutnya.
         </CardDescription>
       </CardHeader>

@@ -65,7 +65,7 @@ export const mockInterviewTools: ToolDef[] = [
   {
     name: "mock_interview_list",
     description:
-      "List the user's mock interview sessions, newest first: role, type, difficulty, how many questions were answered, the overall score, and when the session started and finished. USE THIS FIRST for any question about interview practice ('how am I doing', 'what did I score last time') and to get an interview_id for the other mock_interview_* tools. Returns a summary only — call mock_interview_get for the questions and answers of one session.",
+      "List the user's mock interview sessions, newest first: role, type, difficulty, how many questions were answered, the overall score, and when the session started and finished. USE THIS FIRST for any question about interview practice ('how am I doing', 'what did I score last time') and to get an interview_id for the other mock_interview_* tools. Returns a summary only, call mock_interview_get for the questions and answers of one session.",
     inputSchema: {
       type: "object",
       properties: {
@@ -93,7 +93,7 @@ export const mockInterviewTools: ToolDef[] = [
   {
     name: "mock_interview_get",
     description:
-      "Read one practice session in full: every question with the answer the user gave, the feedback it got and its score, plus the closing feedback. Use it before commenting on how someone answered, so the critique is about what they actually said. Each question carries a `number` — that is what mock_interview_answer takes. Returns null if no session with that id belongs to the user.",
+      "Read one practice session in full: every question with the answer the user gave, the feedback it got and its score, plus the closing feedback. Use it before commenting on how someone answered, so the critique is about what they actually said. Each question carries a `number`, that is what mock_interview_answer takes. Returns null if no session with that id belongs to the user.",
     inputSchema: {
       type: "object",
       properties: {
@@ -122,7 +122,7 @@ export const mockInterviewTools: ToolDef[] = [
   {
     name: "mock_interview_start",
     description:
-      "Open a practice session with the questions YOU wrote, then ask them one at a time in the conversation. Call this before asking the first question, not after the interview — the session is saved as you go, so a chat that ends early still leaves the user their answers. Write the questions in the language the user is speaking (usually Indonesian) and tailor them to the role. Returns interview_id and question_count; questions are then addressed by position, 1..question_count. Do not use this to record a session that already happened elsewhere.",
+      "Open a practice session with the questions YOU wrote, then ask them one at a time in the conversation. Call this before asking the first question, not after the interview, the session is saved as you go, so a chat that ends early still leaves the user their answers. Write the questions in the language the user is speaking (usually Indonesian) and tailor them to the role. Returns interview_id and question_count; questions are then addressed by position, 1..question_count. Do not use this to record a session that already happened elsewhere.",
     inputSchema: {
       type: "object",
       properties: {
@@ -203,7 +203,7 @@ export const mockInterviewTools: ToolDef[] = [
   {
     name: "mock_interview_answer",
     description:
-      "Save the user's answer to one question of an open session, together with your critique of it. Call this right after they answer, before you ask the next question — that way the feedback is on record even if the conversation stops. question_number is the 1-based position from mock_interview_start or mock_interview_get. score is 0-100 for THIS answer (the app shows it per question); omit it if you are not scoring. Calling it again for the same number overwrites that answer.",
+      "Save the user's answer to one question of an open session, together with your critique of it. Call this right after they answer, before you ask the next question, that way the feedback is on record even if the conversation stops. question_number is the 1-based position from mock_interview_start or mock_interview_get. score is 0-100 for THIS answer (the app shows it per question); omit it if you are not scoring. Calling it again for the same number overwrites that answer.",
     inputSchema: {
       type: "object",
       properties: {
@@ -222,7 +222,7 @@ export const mockInterviewTools: ToolDef[] = [
         feedback: {
           type: "string",
           description:
-            "Your critique of this answer — what worked, what to fix. Same language as the answer. Max 5000 characters.",
+            "Your critique of this answer, what worked, what to fix. Same language as the answer. Max 5000 characters.",
         },
         score: {
           type: "number",
@@ -253,7 +253,7 @@ export const mockInterviewTools: ToolDef[] = [
   {
     name: "mock_interview_finish",
     description:
-      "Close a session with an overall 0-100 score and a summary of how the user did. interview_id is the one mock_interview_start returned. Call it once, after the last answer is saved — this is what makes the session count as completed in the dashboard's average-score and practice-time stats. The elapsed time is measured from when the session was opened, so do not try to supply it. Write the summary in the language the interview was held in.",
+      "Close a session with an overall 0-100 score and a summary of how the user did. interview_id is the one mock_interview_start returned. Call it once, after the last answer is saved, this is what makes the session count as completed in the dashboard's average-score and practice-time stats. The elapsed time is measured from when the session was opened, so do not try to supply it. Write the summary in the language the interview was held in.",
     inputSchema: {
       type: "object",
       properties: {

@@ -79,7 +79,7 @@ export function RoadmapNodeComponent({
           aria-current={isSelected ? "true" : undefined}
           aria-label={
             isLocked
-              ? `${node.title} terkunci — selesaikan prasyaratnya dulu`
+              ? `${node.title} terkunci, selesaikan prasyaratnya dulu`
               : `Lihat detail topik ${node.title}`
           }
           className="absolute inset-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-default"

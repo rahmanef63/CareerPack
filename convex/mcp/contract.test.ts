@@ -62,7 +62,7 @@ describe("satisfiesScope", () => {
 
   it("lets a read token read", () => expect(satisfiesScope(read, SCOPE.READ)).toBe(true));
 
-  it("does NOT let a read token write — the hole this closes", () => {
+  it("does NOT let a read token write, the hole this closes", () => {
     expect(satisfiesScope(read, SCOPE.WRITE)).toBe(false);
   });
 

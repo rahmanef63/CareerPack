@@ -90,7 +90,7 @@ export function EngineSeedPanel() {
           </CardTitle>
           <CardDescription>
             Muat (atau perbarui) data katalog yang dibutuhkan engine
-            CareerPack. Idempoten — aman di-klik ulang setelah edit
+            CareerPack. Idempoten, aman di-klik ulang setelah edit
             file seed di repo.
           </CardDescription>
         </CardHeader>
@@ -173,7 +173,7 @@ export function EngineSeedPanel() {
         </CardHeader>
         <CardContent className="space-y-2 text-xs text-muted-foreground">
           <p>
-            <strong>Idempoten</strong> — aman dijalankan ulang. Patch hanya
+            <strong>Idempoten</strong>, aman dijalankan ulang. Patch hanya
             kalau isi seed berubah; hanya baris baru yang di-insert.
           </p>
           <p>
@@ -189,7 +189,7 @@ export function EngineSeedPanel() {
           </p>
           <p>
             <strong>Hapus permanen</strong> tidak pernah dilakukan oleh seed.
-            Kalau seed dihapus dari repo, barisnya di DB tetap ada — bersihkan
+            Kalau seed dihapus dari repo, barisnya di DB tetap ada, bersihkan
             manual lewat Convex dashboard atau tambah migration mutation.
           </p>
         </CardContent>

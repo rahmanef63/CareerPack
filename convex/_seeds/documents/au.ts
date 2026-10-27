@@ -4,7 +4,7 @@ export const AU_DOCS: SeedCountryDocs = {
   country: "AU",
   countryLabel: "Australia",
   flag: "🇦🇺",
-  description: "Dokumen untuk Skills in Demand visa (subclass 482 — nama baru sejak 7 Des 2024, gantikan TSS), skilled independent 189/190/491, Graduate Visa (485), Working Holiday (462).",
+  description: "Dokumen untuk Skills in Demand visa (subclass 482, nama baru sejak 7 Des 2024, gantikan TSS), skilled independent 189/190/491, Graduate Visa (485), Working Holiday (462).",
   documents: [
     {
       id: "au-ielts-7",
@@ -29,7 +29,7 @@ export const AU_DOCS: SeedCountryDocs = {
     },
     {
       id: "au-nomination-482",
-      title: "Sponsor Nomination — Skills in Demand visa (482)",
+      title: "Sponsor Nomination, Skills in Demand visa (482)",
       description: "Sponsor harus Australian-business + occupation di Core Skills Occupation List (CSOL, gantikan STSOL/MLTSSL). Tiga jalur: Specialist Skills (tanpa daftar occupation, gaji tinggi), Core Skills (CSOL), Essential Skills.",
       category: "employment",
       required: false,
@@ -88,8 +88,8 @@ export const AU_DOCS: SeedCountryDocs = {
     },
   ],
   sources: [
-    { label: "Home Affairs — Skills in Demand visa (subclass 482)", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482" },
-    { label: "Home Affairs — jalur Core Skills", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/core-skills-stream" },
+    { label: "Home Affairs, Skills in Demand visa (subclass 482)", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482" },
+    { label: "Home Affairs, jalur Core Skills", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482/core-skills-stream" },
   ],
   lastVerified: "2026-08-31",
 };

@@ -56,7 +56,7 @@ export const cvGeneratorManifest: SliceManifest = {
       id: "cv.add-experience",
       label: "Tambah pengalaman kerja",
       description:
-        "Append 1 entri pengalaman ke CV. cvId opsional — tanpa cvId akan pakai CV default user. Tanggal pakai format YYYY-MM (mis. '2024-01'). Kalau masih bekerja di sana set current=true dan kosongkan endDate.",
+        "Append 1 entri pengalaman ke CV. cvId opsional, tanpa cvId akan pakai CV default user. Tanggal pakai format YYYY-MM (mis. '2024-01'). Kalau masih bekerja di sana set current=true dan kosongkan endDate.",
       kind: "mutation",
       cta: "Tambah pengalaman",
       args: {
@@ -73,7 +73,7 @@ export const cvGeneratorManifest: SliceManifest = {
       id: "cv.add-skills",
       label: "Tambah skill ke CV",
       description:
-        "Append skill baru ke CV (duplikat di-skip case-insensitive). cvId opsional — tanpa cvId pakai CV default. Skills berupa array string singkat (mis. ['React', 'TypeScript', 'Node.js']).",
+        "Append skill baru ke CV (duplikat di-skip case-insensitive). cvId opsional, tanpa cvId pakai CV default. Skills berupa array string singkat (mis. ['React', 'TypeScript', 'Node.js']).",
       kind: "mutation",
       cta: "Tambah skill",
       args: {
@@ -86,7 +86,7 @@ export const cvGeneratorManifest: SliceManifest = {
       id: "cv.update-summary",
       label: "Update ringkasan profesional",
       description:
-        "Ganti field summary di CV (1-3 kalimat ringkas). cvId opsional — tanpa cvId pakai CV default. Pakai untuk permintaan 'perbaiki ringkasan CV', 'tulis ulang summary CV', dll.",
+        "Ganti field summary di CV (1-3 kalimat ringkas). cvId opsional, tanpa cvId pakai CV default. Pakai untuk permintaan 'perbaiki ringkasan CV', 'tulis ulang summary CV', dll.",
       kind: "mutation",
       cta: "Simpan ringkasan",
       args: {
@@ -98,7 +98,7 @@ export const cvGeneratorManifest: SliceManifest = {
       id: "cv.delete",
       label: "Hapus CV",
       description:
-        "Hapus 1 CV berdasarkan cvId. Cascade: ATS scans yang terkait ikut terhapus, tapi lamaran kerja yang ter-link cvId-nya tetap (cvId di-unset). Aksi destructive — perlu persetujuan user.",
+        "Hapus 1 CV berdasarkan cvId. Cascade: ATS scans yang terkait ikut terhapus, tapi lamaran kerja yang ter-link cvId-nya tetap (cvId di-unset). Aksi destructive, perlu persetujuan user.",
       kind: "mutation",
       cta: "Hapus CV",
       args: {

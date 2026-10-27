@@ -8,9 +8,7 @@ import { assertSlug } from "./slug";
 /** Ceiling on slugs emitted into /sitemap.xml per request. */
 const MAX_SITEMAP_SLUGS = 5000;
 
-// ---------------------------------------------------------------------
 // Current user / private profile
-// ---------------------------------------------------------------------
 
 export const getCurrentUser = query({
   args: {},
@@ -223,7 +221,7 @@ export const _getCompactUserContext = internalQuery({
       lines.push(`Personal branding aktif (slug: ${profile.publicSlug ?? "?"})`);
     }
     if (profile?.publicAvailableForHire) {
-      lines.push(`Status: open for hire${profile.publicAvailabilityNote ? ` — ${profile.publicAvailabilityNote}` : ""}`);
+      lines.push(`Status: open for hire${profile.publicAvailabilityNote ? `, ${profile.publicAvailabilityNote}` : ""}`);
     }
 
     const cvs = await ctx.db
@@ -252,7 +250,7 @@ export const _getCompactUserContext = internalQuery({
       const breakdown = Array.from(byStatus.entries())
         .map(([s, c]) => `${c} ${s}`)
         .join(", ");
-      lines.push(`Lamaran kerja: ${apps.length} total — ${breakdown}`);
+      lines.push(`Lamaran kerja: ${apps.length} total, ${breakdown}`);
     }
 
     const roadmaps = await ctx.db
@@ -328,9 +326,7 @@ export const getUserStats = query({
   },
 });
 
-// ---------------------------------------------------------------------
 // Public profile (/[slug])
-// ---------------------------------------------------------------------
 
 export const isSlugAvailable = query({
   args: { slug: v.string() },

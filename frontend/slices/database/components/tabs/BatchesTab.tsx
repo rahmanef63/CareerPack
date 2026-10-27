@@ -29,7 +29,7 @@ export function BatchesTab() {
     setPendingId(id);
     try {
       const res = await undoBatch({ batchId: id });
-      notify.success(`Impor dibatalkan — ${res.deleted} baris dihapus.`);
+      notify.success(`Impor dibatalkan, ${res.deleted} baris dihapus.`);
     } catch (err) {
       notify.fromError(err, "Gagal membatalkan impor");
     } finally {

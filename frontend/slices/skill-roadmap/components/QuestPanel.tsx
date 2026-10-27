@@ -181,7 +181,7 @@ export function QuestPanel({ targetNodeSlug }: { targetNodeSlug?: string }) {
           payload: a.payload,
         })),
       });
-      notify.success(`Quest "${plan.title}" dibuat — ${plan.actions.length} aksi siap dijalankan`);
+      notify.success(`Quest "${plan.title}" dibuat, ${plan.actions.length} aksi siap dijalankan`);
       setIntent("");
     } catch (err) {
       notify.fromError(err, "Gagal compile plan");
@@ -242,7 +242,7 @@ export function QuestPanel({ targetNodeSlug }: { targetNodeSlug?: string }) {
             </Badge>
           </CardTitle>
           <CardDescription className="text-xs">
-            Tulis niat karier kamu — engine compile jadi checklist aksi
+            Tulis niat karier kamu, engine compile jadi checklist aksi
             terstruktur lintas slice (skill, kalender, CV tailor, lowongan,
             dokumen). Aksi dibatasi vocab terkontrol, bukan output bebas LLM.
           </CardDescription>

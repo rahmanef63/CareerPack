@@ -87,18 +87,18 @@ export const mergeUserData = internalMutation({
     // different addresses would be a data leak with a friendly name on it.
     if (!from.email || from.email.toLowerCase() !== (to.email ?? "").toLowerCase()) {
       throw new Error(
-        `Email berbeda — ${from.email ?? "(kosong)"} vs ${to.email ?? "(kosong)"}`,
+        `Email berbeda, ${from.email ?? "(kosong)"} vs ${to.email ?? "(kosong)"}`,
       );
     }
 
     const drop = new Set<string>((args.deleteCvIds ?? []).map(String));
 
-    // ---- Delete the CVs that are not worth moving -----------------------
+    // Delete the CVs that are not worth moving
     let deletedCvs = 0;
     for (const cvId of args.deleteCvIds ?? []) {
       const cv = await ctx.db.get(cvId);
       if (!cv) {
-        notes.push(`CV ${cvId} sudah tidak ada — dilewati`);
+        notes.push(`CV ${cvId} sudah tidak ada, dilewati`);
         continue;
       }
       if (cv.userId !== args.fromUserId && cv.userId !== args.toUserId) {
@@ -129,7 +129,7 @@ export const mergeUserData = internalMutation({
       deletedCvs++;
     }
 
-    // ---- Fold one CV's set-like fields into another ----------------------
+    // Fold one CV's set-like fields into another
     let folded = "tidak ada";
     if (args.foldCvId && args.intoCvId) {
       const src = await ctx.db.get(args.foldCvId);
@@ -170,7 +170,7 @@ export const mergeUserData = internalMutation({
       folded = `+${addedSkills} skill, +${addedLangs} bahasa → CV ${String(args.intoCvId).slice(-8)}`;
     }
 
-    // ---- Move the rest --------------------------------------------------
+    // Move the rest
     const moved: string[] = [];
     for (const table of OWNED_LISTS) {
       // Full scan rather than `by_user`: these tables are per-user small, and
@@ -196,7 +196,7 @@ export const mergeUserData = internalMutation({
     if (args.setDefaultCvId) {
       const cv = await ctx.db.get(args.setDefaultCvId);
       if (!cv) {
-        notes.push("setDefaultCvId tidak ada — dilewati");
+        notes.push("setDefaultCvId tidak ada, dilewati");
       } else if (!dry) {
         const others = await ctx.db
           .query("cvs")
@@ -211,7 +211,7 @@ export const mergeUserData = internalMutation({
       }
     }
 
-    if (dry) notes.push("DRY RUN — tidak ada yang ditulis");
+    if (dry) notes.push("DRY RUN, tidak ada yang ditulis");
     return { moved, deletedCvs, folded, notes };
   },
 });

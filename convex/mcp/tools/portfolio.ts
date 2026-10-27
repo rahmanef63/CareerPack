@@ -81,7 +81,7 @@ export const portfolioTools: ToolDef[] = [
   {
     name: "portfolio_list",
     description:
-      "List the user's portfolio entries: item_id, title, description, category, date, whether it is featured, links, tech stack, role, client, outcomes and skills. USE THIS FIRST for anything about the user's work or proof of experience — portfolio_update and portfolio_delete both need an item_id and this is the only place they come from. Uploaded images and files are reported only as a count; the assistant cannot read or attach them. Capped at 200, most recently added first.",
+      "List the user's portfolio entries: item_id, title, description, category, date, whether it is featured, links, tech stack, role, client, outcomes and skills. USE THIS FIRST for anything about the user's work or proof of experience, portfolio_update and portfolio_delete both need an item_id and this is the only place they come from. Uploaded images and files are reported only as a count; the assistant cannot read or attach them. Capped at 200, most recently added first.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: {
       title: "List portfolio",
@@ -97,7 +97,7 @@ export const portfolioTools: ToolDef[] = [
   {
     name: "portfolio_create",
     description:
-      "Add one portfolio entry — a project, certification, talk, publication, award. title, description, category and date are required. category MUST be one of the listed values, spelled exactly ('openSource' is camelCase); use 'other' rather than inventing one. date is free text but write it as YYYY-MM or YYYY so entries sort sensibly. link is the single main URL (repo, live site, certificate); it does not carry images — attach those with portfolio_set_media after creating the entry. featured pins the entry to the top of the grid and to the user's public page — leave it off unless they ask.",
+      "Add one portfolio entry, a project, certification, talk, publication, award. title, description, category and date are required. category MUST be one of the listed values, spelled exactly ('openSource' is camelCase); use 'other' rather than inventing one. date is free text but write it as YYYY-MM or YYYY so entries sort sensibly. link is the single main URL (repo, live site, certificate); it does not carry images, attach those with portfolio_set_media after creating the entry. featured pins the entry to the top of the grid and to the user's public page, leave it off unless they ask.",
     inputSchema: {
       type: "object",
       properties: {
@@ -159,7 +159,7 @@ export const portfolioTools: ToolDef[] = [
   {
     name: "portfolio_update",
     description:
-      "Edit one portfolio entry, including pinning or unpinning it with featured. Needs an item_id from portfolio_list. Send ONLY the fields that change; every field sent REPLACES the stored value, and tech_stack replaces the whole array rather than appending — read the current list with portfolio_list and send the merged one. Uploaded media and typed links are untouched by this tool and can only be changed in the web app.",
+      "Edit one portfolio entry, including pinning or unpinning it with featured. Needs an item_id from portfolio_list. Send ONLY the fields that change; every field sent REPLACES the stored value, and tech_stack replaces the whole array rather than appending, read the current list with portfolio_list and send the merged one. Uploaded media and typed links are untouched by this tool and can only be changed in the web app.",
     inputSchema: {
       type: "object",
       properties: {
@@ -211,7 +211,7 @@ export const portfolioTools: ToolDef[] = [
   {
     name: "portfolio_delete",
     description:
-      "Permanently delete one portfolio entry, including any media attached to it in the web app. There is no undo, so confirm with the user first — and use portfolio_update with featured false when all they want is to take it off their public page.",
+      "Permanently delete one portfolio entry, including any media attached to it in the web app. There is no undo, so confirm with the user first, and use portfolio_update with featured false when all they want is to take it off their public page.",
     inputSchema: {
       type: "object",
       properties: {
@@ -237,7 +237,7 @@ export const portfolioTools: ToolDef[] = [
   {
     name: "portfolio_set_media",
     description:
-      "Attach images (or PDFs) from the user's Content Library to a portfolio entry, and set its thumbnail. This is the step that puts a picture on a project card: upload with files_upload_url + files_register first, then pass those file_ids here. The FIRST image becomes the thumbnail shown on the card and on the user's public page. It REPLACES whatever media the entry already had rather than adding to it, so pass the complete list you want — including any existing file_ids from files_list if you are adding to a set. Pass an empty list to strip the media and the thumbnail off entirely.",
+      "Attach images (or PDFs) from the user's Content Library to a portfolio entry, and set its thumbnail. This is the step that puts a picture on a project card: upload with files_upload_url + files_register first, then pass those file_ids here. The FIRST image becomes the thumbnail shown on the card and on the user's public page. It REPLACES whatever media the entry already had rather than adding to it, so pass the complete list you want, including any existing file_ids from files_list if you are adding to a set. Pass an empty list to strip the media and the thumbnail off entirely.",
     inputSchema: {
       type: "object",
       properties: {

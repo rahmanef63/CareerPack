@@ -14,6 +14,6 @@ import type { SliceManifest } from "@/shared/types/sliceManifest";
 export const databaseManifest: SliceManifest = {
   id: "database",
   label: "Data Saya",
-  description: "Semua data user dalam satu tabel — hapus massal, ekspor & impor JSON",
+  description: "Semua data user dalam satu tabel, hapus massal, ekspor & impor JSON",
   icon: Database,
 };

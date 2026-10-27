@@ -33,7 +33,7 @@ export const ID_DOCS: SeedCountryDocs = {
     {
       id: "id-npwp",
       title: "NPWP / NIK sebagai NPWP (Coretax)",
-      description: "Sejak integrasi Coretax, NIK KTP berfungsi sebagai NPWP — aktivasi akun Coretax tetap diperlukan. Wajib untuk kontrak kerja formal + remitansi luar negeri.",
+      description: "Sejak integrasi Coretax, NIK KTP berfungsi sebagai NPWP, aktivasi akun Coretax tetap diperlukan. Wajib untuk kontrak kerja formal + remitansi luar negeri.",
       category: "financial",
       required: true,
       issuingAuthority: "DJP Kemenkeu",
@@ -70,7 +70,7 @@ export const ID_DOCS: SeedCountryDocs = {
       category: "legal",
       required: false,
       issuingAuthority: "POLRI (skck.polri.go.id)",
-      notes: "Berlaku 6 bulan sejak diterbitkan, bukan 1 tahun — perpanjang mendekati tanggal submisi visa.",
+      notes: "Berlaku 6 bulan sejak diterbitkan, bukan 1 tahun, perpanjang mendekati tanggal submisi visa.",
     },
     {
       id: "id-ijazah",
@@ -103,10 +103,10 @@ export const ID_DOCS: SeedCountryDocs = {
     },
   ],
   sources: [
-    { label: "SKCK Online — POLRI", url: "https://skck.polri.go.id/" },
-    { label: "Portal Data Induk Ijazah — Kemendikdasmen", url: "https://ijazah.pendidikan.go.id/" },
+    { label: "SKCK Online, POLRI", url: "https://skck.polri.go.id/" },
+    { label: "Portal Data Induk Ijazah, Kemendikdasmen", url: "https://ijazah.pendidikan.go.id/" },
     { label: "Direktorat Jenderal Pajak (Coretax)", url: "https://pajak.go.id/" },
-    { label: "BPJS Ketenagakerjaan — layanan PMI", url: "https://pmi.bpjsketenagakerjaan.go.id/" },
+    { label: "BPJS Ketenagakerjaan, layanan PMI", url: "https://pmi.bpjsketenagakerjaan.go.id/" },
     { label: "Direktorat Jenderal Imigrasi (M-Paspor)", url: "https://www.imigrasi.go.id/" },
   ],
   lastVerified: "2026-08-31",

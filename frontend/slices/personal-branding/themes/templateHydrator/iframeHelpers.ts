@@ -13,7 +13,7 @@
  */
 export const TEMPLATE_IFRAME_HELPERS_JS = String.raw`
 (function() {
-  // ---- Anchor nav (D4) -----------------------------------------
+  // Anchor nav (D4)
   document.addEventListener('click', function(e) {
     var t = e.target;
     while (t && t !== document.body && t.tagName !== 'A') t = t.parentNode;
@@ -31,11 +31,11 @@ export const TEMPLATE_IFRAME_HELPERS_JS = String.raw`
     }
   }, true);
 
-  // ---- Floating mobile nav extraction --------------------------
+  // Floating mobile nav extraction
   // Auto templates ship a .floating-nav (.bottom-tabs / .tabbar /
   // .bottom-nav) styled with position:fixed. Inside a content-sized
   // iframe, position:fixed pins to the iframe BOX (= full document
-  // height), not the viewport — so the "fixed bottom nav" ends up
+  // height), not the viewport, so the "fixed bottom nav" ends up
   // glued to the very end of the page. We hide it in-iframe and
   // postMessage items to the parent which renders an actual
   // viewport-fixed nav outside the iframe.
@@ -49,7 +49,7 @@ export const TEMPLATE_IFRAME_HELPERS_JS = String.raw`
         var fhref = fa.getAttribute('href') || '';
         if (fhref.length < 2) continue;
         // Skip tabs pointing at a section the hydrator already hid
-        // (missing data, or permanently-hidden fluff) — otherwise the
+        // (missing data, or permanently-hidden fluff), otherwise the
         // parent-rendered floating nav ships a tab that scrolls to
         // nothing.
         var ftarget = document.getElementById(fhref.slice(1));
@@ -62,7 +62,7 @@ export const TEMPLATE_IFRAME_HELPERS_JS = String.raw`
         items.push({ id: fhref.slice(1), label: label, iconHtml: iconHtml });
         if (items.length >= 6) break;
       }
-      // Hide unconditionally — even on desktop the broken position is
+      // Hide unconditionally, even on desktop the broken position is
       // jarring and the templates' desktop nav already lives in
       // .site-header.
       fnav.style.cssText += ';display:none !important';
@@ -77,7 +77,7 @@ export const TEMPLATE_IFRAME_HELPERS_JS = String.raw`
     }
   } catch (e) {}
 
-  // ---- cp-goto from parent → scroll-to ------------------------
+  // cp-goto from parent → scroll-to
   // Parent's floating-nav buttons postMessage here when tapped. We
   // resolve the element, measure its top in iframe doc coords, and
   // bounce it back to the parent so the parent can scroll its own
@@ -98,7 +98,7 @@ export const TEMPLATE_IFRAME_HELPERS_JS = String.raw`
     } catch (e) {}
   });
 
-  // ---- Auto-resize via postMessage (D1, D10) -------------------
+  // Auto-resize via postMessage (D1, D10)
   function postSize() {
     try {
       var h = Math.max(

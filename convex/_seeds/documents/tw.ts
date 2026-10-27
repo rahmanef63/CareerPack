@@ -9,7 +9,7 @@ export const TW_DOCS: SeedCountryDocs = {
     {
       id: "tw-work-permit",
       title: "Izin Kerja (Work Permit)",
-      description: "Diajukan pemberi kerja SEBELUM kedatangan — wajib terbit dulu sebelum bekerja secara legal.",
+      description: "Diajukan pemberi kerja SEBELUM kedatangan, wajib terbit dulu sebelum bekerja secara legal.",
       category: "visa",
       required: true,
       issuingAuthority: "Workforce Development Agency (WDA), Kementerian Tenaga Kerja",
@@ -32,7 +32,7 @@ export const TW_DOCS: SeedCountryDocs = {
     {
       id: "tw-pre-departure-medical",
       title: "Surat Kesehatan Pra-Keberangkatan",
-      description: "Rontgen dada (TB), serologi sifilis, pemeriksaan feses/parasit, titer campak-rubella — di klinik resmi berizin.",
+      description: "Rontgen dada (TB), serologi sifilis, pemeriksaan feses/parasit, titer campak-rubella, di klinik resmi berizin.",
       category: "health",
       required: true,
     },
@@ -54,7 +54,7 @@ export const TW_DOCS: SeedCountryDocs = {
     {
       id: "tw-nhi",
       title: "Pendaftaran NHI (National Health Insurance)",
-      description: "Asuransi kesehatan nasional Taiwan — aktif setelah masa tunggu tertentu sejak kedatangan.",
+      description: "Asuransi kesehatan nasional Taiwan, aktif setelah masa tunggu tertentu sejak kedatangan.",
       category: "insurance",
       required: true,
     },
@@ -67,8 +67,8 @@ export const TW_DOCS: SeedCountryDocs = {
     },
   ],
   sources: [
-    { label: "Workforce Development Agency (WDA) — EZ Work Taiwan", url: "https://ezworktaiwan.wda.gov.tw/en/" },
-    { label: "National Immigration Agency Taiwan — ARC", url: "https://www.immigration.gov.tw/5475/" },
+    { label: "Workforce Development Agency (WDA), EZ Work Taiwan", url: "https://ezworktaiwan.wda.gov.tw/en/" },
+    { label: "National Immigration Agency Taiwan, ARC", url: "https://www.immigration.gov.tw/5475/" },
     { label: "National Health Insurance Administration Taiwan", url: "https://www.nhi.gov.tw/" },
   ],
   lastVerified: "2026-08-31",

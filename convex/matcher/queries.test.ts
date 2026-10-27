@@ -59,7 +59,7 @@ async function seedListings(t: Tester, n: number): Promise<void> {
   });
 }
 
-describe("getSalaryInsights — capped honesty flag", () => {
+describe("getSalaryInsights, capped honesty flag", () => {
   it("does not flag capped when listings fit under the scan cap", async () => {
     const t = setup();
     await seedListings(t, 10);

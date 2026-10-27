@@ -83,7 +83,7 @@ export const refreshModelCatalog = internalAction({
     // An empty result means the response shape changed. Writing it would wipe a
     // good catalog and silently shrink every picker, so keep the old row.
     if (!providers.length) {
-      console.error("[modelCatalog] models.dev matched no known provider — keeping the cached catalog");
+      console.error("[modelCatalog] models.dev matched no known provider, keeping the cached catalog");
       return { ok: false, providers: 0, models: 0 };
     }
 

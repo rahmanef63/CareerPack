@@ -4,7 +4,7 @@ export const US_DOCS: SeedCountryDocs = {
   country: "US",
   countryLabel: "Amerika Serikat",
   flag: "🇺🇸",
-  description: "Dokumen untuk H-1B Specialty Occupation Visa — jalur utama profesional skilled. Diajukan pemberi kerja, terikat kuota lotere tahunan.",
+  description: "Dokumen untuk H-1B Specialty Occupation Visa, jalur utama profesional skilled. Diajukan pemberi kerja, terikat kuota lotere tahunan.",
   documents: [
     {
       id: "us-degree",
@@ -16,7 +16,7 @@ export const US_DOCS: SeedCountryDocs = {
     {
       id: "us-lca",
       title: "Labor Condition Application (LCA)",
-      description: "Diajukan pemberi kerja ke Dept. of Labor — bukti gaji sesuai prevailing wage.",
+      description: "Diajukan pemberi kerja ke Dept. of Labor, bukti gaji sesuai prevailing wage.",
       category: "employment",
       required: true,
       issuingAuthority: "U.S. Department of Labor",
@@ -28,7 +28,7 @@ export const US_DOCS: SeedCountryDocs = {
       category: "visa",
       required: true,
       issuingAuthority: "USCIS",
-      notes: "Proklamasi biaya tambahan USD 100.000 untuk petisi baru (efektif 21 Sep 2025) sedang berstatus sengketa hukum/di-blokir pengadilan per pertengahan 2026 — cek status terkini di uscis.gov sebelum submit, jangan asumsikan berlaku atau tidak berlaku.",
+      notes: "Proklamasi biaya tambahan USD 100.000 untuk petisi baru (efektif 21 Sep 2025) sedang berstatus sengketa hukum/di-blokir pengadilan per pertengahan 2026, cek status terkini di uscis.gov sebelum submit, jangan asumsikan berlaku atau tidak berlaku.",
     },
     {
       id: "us-resume",
@@ -48,7 +48,7 @@ export const US_DOCS: SeedCountryDocs = {
     {
       id: "us-i797",
       title: "Notifikasi Persetujuan I-797",
-      description: "Bukti petisi H-1B disetujui USCIS — dibutuhkan untuk proses visa di kedutaan.",
+      description: "Bukti petisi H-1B disetujui USCIS, dibutuhkan untuk proses visa di kedutaan.",
       category: "visa",
       required: true,
     },
@@ -63,15 +63,15 @@ export const US_DOCS: SeedCountryDocs = {
     {
       id: "us-offer-letter",
       title: "Surat Penawaran Kerja (Offer Letter)",
-      description: "Dari pemberi kerja AS — dasar pengajuan LCA dan petisi I-129.",
+      description: "Dari pemberi kerja AS, dasar pengajuan LCA dan petisi I-129.",
       category: "employment",
       required: true,
     },
   ],
   sources: [
-    { label: "USCIS — H-1B Specialty Occupations", url: "https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations" },
-    { label: "Dept. of Labor — FLAG (LCA)", url: "https://flag.dol.gov/" },
-    { label: "U.S. Department of State — Travel.gov (DS-160/konsuler)", url: "https://travel.state.gov/" },
+    { label: "USCIS, H-1B Specialty Occupations", url: "https://www.uscis.gov/working-in-the-united-states/h-1b-specialty-occupations" },
+    { label: "Dept. of Labor, FLAG (LCA)", url: "https://flag.dol.gov/" },
+    { label: "U.S. Department of State, Travel.gov (DS-160/konsuler)", url: "https://travel.state.gov/" },
   ],
   lastVerified: "2026-08-31",
 };

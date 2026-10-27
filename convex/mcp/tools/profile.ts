@@ -44,7 +44,7 @@ export const profileTools: ToolDef[] = [
   {
     name: "profile_get",
     description:
-      "Read the user's career profile: full name, location, the role they are targeting, experience level, bio, skills, interests, preferred industries, their LinkedIn and portfolio links, whether their public CareerPack page is live (and its URL), and whether they get the weekly job digest. USE THIS FIRST before giving any career advice, writing anything in their voice, or judging whether a job suits them — it is the cheapest way to stop guessing. Returns null if they have not completed onboarding.",
+      "Read the user's career profile: full name, location, the role they are targeting, experience level, bio, skills, interests, preferred industries, their LinkedIn and portfolio links, whether their public CareerPack page is live (and its URL), and whether they get the weekly job digest. USE THIS FIRST before giving any career advice, writing anything in their voice, or judging whether a job suits them, it is the cheapest way to stop guessing. Returns null if they have not completed onboarding.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: {
       title: "Get profile",
@@ -60,7 +60,7 @@ export const profileTools: ToolDef[] = [
   {
     name: "profile_update",
     description:
-      "Update the career profile. Send only the fields that change; anything omitted is left alone. Every field REPLACES the stored value rather than merging — to add one skill, read profile_get and send the whole list back with the new entry, or the others are lost. target_role and skills are what the job matcher scores against, so keeping them current is what makes its recommendations useful. Write bio in the user's own language (usually Indonesian). Fails if the user has not completed onboarding yet — send them to the app for that.",
+      "Update the career profile. Send only the fields that change; anything omitted is left alone. Every field REPLACES the stored value rather than merging, to add one skill, read profile_get and send the whole list back with the new entry, or the others are lost. target_role and skills are what the job matcher scores against, so keeping them current is what makes its recommendations useful. Write bio in the user's own language (usually Indonesian). Fails if the user has not completed onboarding yet, send them to the app for that.",
     inputSchema: {
       type: "object",
       properties: {
@@ -77,7 +77,7 @@ export const profileTools: ToolDef[] = [
         experience_level: {
           type: "string",
           description:
-            "One of junior, mid-level, senior, lead — the matcher compares this against a listing's seniority.",
+            "One of junior, mid-level, senior, lead, the matcher compares this against a listing's seniority.",
         },
         bio: {
           type: "string",

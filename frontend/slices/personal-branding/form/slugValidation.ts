@@ -30,7 +30,7 @@ export function validateSlug(raw: string): SlugValidation {
     return { ok: false, message: "Tidak boleh '--' berurutan." };
   }
   if (reserved.has(slug)) {
-    return { ok: false, message: "Slug ini dipakai sistem — pilih lain." };
+    return { ok: false, message: "Slug ini dipakai sistem, pilih lain." };
   }
   return { ok: true };
 }

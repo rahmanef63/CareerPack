@@ -91,7 +91,7 @@ export const skillRoadmapManifest: SliceManifest = {
       id: "roadmap.reset",
       label: "Reset roadmap",
       description:
-        "Hapus roadmap aktif user. Bookmark template di 'Skill Saya' tetap; user bisa start ulang nanti. Aksi destructive — perlu persetujuan user.",
+        "Hapus roadmap aktif user. Bookmark template di 'Skill Saya' tetap; user bisa start ulang nanti. Aksi destructive, perlu persetujuan user.",
       kind: "mutation",
       cta: "Reset roadmap",
     },

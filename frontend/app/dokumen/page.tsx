@@ -31,7 +31,7 @@ export const revalidate = 3600;
 
 const PAGE_TITLE = "Dokumen Kerja per Negara";
 const PAGE_DESCRIPTION =
-  "Daftar dokumen yang biasa diminta untuk bekerja di sembilan negara tujuan populer — dikelompokkan per jenis, sebagian dilengkapi instansi penerbit dan masa berlaku. Dikurasi tim CareerPack.";
+  "Daftar dokumen yang biasa diminta untuk bekerja di sembilan negara tujuan populer, dikelompokkan per jenis, sebagian dilengkapi instansi penerbit dan masa berlaku. Dikurasi tim CareerPack.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -139,8 +139,8 @@ export default async function DokumenIndexPage() {
               Pindah kerja ke luar negeri hampir selalu tersendat di hal yang
               sama: satu berkas ketinggalan, satu legalisir belum jalan, satu
               masa berlaku sudah lewat. Halaman ini merangkum dokumen yang
-              biasa diminta di tiap negara tujuan — apa saja berkasnya, siapa
-              yang menerbitkan, dan mana yang wajib versus tambahan — supaya
+              biasa diminta di tiap negara tujuan, apa saja berkasnya, siapa
+              yang menerbitkan, dan mana yang wajib versus tambahan, supaya
               Anda tahu apa yang harus disiapkan sebelum mulai melamar.
             </p>
 

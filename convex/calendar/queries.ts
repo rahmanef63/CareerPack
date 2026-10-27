@@ -22,11 +22,9 @@ export const listEvents = query({
   },
 });
 
-// ---------------------------------------------------------------------------
 // MCP (convex/mcp/tools/calendar.ts). `optionalUser` returns null in an MCP
 // request — no @convex-dev/auth session — so the user id arrives as an
 // explicit arg resolved from the bearer token.
-// ---------------------------------------------------------------------------
 
 /** Cap for the MCP read. Far below MAX_EVENTS: "what is on my calendar" only
  *  ever means the next few weeks, and a year of agenda would crowd out the

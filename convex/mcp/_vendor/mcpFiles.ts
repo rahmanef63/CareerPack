@@ -344,7 +344,7 @@ export function assertFileParamsConformant(tool: {
     const target = node.type === "array" ? node.items : node;
     if (!isConformantFileObject(target)) {
       throw new Error(
-        `${label}.${field}: not a conformant file object — declare exactly ` +
+        `${label}.${field}: not a conformant file object, declare exactly ` +
           `download_url, file_id, mime_type, file_name and require only the first two`,
       );
     }
@@ -356,7 +356,7 @@ export function assertFileParamsConformant(tool: {
     if (!node || typeof node !== "object") return;
     if (Array.isArray(node)) return node.forEach((n, i) => walk(n, `${path}[${i}]`));
     for (const [k, v] of Object.entries(node)) {
-      if (k.startsWith("$")) throw new Error(`${label}: ${path}.${k} — keys starting with "$" break Convex encoding`);
+      if (k.startsWith("$")) throw new Error(`${label}: ${path}.${k}, keys starting with "$" break Convex encoding`);
       walk(v, `${path}.${k}`);
     }
   };
@@ -447,7 +447,7 @@ export async function ingestOpenAIFile(file: OpenAIFile, opts: IngestOptions): P
       throw new ConnectorError(
         res!.status >= 500 ? "upstream_unavailable" : "url_rejected",
         res!.status === 404 || res!.status === 403
-          ? "The file could not be downloaded — its temporary link may have expired. Attach it again."
+          ? "The file could not be downloaded, its temporary link may have expired. Attach it again."
           : `The file could not be downloaded (status ${res!.status}).`,
         { correlationId },
       );

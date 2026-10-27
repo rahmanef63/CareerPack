@@ -53,7 +53,7 @@ export function ContentHubsSection({ countries, roadmaps }: ContentHubsSectionPr
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             Dua bagian isi CareerPack terbuka untuk umum tanpa akun: panduan
             dokumen kerja per negara, dan roadmap belajar per jalur karier.
-            Isinya sumber yang sama dengan yang dipakai di dalam aplikasi —
+            Isinya sumber yang sama dengan yang dipakai di dalam aplikasi, 
             bedanya, di dalam aplikasi setiap item bisa Anda centang, beri
             catatan, dan pantau masa berlakunya.
           </p>
@@ -72,7 +72,7 @@ export function ContentHubsSection({ countries, roadmaps }: ContentHubsSectionPr
             </h3>
             <p className="mt-2 leading-relaxed text-muted-foreground">
               Sembilan negara tujuan, masing-masing dengan daftar berkas yang
-              biasa diminta — dikelompokkan per jenis, sebagian dilengkapi
+              biasa diminta, dikelompokkan per jenis, sebagian dilengkapi
               lembaga penerbitnya (di Indonesia maupun di negara tujuan) dan
               masa berlakunya, dengan penanda mana yang wajib. Cocok dibaca
               sebelum Anda memutuskan menabung untuk legalisasi ijazah atau tes

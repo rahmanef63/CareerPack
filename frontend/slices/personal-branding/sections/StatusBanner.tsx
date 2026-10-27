@@ -46,7 +46,7 @@ export function StatusBanner({ status, url }: StatusBannerProps) {
           <AlertCircle className="h-5 w-5 shrink-0" />
           <div className="space-y-1">
             <p className="text-sm font-semibold">
-              Halaman dalam draft — belum aktif
+              Halaman dalam draft, belum aktif
             </p>
             <p className="text-xs opacity-80">
               Slug sudah disimpan tapi belum diaktifkan. URL{" "}

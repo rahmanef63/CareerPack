@@ -158,7 +158,7 @@ export function scoreATS(cv: CVForScoring, jd: JDForScoring): ATSResult {
   const cvBody = flattenCVText(cv);
   const cvSkills = (cv.skills ?? []).map((s) => normalize(s.name));
 
-  // -- 1) Keyword coverage (35) ------------------------------------------
+  // 1) Keyword coverage (35)
   const uniqueKeywords = Array.from(
     new Set(jd.keywords.map((k) => normalize(k)).filter(Boolean)),
   );
@@ -172,7 +172,7 @@ export function scoreATS(cv: CVForScoring, jd: JDForScoring): ATSResult {
     uniqueKeywords.length === 0 ? 1 : matched.length / uniqueKeywords.length;
   const keywordCoverage = Math.round(coverageRatio * 35);
 
-  // -- 2) Hard skills (25) -----------------------------------------------
+  // 2) Hard skills (25)
   const hardWanted = jd.hardSkills.map((s) => normalize(s)).filter(Boolean);
   const hardMatched = hardWanted.filter(
     (s) => cvSkills.includes(s) || containsToken(cvBody, s),
@@ -182,7 +182,7 @@ export function scoreATS(cv: CVForScoring, jd: JDForScoring): ATSResult {
       ? 25
       : Math.round((hardMatched / hardWanted.length) * 25);
 
-  // -- 3) Experience fit (15) --------------------------------------------
+  // 3) Experience fit (15)
   const years = inferYearsOfExperience(cv);
   const expectedYears = Math.max(
     expectedYearsForSeniority(jd.seniority),
@@ -201,7 +201,7 @@ export function scoreATS(cv: CVForScoring, jd: JDForScoring): ATSResult {
     experienceFit = 0;
   }
 
-  // -- 4) Section completeness (15) --------------------------------------
+  // 4) Section completeness (15)
   let sectionCompleteness = 0;
   const summary = cv.personalInfo?.summary?.trim() ?? "";
   if (summary.length >= 80) sectionCompleteness += 5;
@@ -213,7 +213,7 @@ export function scoreATS(cv: CVForScoring, jd: JDForScoring): ATSResult {
   else if (achievements.length > 0) sectionCompleteness += 1;
   if ((cv.education ?? []).length > 0) sectionCompleteness += 4;
 
-  // -- 5) Parseability (10) ----------------------------------------------
+  // 5) Parseability (10)
   // Template Modern uses a 2-column layout that some legacy ATS parsers
   // misread; we deduct 3 points for it. Photo presence is a soft minus
   // (international ATS prefers no photo); we only flag if showPicture
@@ -224,13 +224,13 @@ export function scoreATS(cv: CVForScoring, jd: JDForScoring): ATSResult {
   if (cv.template === "modern") {
     parseability -= 3;
     formatIssues.push(
-      "Template Modern menggunakan 2 kolom — beberapa parser ATS lama bisa salah membaca urutan teks. Pertimbangkan template Classic atau Minimal untuk lamaran internasional.",
+      "Template Modern menggunakan 2 kolom, beberapa parser ATS lama bisa salah membaca urutan teks. Pertimbangkan template Classic atau Minimal untuk lamaran internasional.",
     );
   }
   if (!summary || summary.length < 40) {
     parseability -= 2;
     formatIssues.push(
-      "Ringkasan profesional terlalu pendek — ATS sering memakai ringkasan untuk klasifikasi awal. Tambahkan 2-3 kalimat memuat targetRole + tahun pengalaman + keyword utama.",
+      "Ringkasan profesional terlalu pendek, ATS sering memakai ringkasan untuk klasifikasi awal. Tambahkan 2-3 kalimat memuat targetRole + tahun pengalaman + keyword utama.",
     );
   }
   if ((cv.experience ?? []).length === 0) {
@@ -239,7 +239,7 @@ export function scoreATS(cv: CVForScoring, jd: JDForScoring): ATSResult {
   }
   parseability = Math.max(0, parseability);
 
-  // -- Total + grade -----------------------------------------------------
+  // Total + grade
   const total =
     keywordCoverage +
     hardSkillsScore +
@@ -250,7 +250,7 @@ export function scoreATS(cv: CVForScoring, jd: JDForScoring): ATSResult {
   const grade: ATSResult["grade"] =
     score >= 90 ? "A" : score >= 75 ? "B" : score >= 60 ? "C" : score >= 45 ? "D" : "F";
 
-  // -- Recommendations ---------------------------------------------------
+  // Recommendations
   const recommendations: string[] = [];
   if (missing.length > 0) {
     const top = missing.slice(0, 6).join(", ");
@@ -268,7 +268,7 @@ export function scoreATS(cv: CVForScoring, jd: JDForScoring): ATSResult {
   }
   if (quantified < 2 && achievements.length > 0) {
     recommendations.push(
-      "Kuantifikasi pencapaian Anda — misalnya 'menaikkan konversi 18%' atau 'mengelola 12 anggota tim'. ATS dan recruiter lebih memprioritaskan angka.",
+      "Kuantifikasi pencapaian Anda, misalnya 'menaikkan konversi 18%' atau 'mengelola 12 anggota tim'. ATS dan recruiter lebih memprioritaskan angka.",
     );
   }
   if (summary.length < 80) {

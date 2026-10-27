@@ -46,7 +46,7 @@ export const mcpTables = {
     redirectUris: v.array(v.string()),
     createdAt: v.number(),
 
-    // --- confidential clients (minted by a user, not by DCR) ---------------
+    // confidential clients (minted by a user, not by DCR)
     //
     // Absent on every row RFC 7591 registration creates: those are PUBLIC
     // clients, which is why the token endpoint advertises `none` alongside

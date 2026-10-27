@@ -37,7 +37,7 @@ export function ContactCard({
           maxLength={emailMax}
         />
         <p className="text-xs text-muted-foreground">
-          Sengaja terpisah dari email login — jangan pakai email auth Anda.
+          Sengaja terpisah dari email login, jangan pakai email auth Anda.
         </p>
       </div>
 

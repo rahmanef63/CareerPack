@@ -110,7 +110,7 @@ export function scoreBranding(branding: BrandingPayload): BrandingScore {
       severity: "required",
       weight: 10,
       earned: id.name.trim().length > 0 ? 10 : 0,
-      hint: id.name.trim() ? undefined : "Wajib — tanpa ini hero kosong",
+      hint: id.name.trim() ? undefined : "Wajib, tanpa ini hero kosong",
     },
     {
       key: "headline",
@@ -132,7 +132,7 @@ export function scoreBranding(branding: BrandingPayload): BrandingScore {
               : 4,
       hint:
         id.headline.length < 30
-          ? "Min 30 karakter — jelaskan value proposition + role target"
+          ? "Min 30 karakter, jelaskan value proposition + role target"
           : undefined,
     },
     {
@@ -159,7 +159,7 @@ export function scoreBranding(branding: BrandingPayload): BrandingScore {
       earned: id.avatarUrl ? 8 : 0,
       hint: id.avatarUrl
         ? undefined
-        : "Foto profesional 1:1 atau 4:5 — meningkatkan trust 2-3x",
+        : "Foto profesional 1:1 atau 4:5, meningkatkan trust 2-3x",
     },
     {
       key: "bio",
@@ -202,7 +202,7 @@ export function scoreBranding(branding: BrandingPayload): BrandingScore {
             : 2,
       hint:
         branding.about.summary.length < 80
-          ? "Minimal 80 karakter — tampil di seksi About"
+          ? "Minimal 80 karakter, tampil di seksi About"
           : undefined,
     },
     {
@@ -216,7 +216,7 @@ export function scoreBranding(branding: BrandingPayload): BrandingScore {
       earned: id.location.trim().length > 0 ? 2 : 0,
       hint: id.location.trim()
         ? undefined
-        : "Kota/negara — recruiter sering filter berdasarkan lokasi",
+        : "Kota/negara, recruiter sering filter berdasarkan lokasi",
     },
     {
       key: "skills",
@@ -229,7 +229,7 @@ export function scoreBranding(branding: BrandingPayload): BrandingScore {
       earned: listScore(branding.skills.length, 8, 8),
       hint:
         branding.skills.length < 5
-          ? "Minimal 5 skill, ideal 8+ — gabung dari CV + skill profil"
+          ? "Minimal 5 skill, ideal 8+, gabung dari CV + skill profil"
           : branding.skills.length < 8
             ? "Tambah lagi sampai 8+ untuk tampilan grid yang penuh"
             : undefined,
@@ -247,7 +247,7 @@ export function scoreBranding(branding: BrandingPayload): BrandingScore {
       earned: listScore(branding.experience.length, 3, 12),
       hint:
         branding.experience.length === 0
-          ? "Wajib min 1 — visitor menilai dari rentang karir"
+          ? "Wajib min 1, visitor menilai dari rentang karir"
           : branding.experience.length < 3
             ? "Idealnya 3 pengalaman, masing-masing dengan achievements"
             : undefined,
@@ -293,7 +293,7 @@ export function scoreBranding(branding: BrandingPayload): BrandingScore {
       earned: listScore(projectsCount, 3, 12),
       hint:
         projectsCount === 0
-          ? "Wajib min 3 — visitor cari bukti kerja, bukan klaim"
+          ? "Wajib min 3, visitor cari bukti kerja, bukan klaim"
           : projectsCount < 3
             ? `Tambah ${3 - projectsCount} proyek lagi untuk minimum yang direkomendasikan`
             : undefined,
@@ -333,7 +333,7 @@ export function scoreBranding(branding: BrandingPayload): BrandingScore {
       earned: branding.education.length > 0 ? 3 : 0,
       hint:
         branding.education.length === 0
-          ? "Min 1 entri — terutama untuk fresh grad / career switch"
+          ? "Min 1 entri, terutama untuk fresh grad / career switch"
           : undefined,
     },
     {
@@ -365,7 +365,7 @@ export function scoreBranding(branding: BrandingPayload): BrandingScore {
       earned: branding.languages.length > 0 ? 2 : 0,
       hint:
         branding.languages.length === 0
-          ? "Min 1 bahasa — penting untuk role yang serve cross-border"
+          ? "Min 1 bahasa, penting untuk role yang serve cross-border"
           : undefined,
     },
     {
@@ -392,7 +392,7 @@ export function scoreBranding(branding: BrandingPayload): BrandingScore {
       earned: id.contact.linkedin.trim().length > 0 ? 4 : 0,
       hint: id.contact.linkedin.trim()
         ? undefined
-        : "URL LinkedIn — recruiter cek profil ini 90% dari waktu",
+        : "URL LinkedIn, recruiter cek profil ini 90% dari waktu",
     },
     {
       key: "contact-portfolio",

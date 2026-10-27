@@ -112,7 +112,7 @@ describe("createMyClient", () => {
 });
 
 describe("exchangeCode with a confidential client", () => {
-  it("REFUSES the swap when the secret is missing — the id alone is not enough", async () => {
+  it("REFUSES the swap when the secret is missing, the id alone is not enough", async () => {
     // This is the test the whole feature rests on. A client id travels in the
     // authorize URL, so if the exchange accepted a bare id for a client that
     // has a secret, minting one would weaken the client rather than protect it.

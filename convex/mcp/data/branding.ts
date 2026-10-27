@@ -104,10 +104,10 @@ export const setHtml = internalMutation({
     await mcpQuota(ctx, args.userId);
     const p = await findProfile(ctx, args.userId);
     if (!p) {
-      throw new Error("Profil belum dibuat — lengkapi profil dulu di aplikasi");
+      throw new Error("Profil belum dibuat, lengkapi profil dulu di aplikasi");
     }
     const html = normalizePublicHtml(args.html);
-    if (!html) throw new Error("HTML kosong — kirim dokumen HTML lengkap");
+    if (!html) throw new Error("HTML kosong, kirim dokumen HTML lengkap");
     await ctx.db.patch(p._id, { publicHtml: html });
     return {
       ok: true as const,
@@ -127,7 +127,7 @@ export const clearHtml = internalMutation({
     await mcpQuota(ctx, args.userId);
     const p = await findProfile(ctx, args.userId);
     if (!p) {
-      throw new Error("Profil belum dibuat — lengkapi profil dulu di aplikasi");
+      throw new Error("Profil belum dibuat, lengkapi profil dulu di aplikasi");
     }
     const had = Boolean(p.publicHtml);
     await ctx.db.patch(p._id, { publicHtml: undefined });

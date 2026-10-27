@@ -76,7 +76,7 @@ const FIELD_LABEL: Record<string, string> = {
 };
 
 function driftWarning(key: string): string {
-  return `${FIELD_LABEL[key] ?? key} dilewati — kamu mengubahnya di tempat lain sejak meninjau impor ini.`;
+  return `${FIELD_LABEL[key] ?? key} dilewati, kamu mengubahnya di tempat lain sejak meninjau impor ini.`;
 }
 
 /**
@@ -224,7 +224,7 @@ export const applyCvImport = mutation({
           warnings,
         );
 
-    // ---- Snapshots, taken before the first write -----------------------
+    // Snapshots, taken before the first write
     let profileSnapshot: unknown = null;
     if (profileDoc) {
       const { _id: _omitId, _creationTime: _omitTs, ...rest } = profileDoc;
@@ -235,7 +235,7 @@ export const applyCvImport = mutation({
     if (cvDoc) {
       if (JSON.stringify(cvDoc).length > CV_SNAPSHOT_MAX) {
         warnings.push(
-          "CV terlalu besar untuk snapshot — 'Batalkan impor' hanya akan mengembalikan profil.",
+          "CV terlalu besar untuk snapshot, 'Batalkan impor' hanya akan mengembalikan profil.",
         );
       } else {
         const { _id: _omitId, _creationTime: _omitTs, ...rest } = cvDoc;
@@ -243,7 +243,7 @@ export const applyCvImport = mutation({
       }
     }
 
-    // ---- Profile -------------------------------------------------------
+    // Profile
     const patch: ProfilePatch = {};
     for (const [key, value] of Object.entries(
       validateProfileFields(pickProfileFields(rawProfile, profileDrift)),
@@ -277,7 +277,7 @@ export const applyCvImport = mutation({
       profileTouched = true;
     }
 
-    // ---- CV ------------------------------------------------------------
+    // CV
     const updates = validateCVUpdates(pickCvUpdates(rawCv, cvDrift));
     const cvIds: Id<"cvs">[] = [];
     let cvOutcome: "created" | "merged" | "unchanged" = "unchanged";

@@ -22,7 +22,7 @@ export function parseJsonOrThrow<T = unknown>(raw: string): T {
   try {
     return JSON.parse(cleaned) as T;
   } catch {
-    throw new Error("AI mengembalikan format JSON tidak valid — coba lagi.");
+    throw new Error("AI mengembalikan format JSON tidak valid, coba lagi.");
   }
 }
 
@@ -52,9 +52,7 @@ export function readStringArray(v: unknown): string[] {
   return v.filter((x): x is string => typeof x === "string" && x.trim().length > 0);
 }
 
-// ---------------------------------------------------------------------------
 // Shape validators for AI extraction output
-// ---------------------------------------------------------------------------
 
 export type ParsedJobShape = {
   title: string;

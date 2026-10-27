@@ -159,7 +159,7 @@ export function BrandingValidationCard({
           </CardTitle>
           <span
             className="shrink-0 text-xs text-muted-foreground"
-            title={`Skor ${score}/100 — tier ${grade} (${GRADE_LABEL[grade]})`}
+            title={`Skor ${score}/100, tier ${grade} (${GRADE_LABEL[grade]})`}
           >
             {score}/100
           </span>

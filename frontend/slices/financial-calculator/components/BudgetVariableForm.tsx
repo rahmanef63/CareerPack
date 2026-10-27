@@ -134,7 +134,7 @@ export function BudgetVariableForm({ existing, trigger }: BudgetVariableFormProp
             {existing ? "Edit Variabel Anggaran" : "Tambah Variabel Anggaran"}
           </ResponsiveDialogTitle>
           <ResponsiveDialogDescription>
-            Kategori anggaran — tersimpan per pengguna.
+            Kategori anggaran, tersimpan per pengguna.
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
 

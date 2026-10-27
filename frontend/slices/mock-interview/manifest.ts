@@ -34,7 +34,7 @@ export const mockInterviewManifest: SliceManifest = {
       id: "interview.delete-session",
       label: "Hapus sesi wawancara",
       description:
-        "Hapus 1 sesi mock interview berdasarkan interviewId. Aksi destructive — perlu approval. Panggil interview.list-sessions dulu kalau belum punya interviewId.",
+        "Hapus 1 sesi mock interview berdasarkan interviewId. Aksi destructive, perlu approval. Panggil interview.list-sessions dulu kalau belum punya interviewId.",
       kind: "mutation",
       cta: "Hapus sesi",
       args: {

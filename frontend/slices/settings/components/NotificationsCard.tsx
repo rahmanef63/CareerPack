@@ -34,7 +34,7 @@ export function NotificationsCard() {
       await setDigest({ enabled: next });
       notify.success(
         next
-          ? "Digest mingguan aktif — kamu akan dapat email Senin pagi"
+          ? "Digest mingguan aktif, kamu akan dapat email Senin pagi"
           : "Digest mingguan dimatikan",
       );
     } catch (err) {

@@ -58,7 +58,7 @@ export function MediaEditor({ media, onChange }: Props) {
           accept="image/*"
           crop={{ aspect: 16 / 9 }}
           maxEdge={MAX_EDGE.media}
-          hint="Unggah baru — gambar (JPG/PNG/WebP)"
+          hint="Unggah baru, gambar (JPG/PNG/WebP)"
           onUploaded={(r) => handleUploaded(r.storageId, "image", r.previewUrl)}
         />
         <Button

@@ -94,14 +94,14 @@ export function AddJobDialog({ open, onOpenChange, onCreated }: Props) {
   const handleParse = async () => {
     const trimmed = pasteText.trim();
     if (trimmed.length < 80) {
-      notify.error("Teks lowongan terlalu pendek — minimal 80 karakter.");
+      notify.error("Teks lowongan terlalu pendek, minimal 80 karakter.");
       return;
     }
     setParsing(true);
     try {
       const parsed = (await parseJob({ text: trimmed })) as ParsedJob;
       setForm(parsedToForm(parsed));
-      notify.success("Lowongan terbaca — periksa lalu simpan");
+      notify.success("Lowongan terbaca, periksa lalu simpan");
     } catch (err) {
       notify.fromError(err, "Gagal membaca lowongan");
     } finally {

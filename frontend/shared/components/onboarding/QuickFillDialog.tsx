@@ -104,7 +104,7 @@ export function QuickFillDialog({
       if (totalAdded === 0) {
         notify.warning(
           totalSkipped > 0
-            ? `Tidak ada item yang masuk — ${totalSkipped} dilewati. Cek pratinjau di hasil import.`
+            ? `Tidak ada item yang masuk, ${totalSkipped} dilewati. Cek pratinjau di hasil import.`
             : "Tidak ada item yang masuk. Pastikan JSON punya section yang dikenal (profile / cv / portfolio / goals / applications / contacts) dengan field minimum.",
         );
       } else if (totalSkipped > 0) {
@@ -146,7 +146,7 @@ export function QuickFillDialog({
           <ResponsiveDialogDescription>
             Pilih lingkup data yang mau diisi. Salin prompt yang muncul ke
             ChatGPT / Claude / Gemini bersama info diri Anda. Tempel hasil JSON
-            di sini — kami sanitasi + import otomatis.
+            di sini, kami sanitasi + import otomatis.
           </ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
 
@@ -154,12 +154,12 @@ export function QuickFillDialog({
           <div className="shrink-0 rounded-lg border-2 border-destructive bg-destructive/10 p-4 text-sm">
             <p className="flex items-center gap-2 font-bold text-destructive">
               <AlertCircle className="h-5 w-5" />
-              Mode demo (Tamu) — Import diblokir
+              Mode demo (Tamu), Import diblokir
             </p>
             <p className="mt-1.5 leading-snug text-destructive-text/90">
               Akun demo menyimpan data <strong>hanya di browser lokal</strong>.
               Quick Fill menulis ke server, jadi hasil import <strong>tidak akan terlihat</strong>{" "}
-              di CV / Portfolio / dst — itu sebabnya CV Anda terus muncul sebagai
+              di CV / Portfolio / dst, itu sebabnya CV Anda terus muncul sebagai
               data demo bawaan.
             </p>
             {/* A button, not a <Link>: navigating while the demo session is

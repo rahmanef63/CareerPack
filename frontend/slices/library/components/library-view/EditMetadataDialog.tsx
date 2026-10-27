@@ -73,7 +73,7 @@ export function EditMetadataDialog({ file, onClose, onSave }: Props) {
             <Textarea
               rows={2}
               value={note}
-              placeholder="Konteks singkat — contoh: 'Hero untuk landing page Acme'"
+              placeholder="Konteks singkat, contoh: 'Hero untuk landing page Acme'"
               onChange={(e) => setNote(e.target.value)}
             />
           </div>

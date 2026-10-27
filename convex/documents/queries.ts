@@ -53,7 +53,6 @@ export const getTemplateByCountry = query({
   },
 });
 
-// ---------------------------------------------------------------------------
 // Public web (/dokumen, /dokumen/[slug]) — read by Next.js Server Components
 // through `ConvexHttpClient` at build time and on every ISR revalidation.
 //
@@ -67,7 +66,6 @@ export const getTemplateByCountry = query({
 // `documentTemplates` holds no user data (it is the shared, seeded country
 // master list, same as the already-public `listTemplates`), so no guard is
 // required. Nothing here reads the session.
-// ---------------------------------------------------------------------------
 
 /** Row count cap — mirrors `listTemplates`; there are 15 seeded countries. */
 const PUBLIC_TEMPLATE_LIMIT = 50;
@@ -144,11 +142,9 @@ export const getPublicCountryGuide = query({
   },
 });
 
-// ---------------------------------------------------------------------------
 // MCP (convex/mcp/tools/documents.ts). `optionalUser` returns null in an MCP
 // request — no @convex-dev/auth session — so the user id arrives as an
 // explicit arg resolved from the bearer token.
-// ---------------------------------------------------------------------------
 
 export const mcpGetChecklist = internalQuery({
   args: { userId: v.id("users") },

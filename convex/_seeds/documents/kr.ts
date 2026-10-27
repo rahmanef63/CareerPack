@@ -4,7 +4,7 @@ export const KR_DOCS: SeedCountryDocs = {
   country: "KR",
   countryLabel: "Korea Selatan",
   flag: "🇰🇷",
-  description: "Dokumen untuk Employment Permit System (EPS / E-9), Seasonal Worker (E-8), atau Specialist (E-7) — pekerja E-9 berpengalaman juga bisa naik jalur E-7-4 (skilled) setelah memenuhi syarat masa kerja & poin.",
+  description: "Dokumen untuk Employment Permit System (EPS / E-9), Seasonal Worker (E-8), atau Specialist (E-7), pekerja E-9 berpengalaman juga bisa naik jalur E-7-4 (skilled) setelah memenuhi syarat masa kerja & poin.",
   documents: [
     {
       id: "kr-eps-topik",
@@ -89,7 +89,7 @@ export const KR_DOCS: SeedCountryDocs = {
   sources: [
     { label: "EPS resmi (Korea, multi-bahasa)", url: "https://www.eps.go.kr/" },
     { label: "Human Resources Development Korea (HRDK)", url: "https://www.hrdkorea.or.kr/" },
-    { label: "KP2MI — Kementerian Pelindungan Pekerja Migran Indonesia (dahulu BP2MI)", url: "https://kp2mi.go.id/" },
+    { label: "KP2MI, Kementerian Pelindungan Pekerja Migran Indonesia (dahulu BP2MI)", url: "https://kp2mi.go.id/" },
     { label: "Direktorat Jenderal Imigrasi RI", url: "https://www.imigrasi.go.id/" },
   ],
   lastVerified: "2026-08-31",

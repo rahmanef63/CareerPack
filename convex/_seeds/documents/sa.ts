@@ -9,7 +9,7 @@ export const SA_DOCS: SeedCountryDocs = {
     {
       id: "sa-work-visa",
       title: "Saudi Work Visa (via Qiwa + Muqeem)",
-      description: "Sponsor urus kontrak kerja via platform Qiwa dan residency/exit-re-entry via Muqeem — Enjazit adalah platform lama, sudah banyak digantikan kedua sistem ini. Reformasi ketenagakerjaan (LRI, sejak 2021, masih bertahap) memudahkan pindah sponsor & keluar-masuk tanpa izin pemberi kerja setelah syarat kontrak terpenuhi.",
+      description: "Sponsor urus kontrak kerja via platform Qiwa dan residency/exit-re-entry via Muqeem, Enjazit adalah platform lama, sudah banyak digantikan kedua sistem ini. Reformasi ketenagakerjaan (LRI, sejak 2021, masih bertahap) memudahkan pindah sponsor & keluar-masuk tanpa izin pemberi kerja setelah syarat kontrak terpenuhi.",
       category: "visa",
       required: true,
       issuingAuthority: "Kementerian Sumber Daya Manusia Saudi (HRSD/MOL)",
@@ -57,7 +57,7 @@ export const SA_DOCS: SeedCountryDocs = {
     {
       id: "sa-bp2mi",
       title: "Dokumen KP2MI (dahulu BP2MI) (kalau via P3MI)",
-      description: "Untuk PMI domestik dan beberapa sektor lain — verifikasi KP2MI (dahulu BP2MI) wajib.",
+      description: "Untuk PMI domestik dan beberapa sektor lain, verifikasi KP2MI (dahulu BP2MI) wajib.",
       category: "employment",
       required: false,
       issuingAuthority: "KP2MI (dahulu BP2MI)",
@@ -85,10 +85,10 @@ export const SA_DOCS: SeedCountryDocs = {
     },
   ],
   sources: [
-    { label: "Muqeem — layanan residensi Saudi", url: "https://muqeem.sa/" },
-    { label: "Qiwa — kontrak & layanan ketenagakerjaan", url: "https://qiwa.sa/" },
-    { label: "Absher — portal layanan pemerintah Saudi", url: "https://www.absher.sa/" },
-    { label: "HRSD — Kementerian Sumber Daya Manusia Saudi", url: "https://www.hrsd.gov.sa/en" },
+    { label: "Muqeem, layanan residensi Saudi", url: "https://muqeem.sa/" },
+    { label: "Qiwa, kontrak & layanan ketenagakerjaan", url: "https://qiwa.sa/" },
+    { label: "Absher, portal layanan pemerintah Saudi", url: "https://www.absher.sa/" },
+    { label: "HRSD, Kementerian Sumber Daya Manusia Saudi", url: "https://www.hrsd.gov.sa/en" },
   ],
   lastVerified: "2026-08-31",
 };

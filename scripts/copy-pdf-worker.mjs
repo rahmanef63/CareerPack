@@ -37,7 +37,7 @@ try {
   });
 } catch {
   console.error(
-    "[pdf-worker] pdfjs-dist not installed — run `pnpm install` first.",
+    "[pdf-worker] pdfjs-dist not installed, run `pnpm install` first.",
   );
   process.exit(1);
 }

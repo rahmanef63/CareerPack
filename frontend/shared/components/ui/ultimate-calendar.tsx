@@ -190,7 +190,7 @@ export function UltimateCalendar({
   // dev so callers don't think the prop works.
   if (process.env.NODE_ENV !== "production" && reverseYears) {
     console.warn(
-      "[UltimateCalendar] `reverseYears` is not implemented yet — ignored.",
+      "[UltimateCalendar] `reverseYears` is not implemented yet, ignored.",
     );
   }
 

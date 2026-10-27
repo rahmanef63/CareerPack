@@ -131,7 +131,7 @@ describe("global AI ceiling", () => {
     );
     const message = (err as ConvexError<{ message: string }>).data.message;
     expect(message).toMatch(
-      /^Pemakaian AI bersama sedang mencapai batas untuk jam ini — bukan batas pribadi Anda\. Coba lagi sekitar \d+ menit lagi\.$/,
+      /^Pemakaian AI bersama sedang mencapai batas untuk jam ini, bukan batas pribadi Anda\. Coba lagi sekitar \d+ menit lagi\.$/,
     );
     // notify.ts rewrites anything matching this into "Anda sudah mencapai
     // batas pemakaian", which is the one thing this must not be read as.

@@ -253,7 +253,7 @@ export const seedFromCV = mutation({
 
     for (const cert of cv.certifications ?? []) {
       const ref = singletonRef("certification", cert.id);
-      await upsert(`${cert.name} — ${cert.issuer}`, "certification", ref);
+      await upsert(`${cert.name}, ${cert.issuer}`, "certification", ref);
     }
 
     for (const proj of cv.projects ?? []) {

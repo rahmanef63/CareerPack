@@ -42,9 +42,7 @@ function clamp01(value: number): number {
   return Math.min(Math.max(value, 0), 1);
 }
 
-/* ------------------------------------------------------------------ */
-/* Surfaces                                                            */
-/* ------------------------------------------------------------------ */
+// Surfaces
 
 interface PanelProps extends BoxProps {
   /** Corner radius. House style: 8–24. */
@@ -231,9 +229,7 @@ export function Briefcase({
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Content stand-ins                                                   */
-/* ------------------------------------------------------------------ */
+// Content stand-ins
 
 interface SkeletonLineProps {
   x: number;
@@ -361,9 +357,7 @@ export function Pill({ x, y, w, h = 22, className }: PillProps) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Status & progress                                                   */
-/* ------------------------------------------------------------------ */
+// Status & progress
 
 interface CheckProps {
   cx: number;

@@ -41,11 +41,9 @@ export const listPortfolio = query({
   },
 });
 
-// ---------------------------------------------------------------------------
 // MCP (convex/mcp/tools/portfolio.ts). `optionalUser` returns null in an MCP
 // request — no @convex-dev/auth session — so the user id arrives as an
 // explicit arg resolved from the bearer token and scopes the `by_user` read.
-// ---------------------------------------------------------------------------
 
 export const mcpList = internalQuery({
   args: { userId: v.id("users") },

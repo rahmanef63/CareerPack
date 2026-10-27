@@ -53,7 +53,7 @@ export const QA_DOCS: SeedCountryDocs = {
     {
       id: "qa-qid",
       title: "Qatar ID (QID)",
-      description: "Kartu identitas residensi — diurus setelah tiba, wajib dibawa setiap saat.",
+      description: "Kartu identitas residensi, diurus setelah tiba, wajib dibawa setiap saat.",
       category: "identity",
       required: true,
       issuingAuthority: "Ministry of Interior Qatar",
@@ -68,8 +68,8 @@ export const QA_DOCS: SeedCountryDocs = {
   ],
   sources: [
     { label: "Ministry of Labour Qatar", url: "https://www.mol.gov.qa/" },
-    { label: "Ministry of Interior Qatar — Metrash2 / QID", url: "https://portal.moi.gov.qa/" },
-    { label: "Wafid — platform medical check resmi pra-keberangkatan", url: "https://wafid.com/" },
+    { label: "Ministry of Interior Qatar, Metrash2 / QID", url: "https://portal.moi.gov.qa/" },
+    { label: "Wafid, platform medical check resmi pra-keberangkatan", url: "https://wafid.com/" },
   ],
   lastVerified: "2026-08-31",
 };

@@ -62,7 +62,7 @@ export const financialTools: ToolDef[] = [
   {
     name: "budget_list",
     description:
-      "List the user's monthly budget lines — every expense and savings envelope with its amount — plus the totals for each kind. USE THIS FIRST for any money question ('how much do I spend a month', 'can I afford X') and to get the budget_id the other budget_* tools need. Amounts are monthly and in Indonesian rupiah.",
+      "List the user's monthly budget lines, every expense and savings envelope with its amount, plus the totals for each kind. USE THIS FIRST for any money question ('how much do I spend a month', 'can I afford X') and to get the budget_id the other budget_* tools need. Amounts are monthly and in Indonesian rupiah.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: {
       title: "List budget lines",
@@ -78,7 +78,7 @@ export const financialTools: ToolDef[] = [
   {
     name: "budget_add",
     description:
-      "Add one monthly budget line, e.g. the user says 'tambah cicilan motor 800rb'. Read budget_list first and update the existing line instead if one already covers this — duplicates quietly double the totals the user plans against. value is a whole number of rupiah per MONTH (800rb → 800000, 1,2jt → 1200000); convert any 'per year' or 'per week' figure yourself. kind splits the two totals: money going out is 'expense', money set aside is 'savings'.",
+      "Add one monthly budget line, e.g. the user says 'tambah cicilan motor 800rb'. Read budget_list first and update the existing line instead if one already covers this, duplicates quietly double the totals the user plans against. value is a whole number of rupiah per MONTH (800rb → 800000, 1,2jt → 1200000); convert any 'per year' or 'per week' figure yourself. kind splits the two totals: money going out is 'expense', money set aside is 'savings'.",
     inputSchema: {
       type: "object",
       properties: {
@@ -133,7 +133,7 @@ export const financialTools: ToolDef[] = [
   {
     name: "budget_update",
     description:
-      "Change one existing budget line — the tool for 'naikkan cicilan jadi 1jt' or 'ganti label X jadi Y'. Send only the fields that change; anything omitted is left alone. value replaces the old amount, it is not added to it. Needs a budget_id from budget_list.",
+      "Change one existing budget line, the tool for 'naikkan cicilan jadi 1jt' or 'ganti label X jadi Y'. Send only the fields that change; anything omitted is left alone. value replaces the old amount, it is not added to it. Needs a budget_id from budget_list.",
     inputSchema: {
       type: "object",
       properties: {
@@ -181,7 +181,7 @@ export const financialTools: ToolDef[] = [
   {
     name: "budget_delete",
     description:
-      "Permanently remove one budget line. There is no undo. When a cost has merely gone down, use budget_update instead — deleting it loses the record that the user was ever tracking it.",
+      "Permanently remove one budget line. There is no undo. When a cost has merely gone down, use budget_update instead, deleting it loses the record that the user was ever tracking it.",
     inputSchema: {
       type: "object",
       properties: {
@@ -207,7 +207,7 @@ export const financialTools: ToolDef[] = [
   {
     name: "financial_plan_get",
     description:
-      "Read the user's relocation / salary plan: target salary and location, monthly expense breakdown, one-off relocation costs, the timeline in months, and the readiness score the app computed from all of it (0-100, where 100 means the money can be saved inside the timeline). Use it for 'am I financially ready to move' or 'what is my target salary'. Returns null when the user has not filled the calculator in — say so rather than guessing, and point them at the Kalkulator Keuangan page. There is no tool to write this; only the app's own calculator can.",
+      "Read the user's relocation / salary plan: target salary and location, monthly expense breakdown, one-off relocation costs, the timeline in months, and the readiness score the app computed from all of it (0-100, where 100 means the money can be saved inside the timeline). Use it for 'am I financially ready to move' or 'what is my target salary'. Returns null when the user has not filled the calculator in, say so rather than guessing, and point them at the Kalkulator Keuangan page. There is no tool to write this; only the app's own calculator can.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: {
       title: "Get financial plan",

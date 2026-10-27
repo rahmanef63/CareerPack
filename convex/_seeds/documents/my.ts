@@ -33,7 +33,7 @@ export const MY_DOCS: SeedCountryDocs = {
     {
       id: "my-calling-visa",
       title: "Calling Visa (VDR)",
-      description: "Visa dengan Rujukan — diproses lewat perwakilan RI/Malaysia sebelum keberangkatan.",
+      description: "Visa dengan Rujukan, diproses lewat perwakilan RI/Malaysia sebelum keberangkatan.",
       category: "visa",
       required: true,
     },
@@ -55,7 +55,7 @@ export const MY_DOCS: SeedCountryDocs = {
     {
       id: "my-insurance",
       title: "Asuransi SPIKPA",
-      description: "Skema Perlindungan Insurans Kesihatan Pekerja Asing — wajib bagi pekerja migran non-profesional.",
+      description: "Skema Perlindungan Insurans Kesihatan Pekerja Asing, wajib bagi pekerja migran non-profesional.",
       category: "insurance",
       required: true,
     },
@@ -69,23 +69,23 @@ export const MY_DOCS: SeedCountryDocs = {
     {
       id: "my-degree",
       title: "Ijazah / Sertifikat Kompetensi",
-      description: "Untuk Employment Pass — ijazah min S1 atau sertifikasi kompetensi relevan.",
+      description: "Untuk Employment Pass, ijazah min S1 atau sertifikasi kompetensi relevan.",
       category: "education",
       required: false,
     },
     {
       id: "my-resume",
       title: "CV (Bahasa Inggris/Melayu)",
-      description: "Untuk jalur profesional — format ATS-friendly, cantumkan pengalaman terukur.",
+      description: "Untuk jalur profesional, format ATS-friendly, cantumkan pengalaman terukur.",
       category: "career",
       required: false,
     },
   ],
   sources: [
-    { label: "Jabatan Imigresen Malaysia — Expatriate Services Division", url: "https://esd.imi.gov.my/portal/" },
+    { label: "Jabatan Imigresen Malaysia, Expatriate Services Division", url: "https://esd.imi.gov.my/portal/" },
     { label: "Kementerian Sumber Manusia Malaysia (MOHR)", url: "https://www.mohr.gov.my/" },
-    { label: "FWCMS — portal pekerja asing", url: "https://fwcms.mohr.gov.my/" },
-    { label: "FOMEMA — pemeriksaan medis wajib", url: "https://www.fomema.com.my/" },
+    { label: "FWCMS, portal pekerja asing", url: "https://fwcms.mohr.gov.my/" },
+    { label: "FOMEMA, pemeriksaan medis wajib", url: "https://www.fomema.com.my/" },
   ],
   lastVerified: "2026-08-31",
 };

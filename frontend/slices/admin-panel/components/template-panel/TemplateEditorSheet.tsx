@@ -225,7 +225,7 @@ export function TemplateEditorSheet({
               <TabsContent value="manifest" className="px-6 py-4 mt-0">
                 <div className="space-y-4">
                   <p className="text-xs text-muted-foreground">
-                    Manifest = metadata deklaratif tentang roadmap. Tool eksternal (ekspor, bagikan, embed) dapat membaca info ini. Semua opsional — kosongkan untuk default.
+                    Manifest = metadata deklaratif tentang roadmap. Tool eksternal (ekspor, bagikan, embed) dapat membaca info ini. Semua opsional, kosongkan untuk default.
                   </p>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1">
@@ -287,7 +287,7 @@ export function TemplateEditorSheet({
               <TabsContent value="config" className="px-6 py-4 mt-0">
                 <div className="space-y-4">
                   <p className="text-xs text-muted-foreground">
-                    Konfigurasi mengontrol perilaku gamifikasi: tema kelas, XP per jam belajar, narasi quest. Semua opsional — biarkan kosong untuk pakai default.
+                    Konfigurasi mengontrol perilaku gamifikasi: tema kelas, XP per jam belajar, narasi quest. Semua opsional, biarkan kosong untuk pakai default.
                   </p>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-1">

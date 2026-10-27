@@ -92,7 +92,7 @@ export const DEFAULT_AI_TOOLS: ReadonlyArray<AiToolSeed> = [
   {
     type: "calendar.list-events",
     label: "Lihat event kalender",
-    description: "Query — ambil daftar event/pengingat user.",
+    description: "Query, ambil daftar event/pengingat user.",
   },
   {
     type: "calendar.create-event",
@@ -119,7 +119,7 @@ export const DEFAULT_AI_TOOLS: ReadonlyArray<AiToolSeed> = [
   {
     type: "applications.list",
     label: "Lihat lamaran",
-    description: "Query — daftar lamaran user (perusahaan, posisi, status).",
+    description: "Query, daftar lamaran user (perusahaan, posisi, status).",
   },
   {
     type: "applications.create",
@@ -146,7 +146,7 @@ export const DEFAULT_AI_TOOLS: ReadonlyArray<AiToolSeed> = [
   {
     type: "contacts.list",
     label: "Lihat kontak",
-    description: "Query — daftar kontak profesional user.",
+    description: "Query, daftar kontak profesional user.",
   },
   {
     type: "contacts.create",
@@ -173,7 +173,7 @@ export const DEFAULT_AI_TOOLS: ReadonlyArray<AiToolSeed> = [
   {
     type: "documents.list",
     label: "Lihat checklist dokumen",
-    description: "Query — daftar dokumen di checklist user.",
+    description: "Query, daftar dokumen di checklist user.",
   },
   {
     type: "documents.toggle",
@@ -186,7 +186,7 @@ export const DEFAULT_AI_TOOLS: ReadonlyArray<AiToolSeed> = [
   {
     type: "cv.list",
     label: "Lihat daftar CV",
-    description: "Query — daftar CV user (judul, template, jumlah pengalaman/skill).",
+    description: "Query, daftar CV user (judul, template, jumlah pengalaman/skill).",
   },
   {
     type: "cv.create",
@@ -232,12 +232,12 @@ export const DEFAULT_AI_TOOLS: ReadonlyArray<AiToolSeed> = [
   {
     type: "roadmap.list",
     label: "Lihat roadmap saya",
-    description: "Query — roadmap aktif user (careerPath, progress, skills).",
+    description: "Query, roadmap aktif user (careerPath, progress, skills).",
   },
   {
     type: "roadmap.list-templates",
     label: "Lihat template roadmap publik",
-    description: "Query — daftar template publik (slug, judul, domain).",
+    description: "Query, daftar template publik (slug, judul, domain).",
   },
   {
     type: "roadmap.start-from-template",
@@ -270,12 +270,12 @@ export const DEFAULT_AI_TOOLS: ReadonlyArray<AiToolSeed> = [
   {
     type: "matcher.list-jobs",
     label: "Lihat lowongan publik",
-    description: "Query — feed publik (RemoteOK + WWR + paste user lain).",
+    description: "Query, feed publik (RemoteOK + WWR + paste user lain).",
   },
   {
     type: "matcher.list-mine",
     label: "Lihat lowongan saya",
-    description: "Query — lowongan yang user paste sendiri.",
+    description: "Query, lowongan yang user paste sendiri.",
   },
   {
     type: "matcher.add-job",
@@ -294,19 +294,19 @@ export const DEFAULT_AI_TOOLS: ReadonlyArray<AiToolSeed> = [
   {
     type: "matcher.list-scans",
     label: "Lihat riwayat scan ATS",
-    description: "Query — 20 scan terbaru user.",
+    description: "Query, 20 scan terbaru user.",
   },
 
   // mock-interview (read + delete via slice manifest)
   {
     type: "interview.list-sessions",
     label: "Lihat sesi wawancara",
-    description: "Query — daftar sesi mock interview user.",
+    description: "Query, daftar sesi mock interview user.",
   },
   {
     type: "interview.get-analytics",
     label: "Ringkasan performa wawancara",
-    description: "Query — agregat: total sesi, rata-rata skor, trend.",
+    description: "Query, agregat: total sesi, rata-rata skor, trend.",
   },
   {
     type: "interview.delete-session",
@@ -319,7 +319,7 @@ export const DEFAULT_AI_TOOLS: ReadonlyArray<AiToolSeed> = [
   {
     type: "financial.list-budget",
     label: "Lihat variabel anggaran",
-    description: "Query — variabel anggaran user (label, value, kind, color).",
+    description: "Query, variabel anggaran user (label, value, kind, color).",
   },
   {
     type: "financial.add-budget",
@@ -346,7 +346,7 @@ export const DEFAULT_AI_TOOLS: ReadonlyArray<AiToolSeed> = [
   {
     type: "portfolio.list",
     label: "Lihat portfolio items",
-    description: "Query — semua item portfolio user.",
+    description: "Query, semua item portfolio user.",
   },
   {
     type: "portfolio.create",
@@ -372,7 +372,7 @@ export const DEFAULT_AI_TOOLS: ReadonlyArray<AiToolSeed> = [
   {
     type: "notifications.list",
     label: "Lihat notifikasi",
-    description: "Query — 50 notifikasi terakhir user.",
+    description: "Query, 50 notifikasi terakhir user.",
   },
   {
     type: "notifications.mark-all-read",
@@ -389,7 +389,7 @@ export const DEFAULT_AI_TOOLS: ReadonlyArray<AiToolSeed> = [
   {
     type: "branding.get-status",
     label: "Lihat status halaman publik",
-    description: "Query — enabled, slug, theme, mode, available-for-hire.",
+    description: "Query, enabled, slug, theme, mode, available-for-hire.",
   },
   {
     type: "branding.toggle-public",
@@ -421,17 +421,17 @@ export const DEFAULT_AI_TOOLS: ReadonlyArray<AiToolSeed> = [
   {
     type: "dashboard.get-overview",
     label: "Ringkasan dashboard saya",
-    description: "Query — completeness profil + role + targetRole.",
+    description: "Query, completeness profil + role + targetRole.",
   },
   {
     type: "ai.get-config",
     label: "Lihat konfigurasi AI saya",
-    description: "Query — provider + model aktif (apiKey di-strip).",
+    description: "Query, provider + model aktif (apiKey di-strip).",
   },
   {
     type: "library.list-files",
     label: "Lihat file di library",
-    description: "Query — daftar file user upload.",
+    description: "Query, daftar file user upload.",
   },
   {
     type: "help.submit-feedback",

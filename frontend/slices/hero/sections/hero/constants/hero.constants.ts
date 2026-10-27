@@ -2,7 +2,7 @@ export const HEADLINE_PREFIX = "Semua yang Anda Butuhkan untuk ";
 export const HEADLINE_HIGHLIGHT = "Karir Impian.";
 
 export const LEAD_PARAGRAPH =
-  "Siapkan CV, lengkapi dokumen, latih wawancara, dan lacak setiap lamaran — semuanya di satu tempat.";
+  "Siapkan CV, lengkapi dokumen, latih wawancara, dan lacak setiap lamaran, semuanya di satu tempat.";
 
 /**
  * The one English sentence on an otherwise Indonesian page.
@@ -20,7 +20,7 @@ export const LEAD_PARAGRAPH =
  * cookie and would otherwise mangle text that is already English.
  */
 export const ENGLISH_TAGLINE =
-  "A career toolkit for Indonesian job seekers — CV builder, application tracker, mock interviews, AI assistant. Free forever, and one tap translates the whole app.";
+  "A career toolkit for Indonesian job seekers, CV builder, application tracker, mock interviews, AI assistant. Free forever, and one tap translates the whole app.";
 
 export const CTA_PRIMARY_LABEL = "Mulai Gratis";
 export const CTA_DEMO_LABEL = "Lihat Demo";

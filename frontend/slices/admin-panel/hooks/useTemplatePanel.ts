@@ -248,7 +248,7 @@ export function useTemplatePanel() {
         manifest: manifestFromDoc(t.manifest),
         config: configFromDoc(t.config),
       });
-      const extra = items.length > 1 ? ` (${items.length - 1} entri lain dilewati — sheet ini hanya 1 template)` : "";
+      const extra = items.length > 1 ? ` (${items.length - 1} entri lain dilewati, sheet ini hanya 1 template)` : "";
       notify.success(`Diimpor ke draft: ${t.title}${extra}`);
     } catch (err) {
       notify.fromError(err, "Gagal membaca file JSON");
@@ -266,7 +266,7 @@ export function useTemplatePanel() {
   function handleAuditCopy() {
     if (!auditIssues) return;
     const text = auditIssues
-      .map((i) => `${i.templateSlug} > ${i.nodeId} > ${i.url} — ${i.reason}`)
+      .map((i) => `${i.templateSlug} > ${i.nodeId} > ${i.url}, ${i.reason}`)
       .join("\n");
     void navigator.clipboard.writeText(text)
       .then(() => notify.success("Disalin ke clipboard"))

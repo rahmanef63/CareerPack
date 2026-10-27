@@ -13,7 +13,7 @@ import { DOCUMENT_SEED_BY_COUNTRY } from "../_seeds/documents";
  * against. Every expectation below is the published contract, not an
  * implementation detail.
  */
-describe("countryLabelToSlug — published /dokumen slugs", () => {
+describe("countryLabelToSlug, published /dokumen slugs", () => {
   it.each([
     ["Indonesia", "indonesia"],
     ["Jepang", "jepang"],
@@ -29,7 +29,7 @@ describe("countryLabelToSlug — published /dokumen slugs", () => {
   });
 });
 
-describe("countryLabelToSlug — normalisation", () => {
+describe("countryLabelToSlug, normalisation", () => {
   it("strips accents down to ASCII", () => {
     expect(countryLabelToSlug("Perú")).toBe("peru");
     expect(countryLabelToSlug("Côte d'Ivoire")).toBe("cote-d-ivoire");
@@ -40,7 +40,7 @@ describe("countryLabelToSlug — normalisation", () => {
     expect(countryLabelToSlug("Timor-Leste")).toBe("timor-leste");
   });
 
-  it("is idempotent — a slug fed back in is unchanged", () => {
+  it("is idempotent, a slug fed back in is unchanged", () => {
     for (const seed of DOCUMENT_SEED_BY_COUNTRY) {
       const slug = countryLabelToSlug(seed.countryLabel);
       expect(countryLabelToSlug(slug)).toBe(slug);

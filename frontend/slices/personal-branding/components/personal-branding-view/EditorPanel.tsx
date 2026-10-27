@@ -162,7 +162,7 @@ export function EditorPanel({
           <PBSection
             sectionId="status"
             title="Status & tombol utama"
-            description="Badge 'tersedia untuk direkrut' plus satu CTA — dua hal yang recruiter lihat duluan."
+            description="Badge 'tersedia untuk direkrut' plus satu CTA, dua hal yang recruiter lihat duluan."
             icon={<Briefcase className="h-4 w-4" />}
             tone="emerald"
             activeId={activeSection}

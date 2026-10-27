@@ -291,7 +291,7 @@ export function aiUnavailableError(
       : status === 401 || status === 402 || status === 403
         ? source === "user"
           ? "API key AI Anda tidak diterima layanan (kedaluwarsa atau saldo habis). Perbarui di Setelan → AI."
-          : "Layanan AI sedang tidak tersedia — gangguan di sisi kami, bukan kuota Anda. Tim sudah diberi tahu."
+          : "Layanan AI sedang tidak tersedia, gangguan di sisi kami, bukan kuota Anda. Tim sudah diberi tahu."
         : "Layanan AI sedang bermasalah. Coba lagi beberapa menit lagi.";
   return new ConvexError({ message });
 }
@@ -343,7 +343,7 @@ export function assertTrustedAIBaseUrl(raw: string): void {
   try {
     url = new URL(raw);
   } catch {
-    throw new ConvexError({ message: "Base URL tidak valid — harus URL lengkap, mis. https://host/v1" });
+    throw new ConvexError({ message: "Base URL tidak valid, harus URL lengkap, mis. https://host/v1" });
   }
   if (url.protocol !== "https:" || url.username || url.password || url.search || url.hash) {
     throw new ConvexError({ message: "Base URL harus HTTPS tanpa kredensial atau parameter" });

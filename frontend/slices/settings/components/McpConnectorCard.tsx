@@ -120,7 +120,7 @@ export function McpConnectorCard() {
         </CardTitle>
         <CardDescription>
           Sambungkan ChatGPT, Claude, atau Cursor supaya bisa membaca dan mengubah
-          data CareerPack Anda lewat percakapan. Pilih aplikasinya di bawah — tiap
+          data CareerPack Anda lewat percakapan. Pilih aplikasinya di bawah, tiap
           kolom sudah ditandai mana yang perlu Anda isi dan mana yang dibiarkan.
         </CardDescription>
       </CardHeader>
@@ -172,7 +172,7 @@ export function McpConnectorCard() {
                     <span className="font-semibold text-brand tabular-nums">{mine}</span> dari{" "}
                     {rows.length} kolom butuh Anda
                     {rows.length - mine > 0
-                      ? ` — ${rows.length - mine} sisanya terisi sendiri atau dibiarkan kosong`
+                      ? `, ${rows.length - mine} sisanya terisi sendiri atau dibiarkan kosong`
                       : ""}
                     .
                   </p>
@@ -241,7 +241,7 @@ export function McpConnectorCard() {
                       <p className="text-xs text-muted-foreground">
                         Dibuat {fmt(t.createdAt)} ·{" "}
                         {t.expiresAt === null
-                          ? "tanpa kedaluwarsa — berhenti hanya kalau dicabut"
+                          ? "tanpa kedaluwarsa, berhenti hanya kalau dicabut"
                           : `berlaku sampai ${fmt(t.expiresAt)}`}
                       </p>
                     </div>
@@ -344,7 +344,7 @@ function ApiKeySection({ values }: { values: ConnectorValues }) {
           <p className="text-sm font-medium">API key (Client ID + Secret)</p>
           <p className="text-xs text-muted-foreground">
             Untuk <strong>aplikasi buatan Anda sendiri</strong> yang mau membaca dan
-            mengubah data CareerPack ini tanpa lewat ChatGPT — skrip, cron, backend
+            mengubah data CareerPack ini tanpa lewat ChatGPT, skrip, cron, backend
             apa pun. Pair ini ditukar jadi token lewat{" "}
             <span className="font-mono">client_credentials</span>, tanpa layar izin
             dan tanpa browser. Lihat “Cara pakai” di bawah setelah dibuat.
@@ -360,7 +360,7 @@ function ApiKeySection({ values }: { values: ConnectorValues }) {
       {minted && (
         <div className="space-y-2 rounded-md border border-warning/40 bg-warning/5 p-3">
           <p className="text-xs font-semibold text-warning-text">
-            Secret ini hanya ditampilkan sekali. Salin sekarang — setelah kotak ini
+            Secret ini hanya ditampilkan sekali. Salin sekarang, setelah kotak ini
             ditutup, nilainya tidak bisa dilihat lagi dan harus dibuat ulang.
           </p>
           <div className="space-y-1">
@@ -398,7 +398,7 @@ function ApiKeySection({ values }: { values: ConnectorValues }) {
         </summary>
         <div className="mt-2 space-y-2">
           <p className="text-xs text-muted-foreground">
-            1 · Tukar pair jadi token. Bawaannya <strong>tanpa kedaluwarsa</strong> —
+            1 · Tukar pair jadi token. Bawaannya <strong>tanpa kedaluwarsa</strong>, 
             cocok untuk cron atau backend yang tidak ada yang menungguinya. Panggilan
             berikutnya mengembalikan token yang sama, jadi aman dipanggil tiap kali
             aplikasi hidup.
@@ -431,7 +431,7 @@ function ApiKeySection({ values }: { values: ConnectorValues }) {
           />
           <p className="text-xs text-muted-foreground">
             Minta <span className="font-mono">scope=mcp.read</span> saja kalau
-            aplikasinya cuma membaca — token itu ditolak 403 saat mencoba menulis.
+            aplikasinya cuma membaca, token itu ditolak 403 saat mencoba menulis.
             Mencabut API key di bawah mematikan token yang sudah terbit juga.
           </p>
         </div>

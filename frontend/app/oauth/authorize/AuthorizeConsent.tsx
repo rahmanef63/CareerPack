@@ -210,7 +210,7 @@ export function AuthorizeConsent(params: AuthorizeParams) {
             <li>Membuat, mengubah, dan menghapus data tersebut atas nama Anda.</li>
           ) : (
             <li className="text-muted-foreground">
-              Tidak bisa mengubah atau menghapus apa pun — akses baca saja.
+              Tidak bisa mengubah atau menghapus apa pun, akses baca saja.
             </li>
           )}
         </ul>

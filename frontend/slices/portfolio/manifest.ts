@@ -47,7 +47,7 @@ export const portfolioManifest: SliceManifest = {
       id: "portfolio.delete",
       label: "Hapus item portofolio",
       description:
-        "Hapus 1 item portfolio berdasarkan itemId. Aksi destructive — perlu approval.",
+        "Hapus 1 item portfolio berdasarkan itemId. Aksi destructive, perlu approval.",
       kind: "mutation",
       cta: "Hapus item",
       args: {
@@ -58,7 +58,7 @@ export const portfolioManifest: SliceManifest = {
       id: "portfolio.toggle-featured",
       label: "Jadikan/lepas unggulan",
       description:
-        "Toggle flag featured pada 1 item — featured = true akan di-promote ke atas grid + jadi default di public branding page. Pakai untuk 'pin item ini', 'tonjolkan project X'.",
+        "Toggle flag featured pada 1 item, featured = true akan di-promote ke atas grid + jadi default di public branding page. Pakai untuk 'pin item ini', 'tonjolkan project X'.",
       kind: "mutation",
       cta: "Ubah unggulan",
       args: {

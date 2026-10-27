@@ -39,7 +39,7 @@ export const cvTools: ToolDef[] = [
   {
     name: "cv_list",
     description:
-      "List every CV the signed-in user owns, with its id, title, template and whether it is the default. USE THIS FIRST whenever the user talks about 'my CV' without naming one — every other cv_* tool needs a cv_id and this is where ids come from. Returns all CVs; there is no pagination because a user keeps only a handful.",
+      "List every CV the signed-in user owns, with its id, title, template and whether it is the default. USE THIS FIRST whenever the user talks about 'my CV' without naming one, every other cv_* tool needs a cv_id and this is where ids come from. Returns all CVs; there is no pagination because a user keeps only a handful.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: {
       title: "List CVs",
@@ -84,7 +84,7 @@ export const cvTools: ToolDef[] = [
   {
     name: "cv_set_summary",
     description:
-      "Replace the professional summary (the paragraph at the top) of one CV. This OVERWRITES the existing summary, so read it with cv_get first and show the user the new text before calling. Write in the language the CV itself uses — these CVs are usually Indonesian. Max 2000 characters. Do not use this to edit experience, skills or education.",
+      "Replace the professional summary (the paragraph at the top) of one CV. This OVERWRITES the existing summary, so read it with cv_get first and show the user the new text before calling. Write in the language the CV itself uses, these CVs are usually Indonesian. Max 2000 characters. Do not use this to edit experience, skills or education.",
     inputSchema: {
       type: "object",
       properties: {
@@ -123,7 +123,7 @@ export const cvTools: ToolDef[] = [
   {
     name: "cv_create",
     description:
-      "Create a new, empty CV. It is prefilled from the user's profile (name, email, phone, location, bio) and nothing else — call cv_add_experience, cv_add_skills and cv_set_summary afterwards to fill it in. template must be 'classic' (photo sidebar, serif, suits Indonesian corporates and BUMN), 'modern' (bold sans header, suits startups and product roles) or 'minimal' (one column, no colour, the safest choice for ATS screening and overseas applications); ask which they want rather than defaulting silently. Give the title a purpose — 'CV Frontend Engineer 2026' beats 'CV'. Use this only when the user wants a SEPARATE CV; to change an existing one, edit it.",
+      "Create a new, empty CV. It is prefilled from the user's profile (name, email, phone, location, bio) and nothing else, call cv_add_experience, cv_add_skills and cv_set_summary afterwards to fill it in. template must be 'classic' (photo sidebar, serif, suits Indonesian corporates and BUMN), 'modern' (bold sans header, suits startups and product roles) or 'minimal' (one column, no colour, the safest choice for ATS screening and overseas applications); ask which they want rather than defaulting silently. Give the title a purpose, 'CV Frontend Engineer 2026' beats 'CV'. Use this only when the user wants a SEPARATE CV; to change an existing one, edit it.",
     inputSchema: {
       type: "object",
       properties: {
@@ -159,7 +159,7 @@ export const cvTools: ToolDef[] = [
   {
     name: "cv_add_experience",
     description:
-      "Append one job to a CV's work history. Dates are 'YYYY-MM' ('2024-01'), not full dates. For the user's current job, set current true and leave end_date out. achievements are the bullet points under the role — concrete and measurable ('cut checkout load time 40%'), one per array entry, kept separate from description, which is the one-line summary of the role. This APPENDS; it cannot edit or remove an existing entry, so read cv_get first and tell the user if the role is already there. Omit cv_id to target their default CV.",
+      "Append one job to a CV's work history. Dates are 'YYYY-MM' ('2024-01'), not full dates. For the user's current job, set current true and leave end_date out. achievements are the bullet points under the role, concrete and measurable ('cut checkout load time 40%'), one per array entry, kept separate from description, which is the one-line summary of the role. This APPENDS; it cannot edit or remove an existing entry, so read cv_get first and tell the user if the role is already there. Omit cv_id to target their default CV.",
     inputSchema: {
       type: "object",
       properties: {
@@ -227,7 +227,7 @@ export const cvTools: ToolDef[] = [
   {
     name: "cv_add_skills",
     description:
-      "Append skills to a CV. Pass short names the way a recruiter scans them — 'React', 'TypeScript', 'Figma' — not sentences. Skills already on the CV are skipped case-insensitively, so it is safe to send a list that overlaps what is there. category groups them on the rendered CV: 'technical', 'soft', 'tools' or 'general' (the default). proficiency is 1-5 and applies to every skill in the call, so split the call when levels differ. Omit cv_id to target the user's default CV.",
+      "Append skills to a CV. Pass short names the way a recruiter scans them, 'React', 'TypeScript', 'Figma', not sentences. Skills already on the CV are skipped case-insensitively, so it is safe to send a list that overlaps what is there. category groups them on the rendered CV: 'technical', 'soft', 'tools' or 'general' (the default). proficiency is 1-5 and applies to every skill in the call, so split the call when levels differ. Omit cv_id to target the user's default CV.",
     inputSchema: {
       type: "object",
       properties: {
@@ -280,7 +280,7 @@ export const cvTools: ToolDef[] = [
   {
     name: "cv_delete",
     description:
-      "Permanently delete one CV and its ATS scan history. There is no undo and no draft left behind, so confirm with the user first and never delete one just because they asked for a new one. Job applications that referenced it survive but lose the link. Needs a cv_id from cv_list — this one does NOT fall back to the default CV.",
+      "Permanently delete one CV and its ATS scan history. There is no undo and no draft left behind, so confirm with the user first and never delete one just because they asked for a new one. Job applications that referenced it survive but lose the link. Needs a cv_id from cv_list, this one does NOT fall back to the default CV.",
     inputSchema: {
       type: "object",
       properties: {

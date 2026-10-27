@@ -99,7 +99,7 @@ export function computeStreak(skills: ReadonlyArray<SkillEntry>, now = Date.now(
   return streak;
 }
 
-// ---- Achievements ------------------------------------------------------
+// Achievements
 
 export const ACHIEVEMENT_DEFS: ReadonlyArray<{
   def: AchievementDef;
@@ -129,7 +129,7 @@ export function evaluateAchievements(stats: {
     .map(({ def }) => ({ ...def, unlockedAt: now }));
 }
 
-// ---- Class title -------------------------------------------------------
+// Class title
 
 const CLASS_BY_DOMAIN: Record<string, string> = {
   tech: "Hacker",
@@ -150,7 +150,7 @@ export function classFromDomain(domain: string | undefined | null): string {
   return CLASS_BY_DOMAIN[domain] ?? "Apprentice";
 }
 
-// ---- Theme -------------------------------------------------------------
+// Theme
 
 export interface RoadmapTheme {
   name: string;

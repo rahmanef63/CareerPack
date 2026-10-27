@@ -42,7 +42,7 @@ terbuka untuk umum tanpa perlu akun; sisanya berada di balik login.
 
 Catatan penting: panduan dokumen di bawah adalah ceklis umum hasil kurasi, bukan
 nasihat hukum atau keimigrasian. Sebagian dokumen ditandai wajib dan sebagian
-lagi tambahan. Aturan visa dan ketenagakerjaan berubah — pembaca harus
+lagi tambahan. Aturan visa dan ketenagakerjaan berubah, pembaca harus
 mengonfirmasi ke kedutaan atau perwakilan resmi negara tujuan.`;
 
 const MAIN_PAGES = `## Halaman Utama

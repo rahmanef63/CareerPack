@@ -311,13 +311,13 @@ function ReachSummary({
         </div>
         {userSkillCount === 0 ? (
           <p className="rounded-md border border-dashed border-border bg-muted/40 p-2 text-xs text-muted-foreground">
-            Truth Ledger kosong — skill-gap tidak bisa dihitung. Seed
+            Truth Ledger kosong, skill-gap tidak bisa dihitung. Seed
             Ledger dari CV (lewat Resume Tailor) untuk insight personal.
           </p>
         ) : targetSkillGap.length === 0 ? (
           <div className="flex items-center gap-1.5 text-xs text-success-text">
             <Target className="h-3.5 w-3.5" />
-            Tidak ada skill-gap — kamu sudah punya semua skill yang
+            Tidak ada skill-gap, kamu sudah punya semua skill yang
             dibutuhkan untuk target ini.
           </div>
         ) : (

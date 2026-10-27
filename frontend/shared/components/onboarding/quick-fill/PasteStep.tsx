@@ -96,7 +96,7 @@ export function PasteStep({
           <strong>Catatan:</strong> Quick Fill <em>tidak</em> menghapus
           data lama. Profil di-update; CV / portofolio / goals dst.
           ditambahkan sebagai entry baru. Jika Anda menjalankan ini 2×
-          dengan data sama, akan ada duplikat — hapus manual via tabel
+          dengan data sama, akan ada duplikat, hapus manual via tabel
           masing-masing.
         </p>
       </div>

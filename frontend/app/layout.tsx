@@ -111,11 +111,11 @@ export const metadata: Metadata = {
   applicationName: "CareerPack",
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "CareerPack — Starter pack karir Anda",
+    default: "CareerPack, Starter pack karir Anda",
     template: "%s · CareerPack",
   },
   description:
-    "CV ATS-friendly, roadmap karir, ceklis dokumen, asisten AI, dan lainnya — satu paket untuk karir Anda, baik lokal maupun luar negeri.",
+    "CV ATS-friendly, roadmap karir, ceklis dokumen, asisten AI, dan lainnya, satu paket untuk karir Anda, baik lokal maupun luar negeri.",
   keywords: [
     "CV ATS-friendly",
     "pembuat CV Indonesia",
@@ -180,23 +180,23 @@ export const metadata: Metadata = {
     locale: "id_ID",
     url: SITE_URL,
     siteName: "CareerPack",
-    title: "CareerPack — Everything you need to build your career",
+    title: "CareerPack, Everything you need to build your career",
     description:
-      "CV builder, job-application tracker, skill roadmaps, mock interviews and an AI career assistant. Built in Bahasa Indonesia — one tap translates the whole app.",
+      "CV builder, job-application tracker, skill roadmaps, mock interviews and an AI career assistant. Built in Bahasa Indonesia, one tap translates the whole app.",
     images: [
       {
         url: "/og/og-card.jpg",
         width: 1200,
         height: 630,
-        alt: "CareerPack — everything you need to build your career: CV builder, job application tracker, skill roadmaps, mock interviews, AI career assistant",
+        alt: "CareerPack, everything you need to build your career: CV builder, job application tracker, skill roadmaps, mock interviews, AI career assistant",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "CareerPack — Everything you need to build your career",
+    title: "CareerPack, Everything you need to build your career",
     description:
-      "CV builder, job-application tracker, skill roadmaps, mock interviews and an AI career assistant. Built in Bahasa Indonesia — one tap translates the whole app.",
+      "CV builder, job-application tracker, skill roadmaps, mock interviews and an AI career assistant. Built in Bahasa Indonesia, one tap translates the whole app.",
     images: ["/og/og-card.jpg"],
   },
   robots: {

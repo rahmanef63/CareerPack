@@ -72,7 +72,7 @@ export function TrafficPanel() {
         <CardHeader className="pb-2">
           <CardTitle className="text-base">Volume Kunjungan (30 hari)</CardTitle>
           <CardDescription>
-            Tanpa cookie, tanpa IP tersimpan — beacon self-hosted. Geo (negara /
+            Tanpa cookie, tanpa IP tersimpan, beacon self-hosted. Geo (negara /
             kota) via geoip offline.
           </CardDescription>
         </CardHeader>
@@ -120,7 +120,7 @@ export function TrafficPanel() {
 
       {(d7.capped || d30.capped) && (
         <p className="text-xs text-muted-foreground">
-          ⚠ Batas 10.000 baris tercapai — angka mungkin under-count. Tambah
+          ⚠ Batas 10.000 baris tercapai, angka mungkin under-count. Tambah
           agregasi harian jika trafik tumbuh.
         </p>
       )}

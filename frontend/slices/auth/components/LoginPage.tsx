@@ -171,7 +171,7 @@ export function LoginPage() {
             });
             if (result.ok) {
                 notify.success(`Selamat datang, ${registerName.split(' ')[0] || 'rekan'}!`, {
-                    description: 'Akun aktif. Email sambutan dikirim — kalau tidak masuk inbox, cek folder Spam.',
+                    description: 'Akun aktif. Email sambutan dikirim, kalau tidak masuk inbox, cek folder Spam.',
                     duration: 5500,
                 });
                 router.push('/dashboard');

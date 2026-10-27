@@ -90,7 +90,7 @@ export const observabilityTables = {
     aiLast60s: v.number(),
     aiLast24h: v.number(),
 
-    // ---- super-admin analytics rollups (added 2026-06-15) ----
+    // super-admin analytics rollups (added 2026-06-15)
     // All optional so the pre-existing singleton row (written before these
     // fields existed) still validates on read; the reactive queries fall
     // back to zero-shape until the next hourly cron backfills them.

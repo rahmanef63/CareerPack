@@ -113,7 +113,7 @@ export function ATSResultCard({
               </p>
             )}
             <p className="mt-1 text-xs opacity-75">
-              Skor ini estimasi internal — bukan emulasi parser ATS spesifik.
+              Skor ini estimasi internal, bukan emulasi parser ATS spesifik.
               Pakai sebagai panduan, bukan jaminan.
             </p>
           </div>
@@ -172,7 +172,7 @@ export function ATSResultCard({
             Perlu ditambah ({missingKeywords.length})
           </div>
           {missingKeywords.length === 0 ? (
-            <p className="text-xs text-muted-foreground">Hebat — semua keyword tercakup.</p>
+            <p className="text-xs text-muted-foreground">Hebat, semua keyword tercakup.</p>
           ) : (
             <div className="flex flex-wrap gap-1.5">
               {missingKeywords.map((k) => (

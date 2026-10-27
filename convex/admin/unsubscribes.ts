@@ -50,7 +50,7 @@ export const handleUnsubscribePost = httpAction(async (ctx, request) => {
   return htmlPage(200, successPage(email));
 });
 
-// --- internal data access ---------------------------------------------------
+// internal data access
 
 export const _isUnsubscribed = internalQuery({
   args: { email: v.string() },
@@ -82,7 +82,7 @@ export const _markUnsubscribed = internalMutation({
   },
 });
 
-// --- HTML pages -------------------------------------------------------------
+// HTML pages
 
 function htmlPage(status: number, body: string): Response {
   return new Response(body, {
@@ -103,10 +103,10 @@ function confirmPage(email: string, token: string): string {
   const safeEmail = escape(email);
   const safeToken = escape(token);
   return shell(
-    "Berhenti berlangganan — CareerPack",
+    "Berhenti berlangganan, CareerPack",
     `<h1>Berhenti berlangganan?</h1>
 <p>Email <strong>${safeEmail}</strong> tidak akan lagi menerima email non-transactional dari CareerPack (welcome, ringkasan mingguan, dll).</p>
-<p class="muted">Email penting seperti <em>reset kata sandi</em> dan <em>peringatan keamanan</em> tetap dikirim — sesuai standar transactional email.</p>
+<p class="muted">Email penting seperti <em>reset kata sandi</em> dan <em>peringatan keamanan</em> tetap dikirim, sesuai standar transactional email.</p>
 <form method="POST" action="/api/unsubscribe?email=${safeEmail}&token=${safeToken}" class="row">
   <button type="submit" class="btn">Ya, berhenti berlangganan</button>
   <a href="https://careerpack.org" class="btn btn-ghost">Batal</a>
@@ -116,7 +116,7 @@ function confirmPage(email: string, token: string): string {
 
 function successPage(email: string): string {
   return shell(
-    "Berhasil berhenti — CareerPack",
+    "Berhasil berhenti, CareerPack",
     `<h1>Sudah berhenti berlangganan</h1>
 <p>Email <strong>${escape(email)}</strong> tidak akan lagi menerima email non-transactional.</p>
 <p class="muted">Berubah pikiran? Kirim email ke <a href="mailto:support@careerpack.org">support@careerpack.org</a> dengan subject <em>Re-subscribe</em>.</p>
@@ -126,7 +126,7 @@ function successPage(email: string): string {
 
 function alreadyUnsubscribedPage(email: string): string {
   return shell(
-    "Sudah unsubscribe — CareerPack",
+    "Sudah unsubscribe, CareerPack",
     `<h1>Email ini sudah di-unsubscribe</h1>
 <p><strong>${escape(email)}</strong> sebelumnya sudah memilih berhenti berlangganan. Tidak ada yang perlu dilakukan lagi.</p>
 <p><a href="https://careerpack.org" class="btn btn-ghost">Kembali ke CareerPack</a></p>`,
@@ -135,7 +135,7 @@ function alreadyUnsubscribedPage(email: string): string {
 
 function badRequestPage(): string {
   return shell(
-    "Link tidak valid — CareerPack",
+    "Link tidak valid, CareerPack",
     `<h1>Link unsubscribe tidak valid</h1>
 <p>Token tidak cocok atau sudah kedaluwarsa. Hubungi <a href="mailto:support@careerpack.org">support@careerpack.org</a> kalau perlu bantuan.</p>`,
   );

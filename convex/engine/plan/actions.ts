@@ -60,7 +60,7 @@ Output WAJIB: a single JSON object with these exact keys:
 Rules:
 - Generate 5-10 actions, ordered logically (skill prereqs before later steps).
 - Every action.type MUST come from the enum above. Do NOT invent new types.
-- action.label is what the user sees on a checklist — clear, imperative, ≤ 20 words.
+- action.label is what the user sees on a checklist, clear, imperative, ≤ 20 words.
 - payload may carry a skill name (for study_skill), category (for subscribe_listings), frequency (for set_calendar_block), country (for prepare_documents), etc. Keep it simple JSON.
 - NO preamble, NO markdown, NO code fences. JSON only.`;
 

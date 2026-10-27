@@ -186,7 +186,7 @@ describe("applyCalibratedProbabilities", () => {
     expect(result[0].calibrated).toBeUndefined();
   });
 
-  it("returns a new array — input untouched", () => {
+  it("returns a new array, input untouched", () => {
     const input = [e("junior", "mid", 0.7, 18)];
     const stats = new Map<string, CalibratedStat>([
       [edgeKey("junior", "mid"), { posteriorProb: 0.42, posteriorN: 20 }],

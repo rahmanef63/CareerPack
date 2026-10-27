@@ -40,7 +40,7 @@ export function buildPreview(payload: Record<string, unknown>): PreviewSummary {
   const sections: PreviewSection[] = [];
   const fatalErrors: string[] = [];
 
-  // ---- Profile ----------------------------------------------------
+  // Profile
   if (payload.profile !== undefined) {
     const p = payload.profile as Record<string, unknown> | null;
     if (!p || typeof p !== "object") {
@@ -67,7 +67,7 @@ export function buildPreview(payload: Record<string, unknown>): PreviewSummary {
     }
   }
 
-  // ---- CV ---------------------------------------------------------
+  // CV
   if (payload.cv !== undefined) {
     const c = payload.cv as Record<string, unknown> | null;
     if (!c || typeof c !== "object") {
@@ -122,7 +122,7 @@ export function buildPreview(payload: Record<string, unknown>): PreviewSummary {
     }
   }
 
-  // ---- Array sections --------------------------------------------
+  // Array sections
   for (const [key, label, requires] of [
     ["portfolio", "Portofolio", ["title", "description", "date"]],
     ["goals", "Goals", ["title", "description"]],

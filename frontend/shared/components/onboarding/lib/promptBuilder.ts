@@ -118,7 +118,7 @@ interface ScopeSpec {
 const SCOPE_SPECS: Record<QuickFillScope, ScopeSpec> = {
   all: {
     intro:
-      "Anda akan mengisi seluruh akun CareerPack — profil, CV, portofolio, goals, lamaran, dan kontak.",
+      "Anda akan mengisi seluruh akun CareerPack, profil, CV, portofolio, goals, lamaran, dan kontak.",
     sections: [
       SCHEMA_PROFILE,
       SCHEMA_CV,
@@ -129,7 +129,7 @@ const SCOPE_SPECS: Record<QuickFillScope, ScopeSpec> = {
     ],
   },
   "profile-cv": {
-    intro: "Anda akan mengisi profil + CV — esensial untuk akun baru.",
+    intro: "Anda akan mengisi profil + CV, esensial untuk akun baru.",
     sections: [SCHEMA_PROFILE, SCHEMA_CV],
   },
   profile: {
@@ -171,18 +171,18 @@ export function buildPrompt(scope: QuickFillScope): string {
 
 ${spec.intro}
 
-ATURAN OUTPUT — WAJIB diikuti, kalau melanggar import GAGAL:
+ATURAN OUTPUT, WAJIB diikuti, kalau melanggar import GAGAL:
 
 1. Output HANYA satu blok JSON valid. Tidak ada teks pembuka, tidak ada penutup, TIDAK ADA \`\`\`json fence.
 2. Root JSON langsung mulai dengan { dan key section ('profile' / 'cv' / dst). JANGAN bungkus dalam 'data', 'response', 'result', 'output', atau key apapun lainnya.
-3. Untuk CV: field 'fullName' dan 'email' WAJIB ada di dalam 'personalInfo' (nested object). Tidak boleh di root level cv. Jika info email user tidak ada, INFER alamat email yang masuk akal dari nama (contoh: "Budi Santoso" → "budi.santoso@email.com") — JANGAN biarkan kosong dan JANGAN skip section cv.
+3. Untuk CV: field 'fullName' dan 'email' WAJIB ada di dalam 'personalInfo' (nested object). Tidak boleh di root level cv. Jika info email user tidak ada, INFER alamat email yang masuk akal dari nama (contoh: "Budi Santoso" → "budi.santoso@email.com"), JANGAN biarkan kosong dan JANGAN skip section cv.
 4. Untuk profile: 'fullName', 'location', 'targetRole' WAJIB string non-kosong. Jika info kurang, infer dari konteks user.
 5. Field wajib per section (kalau salah, section dilewati DIAM-DIAM dan user tidak sadar):
    - profile: fullName + location + targetRole
    - cv: personalInfo.fullName + personalInfo.email (di dalam personalInfo, BUKAN di root cv)
    - cv.experience[*]: company + position + startDate (format YYYY-MM)
    - cv.education[*]: institution
-   - cv.skills[*]: { name: "..." } — BUKAN string biasa, harus objek dengan field 'name'
+   - cv.skills[*]: { name: "..." }, BUKAN string biasa, harus objek dengan field 'name'
    - portfolio[*]: title + description + date (YYYY-MM-DD)
    - goals[*]: title + description
    - applications[*]: company + position
@@ -190,11 +190,11 @@ ATURAN OUTPUT — WAJIB diikuti, kalau melanggar import GAGAL:
 6. Format tanggal STRICT:
    - YYYY-MM-DD untuk: portfolio.date, applications.appliedDate, certifications.date
    - YYYY-MM untuk: experience.startDate, experience.endDate, education.startDate, education.endDate
-   - String "Maret 2024" / "Mar 2024" / "03/2024" SEMUA tidak diterima — convert ke YYYY-MM dulu sebelum output.
+   - String "Maret 2024" / "Mar 2024" / "03/2024" SEMUA tidak diterima, convert ke YYYY-MM dulu sebelum output.
 7. Bahasa Indonesia untuk konten user-facing (summary, description, bio, achievements). Hanya nama / istilah teknis yang boleh tetap English.
-8. Skip section yang user tidak sebut — jangan bikin objek kosong, jangan placeholder palsu seperti "Lorem ipsum".
+8. Skip section yang user tidak sebut, jangan bikin objek kosong, jangan placeholder palsu seperti "Lorem ipsum".
 9. Untuk array: minimum 1 item dengan data nyata user (BUKAN contoh dari prompt ini). Maksimal 30 item per array.
-10. Kunci JSON case-sensitive — tulis persis seperti schema. "FullName" ≠ "fullName".
+10. Kunci JSON case-sensitive, tulis persis seperti schema. "FullName" ≠ "fullName".
 
 SCHEMA (kunci wajib persis seperti ini):
 ${schema}
@@ -204,7 +204,7 @@ ${example}
 
 INFO USER (ganti baris di bawah ini dengan info CV / LinkedIn / portfolio / Anda sendiri):
 ---
-[Tempelkan info Anda di sini — bisa CV text, LinkedIn export, atau cerita bebas dalam bahasa Indonesia / English. AI akan ekstrak ke JSON sesuai schema.]
+[Tempelkan info Anda di sini, bisa CV text, LinkedIn export, atau cerita bebas dalam bahasa Indonesia / English. AI akan ekstrak ke JSON sesuai schema.]
 ---
 
 Output sekarang JSON saja, mulai dengan { langsung tanpa preamble apapun.`;

@@ -62,7 +62,7 @@ export function ApproveActionCard({ action, status, onResolved }: ApproveActionC
     // on `nav.go` and it touches no data.
     if (isDemo && action.type !== "nav.go") {
       setState("dismissed");
-      notify.info("Mode demo — tindakan AI tidak disimpan. Daftar akun untuk menjalankannya.");
+      notify.info("Mode demo, tindakan AI tidak disimpan. Daftar akun untuk menjalankannya.");
       onResolved?.(false);
       return;
     }

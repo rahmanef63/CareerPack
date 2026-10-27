@@ -56,10 +56,10 @@ const CAREERPACK_IMAGE_POLICY = {
 const MESSAGE_ID: Record<string, string> = {
   invalid_input: "Permintaan tidak lengkap.",
   url_rejected: "Lokasi file ditolak. Pastikan tautannya https dan masih berlaku.",
-  unsupported_media_type: "Tipe file tidak didukung. Gambar harus image/webp — konversi dulu, lalu lampirkan ulang.",
+  unsupported_media_type: "Tipe file tidak didukung. Gambar harus image/webp, konversi dulu, lalu lampirkan ulang.",
   payload_too_large: "File terlalu besar. Maksimal 10MB.",
   timeout: "Mengunduh file terlalu lama. Coba lagi.",
-  upstream_unavailable: "File tidak bisa diunduh. Tautan sementaranya mungkin sudah kedaluwarsa — lampirkan ulang.",
+  upstream_unavailable: "File tidak bisa diunduh. Tautan sementaranya mungkin sudah kedaluwarsa, lampirkan ulang.",
   internal: "Gagal memasang media. Tidak ada yang berubah.",
 };
 
@@ -155,7 +155,7 @@ export const portfolioMediaTools: ToolDef[] = [
   {
     name: "portfolio_attach_media",
     description:
-      "Attach an image you have generated or the user has provided to one of their portfolio entries, and optionally make it that entry's thumbnail. Use this whenever the user wants a picture on a project — it takes the image directly, so there is no upload step to arrange. Pass usage='thumbnail' to put it on the card, 'gallery' to add it to the entry's images, or 'attachment' for a supporting file. It ADDS to whatever media the entry already has and never removes any, so it is safe to call more than once; use portfolio_set_media instead when the user wants to reorder or remove existing media. The image MUST be image/webp and at most 10MB — this app stores every image as WebP, so convert before attaching; a PNG or JPEG is refused.",
+      "Attach an image you have generated or the user has provided to one of their portfolio entries, and optionally make it that entry's thumbnail. Use this whenever the user wants a picture on a project, it takes the image directly, so there is no upload step to arrange. Pass usage='thumbnail' to put it on the card, 'gallery' to add it to the entry's images, or 'attachment' for a supporting file. It ADDS to whatever media the entry already has and never removes any, so it is safe to call more than once; use portfolio_set_media instead when the user wants to reorder or remove existing media. The image MUST be image/webp and at most 10MB, this app stores every image as WebP, so convert before attaching; a PNG or JPEG is refused.",
     inputSchema: {
       type: "object",
       properties: {

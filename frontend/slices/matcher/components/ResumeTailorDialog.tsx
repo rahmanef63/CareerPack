@@ -141,7 +141,7 @@ export function ResumeTailorDialog({ job, open, onOpenChange }: ResumeTailorDial
       }
       setAccepted(init);
       notify.success(
-        `${res.acceptedCount}/${res.changedCount} saran lolos validator — periksa lalu terapkan`,
+        `${res.acceptedCount}/${res.changedCount} saran lolos validator, periksa lalu terapkan`,
       );
     } catch (err) {
       notify.fromError(err, "Gagal generate saran");
@@ -206,7 +206,7 @@ export function ResumeTailorDialog({ job, open, onOpenChange }: ResumeTailorDial
         }
       }
 
-      notify.success("CV diperbarui — fakta CV ikut disesuaikan");
+      notify.success("CV diperbarui, fakta CV ikut disesuaikan");
       if (orphanAccepted.length > 0) {
         notify.info(
           `${orphanAccepted.length} saran di luar pengalaman kerja belum diterapkan (skill / sertifikasi)`,
@@ -275,7 +275,7 @@ export function ResumeTailorDialog({ job, open, onOpenChange }: ResumeTailorDial
                 <div>
                   <p className="font-medium text-foreground">Fakta CV kamu belum tersimpan</p>
                   <p className="mt-0.5 text-xs text-muted-foreground">
-                    Simpan dulu fakta dari CV kamu — tiap poin jadi fakta
+                    Simpan dulu fakta dari CV kamu, tiap poin jadi fakta
                     terpisah yang boleh ditulis ulang AI <strong>tanpa
                     halusinasi</strong>. Sekali klik. Aman, tidak ada yang
                     ditimpa atau dihapus.
@@ -393,7 +393,7 @@ export function ResumeTailorDialog({ job, open, onOpenChange }: ResumeTailorDial
                   })}
                 {result.rewrites.filter((r) => r.changed).length === 0 && (
                   <p className="rounded-md border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
-                    Tidak ada poin yang perlu AI ubah — fakta CV kamu sudah
+                    Tidak ada poin yang perlu AI ubah, fakta CV kamu sudah
                     cukup cocok dengan lowongan ini.
                   </p>
                 )}

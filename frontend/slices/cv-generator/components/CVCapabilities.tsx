@@ -197,7 +197,7 @@ export function CVCapabilities() {
               : "Tidak ada data yang bisa diekstrak",
             {
               description:
-                "Riwayat kerja dan pendidikan tidak ikut — pakai \"Impor dari CV\" di halaman CV untuk itu.",
+                "Riwayat kerja dan pendidikan tidak ikut, pakai \"Impor dari CV\" di halaman CV untuk itu.",
             },
           );
           if (result.warnings.length > 0) {

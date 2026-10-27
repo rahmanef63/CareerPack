@@ -177,14 +177,12 @@ export const getMatches = query({
   },
 });
 
-// ---------------------------------------------------------------------
 // Salary insights — aggregate jobListings by category. Cheap full-table
 // scan (cap MAX_SALARY_SCAN most-recent rows) since jobListings is
 // bounded volume. Returns p25/p50/p75 in original currency; UI renders
 // bars. `capped` flags that the scan hit the cap, i.e. percentiles
 // describe the most-recent window rather than the full population — the
 // UI uses it to keep its "based on N" copy honest.
-// ---------------------------------------------------------------------
 
 export const getSalaryInsights = query({
   args: {},
@@ -208,9 +206,7 @@ export const getSalaryInsights = query({
   },
 });
 
-// ---------------------------------------------------------------------
 // ATS scan history
-// ---------------------------------------------------------------------
 
 export const listMyScans = query({
   args: { limit: v.optional(v.number()) },
@@ -264,9 +260,7 @@ export const getATSScansByListing = query({
   },
 });
 
-// ---------------------------------------------------------------------
 // Internal helpers — used by actions.scanCV
-// ---------------------------------------------------------------------
 
 export const _getOwnedCV = internalQuery({
   args: { cvId: v.id("cvs"), userId: v.id("users") },
@@ -288,11 +282,9 @@ export const _getListing = internalQuery({
   },
 });
 
-// ---------------------------------------------------------------------
 // Reactive scan-history list — used to refresh "Riwayat" tab without a
 // custom hook re-fetch. Same shape as listMyScans but ensures the user
 // is authenticated, throwing for unauth so the UI can render a nudge.
-// ---------------------------------------------------------------------
 export const requireListMyScans = query({
   args: {},
   handler: async (ctx) => {

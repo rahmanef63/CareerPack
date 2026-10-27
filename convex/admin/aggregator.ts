@@ -209,7 +209,7 @@ async function compute(ctx: MutationCtx) {
       (e) => e.key === "ai:day" && e.timestamp >= now - DAY_MS,
     ).length;
 
-    // ---- super-admin analytics rollups (formerly reactive .collect()s) ----
+    // super-admin analytics rollups (formerly reactive .collect()s)
 
     // Overview: signup recency + profile completion + public opt-in + storage.
     const d7 = now - SEVEN_DAYS_MS;

@@ -6,7 +6,7 @@ import { v } from "convex/values";
 import { requireUser, optionalUser } from "../_shared/auth";
 import { templateNodeValidator, VALID_DOMAINS } from "./schema";
 
-// ---- Limits (tight; keeps community submissions sane) ------------------
+// Limits (tight; keeps community submissions sane)
 
 const MAX_TITLE_LEN = 120;
 const MAX_DESCRIPTION_LEN = 600;
@@ -39,7 +39,7 @@ function normalizeSlug(raw: string): string {
   return slug;
 }
 
-// ---- Public listing ----------------------------------------------------
+// Public listing
 
 export const listPublicTemplates = query({
   args: {},
@@ -161,7 +161,7 @@ export const getTemplateById = query({
   },
 });
 
-// ---- Author-side ops ---------------------------------------------------
+// Author-side ops
 
 /** Publish user's personal roadmap as a community template. */
 export const publishMyRoadmap = mutation({

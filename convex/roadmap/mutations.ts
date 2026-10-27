@@ -390,11 +390,9 @@ export const startFromTemplate = mutation({
   },
 });
 
-// ---------------------------------------------------------------------------
 // MCP (convex/mcp/tools/roadmap.ts). `requireUser` throws in an MCP request —
 // no @convex-dev/auth session — so the user id arrives as an explicit arg
 // resolved from the bearer token and scopes the `by_user` lookups above.
-// ---------------------------------------------------------------------------
 
 /** An MCP token outlives any browser tab and drives writes unattended. */
 async function mcpQuota(ctx: MutationCtx, userId: Id<"users">) {

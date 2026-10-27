@@ -360,7 +360,7 @@ export const resetPassword = mutation({
       .first();
 
     if (!account) {
-      throw new Error("Akun tidak menggunakan sandi — tidak bisa direset");
+      throw new Error("Akun tidak menggunakan sandi, tidak bisa direset");
     }
 
     const newSecret = await hashSecret(args.newPassword);

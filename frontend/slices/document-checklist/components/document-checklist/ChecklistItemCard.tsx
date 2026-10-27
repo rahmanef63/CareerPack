@@ -90,7 +90,7 @@ export function ChecklistItemCard({ item, onToggle, onSelect }: Props) {
                 )}
               >
                 {item.title}
-                <span className="sr-only"> — buka detail dokumen</span>
+                <span className="sr-only">, buka detail dokumen</span>
               </button>
             </h4>
             <p className="text-sm text-muted-foreground mt-0.5">{item.description}</p>

@@ -65,7 +65,7 @@ export function ErrorLogsPanel() {
     if (!confirm(`Hapus log ${label}? Tidak bisa di-undo.`)) return;
     try {
       const r = await clearLogs({ olderThanMs });
-      notify.success(`Hapus ${r.deleted} log${r.hasMore ? " (masih ada lagi — re-jalankan)" : ""}`);
+      notify.success(`Hapus ${r.deleted} log${r.hasMore ? " (masih ada lagi, re-jalankan)" : ""}`);
       setCursor(null);
     } catch (e) {
       notify.fromError(e, "Gagal hapus log");

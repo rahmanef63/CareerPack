@@ -31,7 +31,7 @@ describe("pickDominantCurrency", () => {
   });
 });
 
-describe("summarizeSalaries — currency separation", () => {
+describe("summarizeSalaries, currency separation", () => {
   it("computes percentiles from the dominant currency only, never a mix", () => {
     const rows = [
       { category: "eng", currency: "IDR", salaryMin: 20_000_000, salaryMax: 20_000_000, workMode: "onsite" },

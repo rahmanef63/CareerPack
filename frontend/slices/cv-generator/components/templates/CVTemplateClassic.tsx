@@ -124,7 +124,7 @@ export function CVTemplateClassic({ cv, photoUrl, accent }: Props) {
                   {exp.position || "Posisi"}
                   {exp.company && (
                     <span style={{ color: "#525252", fontWeight: 400 }}>
-                      {" — "}
+                      {", "}
                       {exp.company}
                     </span>
                   )}
@@ -204,7 +204,7 @@ export function CVTemplateClassic({ cv, photoUrl, accent }: Props) {
             <div key={cert.id} className="flex justify-between" style={{ marginBottom: "1.5mm" }}>
               <span>
                 <strong>{cert.name}</strong>
-                {cert.issuer && <span style={{ color: "#525252" }}> — {cert.issuer}</span>}
+                {cert.issuer && <span style={{ color: "#525252" }}>, {cert.issuer}</span>}
               </span>
               <span style={{ color: "#737373", fontSize: "9pt" }}>
                 {formatMonthYear(cert.date)}

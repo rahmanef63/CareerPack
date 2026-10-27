@@ -42,7 +42,7 @@ export function AvailabilityCard({ bind }: AvailabilityCardProps) {
         id="pb-availability-note-help"
         className={`text-xs ${noteOver ? "text-destructive" : "text-muted-foreground"}`}
       >
-        {noteLen}/{FIELD_LIMITS_PB.availabilityNoteMax} — role, lokasi,
+        {noteLen}/{FIELD_LIMITS_PB.availabilityNoteMax}, role, lokasi,
         atau kapan available. Singkat & spesifik.
       </p>
     </div>

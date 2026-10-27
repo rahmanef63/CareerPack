@@ -18,7 +18,7 @@ import type { SliceManifest } from "@/shared/types/sliceManifest";
 export const personalBrandingManifest: SliceManifest = {
   id: "personal-branding",
   label: "Personal Branding",
-  description: "Halaman publik personal — template atau HTML sendiri",
+  description: "Halaman publik personal, template atau HTML sendiri",
   icon: Globe,
 
   skills: [
@@ -44,7 +44,7 @@ export const personalBrandingManifest: SliceManifest = {
       id: "branding.set-slug",
       label: "Ganti slug halaman publik",
       description:
-        "Ganti URL slug user (mis. 'budi-frontend'). Slug WAJIB lowercase + huruf/angka/dash + 3-30 karakter. Server cek uniqueness dan reserved-slug list — kalau bentrok akan error. Lebih aman panggil branding.get-status dulu untuk lihat slug saat ini.",
+        "Ganti URL slug user (mis. 'budi-frontend'). Slug WAJIB lowercase + huruf/angka/dash + 3-30 karakter. Server cek uniqueness dan reserved-slug list, kalau bentrok akan error. Lebih aman panggil branding.get-status dulu untuk lihat slug saat ini.",
       kind: "mutation",
       cta: "Simpan slug",
       args: {

@@ -429,7 +429,7 @@ export function useCvImportFlow({
     async (id: Id<"quickFillBatches">) => {
       try {
         await undoBatch({ batchId: id });
-        notify.success("Impor dibatalkan — profil & CV kembali seperti sebelum impor");
+        notify.success("Impor dibatalkan, profil & CV kembali seperti sebelum impor");
         setConfirmUndo(false);
         onApplied?.();
         close();
@@ -443,7 +443,7 @@ export function useCvImportFlow({
   const handleApply = useCallback(async () => {
     if (!plan || !payload || !source) return;
     if (!hasChanges(payload)) {
-      notify.info("Tidak ada perubahan — CV ini sudah sinkron dengan profil kamu.");
+      notify.info("Tidak ada perubahan, CV ini sudah sinkron dengan profil kamu.");
       close();
       return;
     }
@@ -484,7 +484,7 @@ export function useCvImportFlow({
         // Nothing was written — offering "Urungkan" here would hand the user a
         // button that restores a snapshot identical to what is already stored.
         // The warnings explain why; usually every field drifted.
-        notify.info("Tidak ada yang berubah — data kamu sudah sesuai CV ini.");
+        notify.info("Tidak ada yang berubah, data kamu sudah sesuai CV ini.");
       }
       onApplied?.();
     } catch (err) {

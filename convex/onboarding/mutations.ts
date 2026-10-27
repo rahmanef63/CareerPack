@@ -84,7 +84,7 @@ export const quickFill = mutation({
     let profileWasInsert = false;
     let profileSnapshot: unknown = null;
 
-    // ---- Profile (upsert) ------------------------------------------
+    // Profile (upsert)
     if (payload.profile !== undefined) {
       const cleaned = sanitizeProfile(payload.profile);
       if (!cleaned) {
@@ -130,7 +130,7 @@ export const quickFill = mutation({
       }
     }
 
-    // ---- CV (always insert as new) ---------------------------------
+    // CV (always insert as new)
     if (payload.cv !== undefined) {
       const cleaned = sanitizeCV(payload.cv);
       if (!cleaned) {
@@ -158,7 +158,7 @@ export const quickFill = mutation({
       }
     }
 
-    // ---- Portfolio ---------------------------------------------------
+    // Portfolio
     if (Array.isArray(payload.portfolio)) {
       for (const raw of capSection(payload.portfolio, "portofolio", result.warnings)) {
         const cleaned = sanitizePortfolioItem(raw);
@@ -180,7 +180,7 @@ export const quickFill = mutation({
       }
     }
 
-    // ---- Goals -------------------------------------------------------
+    // Goals
     if (Array.isArray(payload.goals)) {
       for (const raw of capSection(payload.goals, "goal", result.warnings)) {
         const cleaned = sanitizeGoal(raw);
@@ -202,7 +202,7 @@ export const quickFill = mutation({
       }
     }
 
-    // ---- Applications -----------------------------------------------
+    // Applications
     if (Array.isArray(payload.applications)) {
       for (const raw of capSection(payload.applications, "lamaran", result.warnings)) {
         const cleaned = sanitizeApplication(raw);
@@ -233,7 +233,7 @@ export const quickFill = mutation({
       }
     }
 
-    // ---- Contacts ----------------------------------------------------
+    // Contacts
     if (Array.isArray(payload.contacts)) {
       for (const raw of capSection(payload.contacts, "kontak", result.warnings)) {
         const cleaned = sanitizeContact(raw);

@@ -162,7 +162,7 @@ const diffBool = (label: string, mine: boolean, theirs: boolean | undefined): Di
 };
 
 const dash = (...parts: (string | undefined)[]) =>
-  parts.filter((p) => !isBlank(p)).map((p) => norm(p as string)).join(" — ");
+  parts.filter((p) => !isBlank(p)).map((p) => norm(p as string)).join(", ");
 
 const joinKey = (a: string, b: string) => (a === "" || b === "" ? "" : `${a}|${b}`);
 

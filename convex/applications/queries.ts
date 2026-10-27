@@ -38,12 +38,10 @@ export const getCalendarEventsByApplication = query({
   },
 });
 
-// ---------------------------------------------------------------------------
 // MCP (convex/mcp/tools/applications.ts). `optionalUser` returns null in an
 // MCP request — there is no @convex-dev/auth session — so the user id arrives
 // as an explicit arg resolved from the bearer token, and the `by_user*`
 // indexes are what scope the read. Never a full-table collect + filter.
-// ---------------------------------------------------------------------------
 
 /** Only the fields worth spending a model's context on. `documents` is a bag
  *  of opaque ids the model can do nothing with, so it is dropped. */

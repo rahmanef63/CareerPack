@@ -167,7 +167,7 @@ export function AdminPanel() {
             <CardDescription className="space-y-2">
               <span className="block">
                 Anda login sebagai admin (peran). Analitik agregat hanya tersedia
-                untuk akun super-admin — set env ini di backend untuk membuka
+                untuk akun super-admin, set env ini di backend untuk membuka
                 panel statistik penuh:
               </span>
               {/* An env name is retyped into a server config, so it gets the
@@ -444,9 +444,7 @@ export function AdminPanel() {
   );
 }
 
-// ---------------------------------------------------------------------------
 // helpers
-// ---------------------------------------------------------------------------
 
 // KpiCard consolidated into shared StatCard. API mapping: `hint` → `sub`.
 // Import added at the top of this file; usages below already swapped.

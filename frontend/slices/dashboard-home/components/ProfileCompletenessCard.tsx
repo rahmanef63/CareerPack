@@ -107,7 +107,7 @@ export function ProfileCompletenessCard({ onStartWizard }: ProfileCompletenessCa
               className="gap-2 bg-brand hover:bg-brand"
             >
               <Sparkles className="h-3.5 w-3.5" />
-              Setup cepat — 60 detik
+              Setup cepat, 60 detik
             </Button>
           )}
         </div>

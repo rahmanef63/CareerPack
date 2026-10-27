@@ -92,7 +92,7 @@ export function CustomHtmlCard({ bind }: CustomHtmlCardProps) {
       dirtyRef.current = true;
       setDraft(result.html);
       notify.success(
-        `HTML dibuat (${result.chars.toLocaleString("id-ID")} karakter) — cek dulu di bawah, lalu klik "Simpan HTML".`,
+        `HTML dibuat (${result.chars.toLocaleString("id-ID")} karakter), cek dulu di bawah, lalu klik "Simpan HTML".`,
       );
     } catch (err) {
       notify.fromError(err, "Gagal generate HTML");
@@ -154,7 +154,7 @@ export function CustomHtmlCard({ bind }: CustomHtmlCardProps) {
         </div>
         <p className="text-xs text-muted-foreground">
           AI CareerPack menulis halaman pakai profil, CV, skill dan project
-          kamu — datanya tetap ikut update otomatis tiap kamu ubah CV
+          kamu, datanya tetap ikut update otomatis tiap kamu ubah CV
           (halaman tidak menyimpan teks statis). Hasilnya masuk ke kotak di
           bawah untuk kamu cek dulu; belum tersimpan sampai kamu klik
           &quot;Simpan HTML&quot;.
@@ -218,7 +218,7 @@ export function CustomHtmlCard({ bind }: CustomHtmlCardProps) {
           ChatGPT baca data kamu lewat{" "}
           <code className="font-mono">branding_data</code> dan menyimpan
           hasilnya lewat <code className="font-mono">branding_set_html</code>{" "}
-          — dipakai kalau kamu mau iterasi lewat percakapan, bukan satu klik.
+, dipakai kalau kamu mau iterasi lewat percakapan, bukan satu klik.
         </p>
       </div>
 
@@ -258,7 +258,7 @@ export function CustomHtmlCard({ bind }: CustomHtmlCardProps) {
           <ResponsiveAlertDialogTitle>Timpa draft yang belum disimpan?</ResponsiveAlertDialogTitle>
           <ResponsiveAlertDialogDescription>
             Ada perubahan di kotak HTML yang belum kamu klik &quot;Simpan
-            HTML&quot;. Generate akan mengganti isi kotak itu dengan hasil AI —
+            HTML&quot;. Generate akan mengganti isi kotak itu dengan hasil AI, 
             perubahan yang belum disimpan akan hilang.
           </ResponsiveAlertDialogDescription>
         </ResponsiveAlertDialogHeader>

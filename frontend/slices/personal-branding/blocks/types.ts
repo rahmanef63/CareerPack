@@ -36,18 +36,18 @@ export const THEME_LABELS: Record<
 > = {
   starter: {
     label: "Starter",
-    tagline: "Bersih, satu kolom, ringan — dan menampilkan semua data kamu.",
+    tagline: "Bersih, satu kolom, ringan, dan menampilkan semua data kamu.",
   },
   "template-v1": {
     label: "Purple Glass",
-    tagline: "Template gelap glassmorphism — animasi penuh, magnetic buttons.",
+    tagline: "Template gelap glassmorphism, animasi penuh, magnetic buttons.",
   },
   "template-v2": {
     label: "Editorial Cream",
-    tagline: "Template cream-gold serif — cocok hiring manager senior.",
+    tagline: "Template cream-gold serif, cocok hiring manager senior.",
   },
   "template-v3": {
     label: "Premium Dark",
-    tagline: "Template gelap editorial — typography hierarchy paling rapi.",
+    tagline: "Template gelap editorial, typography hierarchy paling rapi.",
   },
 };

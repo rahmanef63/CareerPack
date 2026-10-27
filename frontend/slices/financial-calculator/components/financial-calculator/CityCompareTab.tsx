@@ -161,7 +161,7 @@ export function CityCompareTab({
                 <p className="font-medium">Skor indeks biaya</p>
                 <p className="text-muted-foreground">
                   Jakarta = 100 (baseline). Skor 280 artinya 2,8× lebih
-                  mahal dari Jakarta. Angka relatif — bukan rupiah.
+                  mahal dari Jakarta. Angka relatif, bukan rupiah.
                 </p>
               </ResponsiveTooltipContent>
             </HelpTooltip>
