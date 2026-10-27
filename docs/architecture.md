@@ -159,7 +159,7 @@ Lihat [development.md](./development.md) untuk full env matrix.
 
 - Framework: Vitest (root config `vitest.config.ts`)
 - 44 file test co-located di `convex/**` + `frontend/{shared,slices}/**` (mis. `shared/lib/env.test.ts`, `convex/_shared/rateLimit.test.ts`)
-- Gate otomatis = pre-push hook lokal (`pnpm typecheck` + `lint` + `test:coverage` + `build`), BUKAN GitHub Actions — lihat [development.md](./development.md) §9
+- Gate otomatis = pre-push hook lokal (`bun run typecheck` + `lint` + `test:coverage` + `build`), BUKAN GitHub Actions — lihat [development.md](./development.md) §9
 
 ## 10. PWA
 

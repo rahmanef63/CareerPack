@@ -13,7 +13,7 @@
 >
 > Konsekuensi yang harus diingat waktu baca sisa doc ini:
 >
-> - **Deploy fungsi ke produksi = `pnpm backend:deploy-prod`** (butuh
+> - **Deploy fungsi ke produksi = `bun run backend:deploy-prod`** (butuh
 >   `backend/convex-cloud/prod.env` berisi `CONVEX_DEPLOY_KEY`). `backend:deploy`
 >   dan `convex-deploy.yml` menyasar backend self-hosted — **bukan** produksi.
 > - **Backup + health-watch + restore drill di §5b semuanya soal volume
@@ -33,7 +33,7 @@ Default stack = **Dokploy + self-hosted Convex**. Placeholder `<your-convex-back
 2026-05-14 semua workflow (`ci.yml`, `convex-deploy.yml`) `workflow_dispatch`-only
 (manual) untuk hemat biaya — tidak ada lagi trigger push/PR. Gerbang otomatis
 nyata adalah `scripts/pre-push.sh` (via `simple-git-hooks`): jalankan
-`pnpm typecheck` + `pnpm lint` + `pnpm test:coverage` + `pnpm build` tiap push,
+`bun run typecheck` + `bun run lint` + `bun run test:coverage` + `bun run build` tiap push,
 lalu kalau push range menyentuh `convex/**` ia deploy SEBELUM push landing —
 target di-resolve `backend/convex-cloud/prod.env` → sesi CLI Convex → self-hosted.
 Detail bypass + fast-path ada di [CLAUDE.md](../CLAUDE.md) bagian Commands.
@@ -109,12 +109,12 @@ Tanpa secret ini, dispatch manual `convex-deploy.yml` gagal.
 
 ```bash
 # PRODUKSI (Convex Cloud proficient-dove-151)
-pnpm backend:deploy-prod
-# Script: pnpm exec convex deploy --yes --env-file backend/convex-cloud/prod.env
+bun run backend:deploy-prod
+# Script: bunx convex deploy --yes --env-file backend/convex-cloud/prod.env
 
 # Stack self-hosted legacy — TIDAK menyentuh produksi
-pnpm backend:deploy
-# Script: pnpm exec convex deploy --yes --env-file backend/convex-self-hosted/convex.env
+bun run backend:deploy
+# Script: bunx convex deploy --yes --env-file backend/convex-self-hosted/convex.env
 ```
 
 File `backend/convex-self-hosted/convex.env` harus berisi:
@@ -267,14 +267,14 @@ Kalau mau migrasi balik ke managed stack:
 
 1. Convex cloud:
    ```bash
-   pnpm exec convex deploy
+   bunx convex deploy
    ```
    Output: `CONVEX_DEPLOY_KEY`, `CONVEX_DEPLOYMENT` (prod:...), dan URL `https://<id>.convex.cloud`.
 
 2. Vercel:
    - Root directory: `frontend`
-   - Install: `pnpm install --frozen-lockfile` (butuh `corepack enable`)
-   - Build: `pnpm run build`
+   - Install: `bun install --frozen-lockfile` (bun tidak butuh corepack)
+   - Build: `bun run build`
    - Env: `NEXT_PUBLIC_CONVEX_URL=https://<id>.convex.cloud`
 
 3. Convex env (dashboard):
@@ -298,7 +298,7 @@ Kalau mau migrasi balik ke managed stack:
 
 ## 8. Rollback
 
-Convex: checkout commit lama lalu `pnpm backend:deploy-prod`. (GH Action `convex-deploy.yml` menyasar self-hosted — tidak me-rollback produksi.)
+Convex: checkout commit lama lalu `bun run backend:deploy-prod`. (GH Action `convex-deploy.yml` menyasar self-hosted — tidak me-rollback produksi.)
 Frontend: Dokploy rollback ke revision sebelumnya (UI).
 
 ## 9. Seed Prod
@@ -319,7 +319,7 @@ produksi; email yang cocok dan sudah terverifikasi naik jadi `role: "admin"` pad
 
 ```bash
 # Set di target pemulihan produksi yang aktif; jangan cetak secret.
-pnpm exec convex env set AI_CRED_SECRET "$(openssl rand -hex 32)" \
+bunx convex env set AI_CRED_SECRET "$(openssl rand -hex 32)" \
   --env-file backend/convex-self-hosted/convex.env
 ```
 
@@ -343,7 +343,7 @@ yang ditulis SETELAH env ada.
 
 ```bash
 # hitung dulu: berapa baris yang masih polos, tanpa mengubah apa pun
-pnpm exec convex run --env-file backend/convex-self-hosted/convex.env admin/aiCreds:reencryptAICreds '{}'
+bunx convex run --env-file backend/convex-self-hosted/convex.env admin/aiCreds:reencryptAICreds '{}'
 # lalu tulis
 npx convex run --prod admin/aiCreds:reencryptAICreds '{"apply":true}'
 ```

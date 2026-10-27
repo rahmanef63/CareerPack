@@ -16,10 +16,10 @@ Head to **[docs/](./docs/README.md)** — the index of all project context:
 ## Quick Start
 
 ```bash
-pnpm install
+bun install
 cp .env.example .env.local                   # root — Convex CLI
 cp frontend/.env.example frontend/.env.local # frontend — NEXT_PUBLIC_CONVEX_URL
-pnpm dev                                     # one-shot Convex push + `next dev`
+bun run dev                                     # one-shot Convex push + `next dev`
 ```
 
 Dev setup details + env matrix: [docs/development.md](./docs/development.md).
@@ -38,17 +38,17 @@ docs/           Complete documentation (architecture, backend, per-feature)
 
 The ones you'll use most:
 
-- `pnpm dev` — sync Convex + start the frontend
-- `pnpm typecheck` — frontend + convex
-- `pnpm lint` — ESLint `--max-warnings=0`
-- `pnpm test` — Vitest
-- `pnpm backend:deploy` — push Convex to self-hosted prod
+- `bun run dev` — sync Convex + start the frontend
+- `bun run typecheck` — frontend + convex
+- `bun run lint` — ESLint `--max-warnings=0`
+- `bun run test` — Vitest
+- `bun run backend:deploy` — push Convex to self-hosted prod
 
 Full list: [docs/development.md §3](./docs/development.md).
 
 ## CI & Gating
 
-GitHub Actions has been `workflow_dispatch`-only (manual) since 2026-05-14 — nothing deploys or runs CI automatically on push/PR. The one real automated gate is the local pre-push hook (`scripts/pre-push.sh`): `pnpm typecheck` + `pnpm exec vitest run`, then `pnpm backend:deploy` if `convex/**` changed. Details: [docs/deployment.md](./docs/deployment.md) + [CLAUDE.md](./CLAUDE.md).
+GitHub Actions has been `workflow_dispatch`-only (manual) since 2026-05-14 — nothing deploys or runs CI automatically on push/PR. The one real automated gate is the local pre-push hook (`scripts/pre-push.sh`): `bun run typecheck` + `bunx vitest run`, then `bun run backend:deploy` if `convex/**` changed. Details: [docs/deployment.md](./docs/deployment.md) + [CLAUDE.md](./CLAUDE.md).
 
 ## License
 

@@ -20,7 +20,7 @@ missing, port it from here first.
 |---|---|---|
 | **Next.js 15 App Router** (not Pages) | App Router conventions, Server Components, Route Groups | `next --version`, `app/` dir exists |
 | **TypeScript strict** | Every slice uses `strict: true` (R9) | `tsconfig.json` |
-| **pnpm workspace OR single-package** | Imports use `@/` path alias to `frontend/src` | `pnpm-workspace.yaml` or `tsconfig.paths` |
+| **bun run workspace OR single-package** | Imports use `@/` path alias to `frontend/src` | `workspaces` in package.json or `tsconfig.paths` |
 | **Self-hosted Convex** (`convex/` dir + `@convex-dev/auth`) | Every data-touching feature uses `useQuery`/`useMutation` | `convex/schema.ts` exists, `convex/_generated/` present |
 | **Tailwind v3** with **OKLCH tokens** | Every component uses semantic tokens (`bg-primary`, `text-brand`, `border-border/40`) | Grep for `oklch(var(` in `tailwind.config.ts` |
 | **shadcn/ui primitives** | Every component uses `Button`, `Card`, `Input`, `Dialog`, etc. | `frontend/shared/components/ui/` |
@@ -125,7 +125,7 @@ declare const fullApi: ApiFromModules<{
 }>;
 ```
 
-If you ARE running `pnpm backend:dev` (or `npx convex dev`), this
+If you ARE running `bun run backend:dev` (or `npx convex dev`), this
 regenerates automatically on file save.
 
 ---
@@ -139,7 +139,7 @@ Every slice doc lists its schema requirements. When you port:
    you're seeding every existing row in the same commit.
 3. Add the listed indexes (`by_user` convention).
 4. Don't remove/rename existing tables in the target — additive only.
-5. Run `pnpm backend:dev-sync` (or `npx convex dev --once`) to
+5. Run `bun run backend:dev-sync` (or `npx convex dev --once`) to
    regenerate types.
 
 If the slice uses `files` (Convex storage), also port:
@@ -220,7 +220,7 @@ Exceptions (external npm):
 | AI agent (chat console) | — (uses markdown inline renderer) |
 | Public profile (`/[slug]`) | — |
 
-Install per-slice in the target: `pnpm add <pkg>`.
+Install per-slice in the target: `bun add <pkg>`.
 
 ---
 
@@ -241,12 +241,12 @@ Each feature doc labels itself with a tier:
 
 Run through this after cp'ing a feature to the target project.
 
-- [ ] `pnpm typecheck` passes (shared + convex tsconfigs)
-- [ ] `pnpm lint --max-warnings=0` passes
-- [ ] `pnpm test` (if the target has tests) passes
-- [ ] `pnpm build` produces a clean Next build
-- [ ] `pnpm backend:dev-sync` regenerated `convex/_generated/api.d.ts`
-- [ ] Schema migration applied without errors (`pnpm backend:deploy`)
+- [ ] `bun run typecheck` passes (shared + convex tsconfigs)
+- [ ] `bun run lint --max-warnings=0` passes
+- [ ] `bun run test` (if the target has tests) passes
+- [ ] `bun run build` produces a clean Next build
+- [ ] `bun run backend:dev-sync` regenerated `convex/_generated/api.d.ts`
+- [ ] Schema migration applied without errors (`bun run backend:deploy`)
 - [ ] Nav entry appears at the expected URL
 - [ ] Feature renders, mutations succeed, data persists across reload
 - [ ] Indonesian copy replaced with target language (if applicable)

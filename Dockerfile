@@ -1,23 +1,28 @@
 # syntax=docker/dockerfile:1.7
-# Multi-stage build for Next.js (pnpm monorepo)
+# Multi-stage build for Next.js (bun workspace)
 # Frontend workspace: frontend (careerpack-frontend)
 
-ARG NODE_VERSION=20-alpine
+# Debian slim, not alpine: bun publishes a glibc build only, so musl would need
+# a compat shim just to run the package manager.
+ARG NODE_VERSION=20-slim
 
 # ---------- deps ----------
 FROM node:${NODE_VERSION} AS deps
-RUN apk add --no-cache libc6-compat
-RUN corepack enable && corepack prepare pnpm@10.24.0 --activate
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl unzip \
+    && rm -rf /var/lib/apt/lists/*
+RUN curl -fsSL https://bun.sh/install | bash -s "bun-v1.4.2"
+ENV PATH="/root/.bun/bin:${PATH}"
 WORKDIR /app
 
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY package.json bun.lock bunfig.toml ./
 COPY frontend/package.json ./frontend/
 
-RUN pnpm install --frozen-lockfile --prefer-offline
+RUN bun install --frozen-lockfile
 
 # ---------- builder ----------
 FROM node:${NODE_VERSION} AS builder
-RUN corepack enable && corepack prepare pnpm@10.24.0 --activate
+COPY --from=deps /root/.bun /root/.bun
+ENV PATH="/root/.bun/bin:${PATH}"
 WORKDIR /app
 
 # Production recovery target (2026-09-09). The previous Convex Cloud prod
@@ -50,7 +55,7 @@ ENV NODE_ENV=production
 #
 # `--dns-result-order` alone is NOT enough: it only orders dns.lookup, and
 # autoSelectFamily still races v6. Disabling autoselection is the load-bearing
-# half. The host's own `pnpm build` never reproduces any of this, because its
+# half. The host's own `bun run build` never reproduces any of this, because its
 # font cache is already warm — so this can only be caught in Docker.
 ENV NODE_OPTIONS="--dns-result-order=ipv4first --no-network-family-autoselection"
 
@@ -63,10 +68,9 @@ ENV NODE_OPTIONS="--dns-result-order=ipv4first --no-network-family-autoselection
 ARG BUILD_ID=""
 
 COPY --from=deps /app/node_modules ./node_modules
-COPY --from=deps /app/frontend/node_modules ./frontend/node_modules
 COPY . .
 
-RUN NEXT_PUBLIC_BUILD_ID="${BUILD_ID:-b$(date +%s)}" pnpm --filter careerpack-frontend build
+RUN NEXT_PUBLIC_BUILD_ID="${BUILD_ID:-b$(date +%s)}" bun run --filter careerpack-frontend build
 
 # ---------- runner ----------
 FROM node:${NODE_VERSION} AS runner

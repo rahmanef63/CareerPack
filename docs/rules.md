@@ -123,7 +123,7 @@ must be explicitly commented with the rationale.
   `chore`, `polish`.
 - Scope in parens: `fix(theme):`, `feat(calculator):`, etc.
 - Body explains WHY, not WHAT (the diff covers WHAT).
-- Every commit passes `pnpm typecheck && pnpm lint && pnpm test`
+- Every commit passes `bun run typecheck && bun run lint && bun run test`
   locally before push.
 - Pre-commit hook (lint-staged) handles ESLint `--fix` + convex
   typecheck on staged files — **do not bypass with `--no-verify`**.

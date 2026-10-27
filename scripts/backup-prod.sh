@@ -46,7 +46,7 @@ chmod 700 "${BACKUP_DIR}"
 
 # Include file storage: rows in the files table otherwise restore references to
 # missing blobs. The env file explicitly selects the intended deployment.
-pnpm exec convex export \
+bunx convex export \
   --env-file "${PROD_ENV_FILE}" \
   --include-file-storage \
   --path "${OUT}"

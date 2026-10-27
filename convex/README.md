@@ -45,14 +45,14 @@ Full module map + per-table index list: [docs/backend.md](../docs/backend.md).
 1. `mkdir convex/<domain>` and create `convex/<domain>/schema.ts` exporting a `<domain>Tables` const.
 2. In `convex/schema.ts`, add `import { <domain>Tables } from "./<domain>/schema";` and spread it into `defineSchema`.
 3. Add `convex/<domain>/queries.ts` / `mutations.ts` / `actions.ts` as needed. Each file imports `_generated/server` from `../_generated/server` and helpers from `../_shared/...`.
-4. Run `npx convex dev --once --local --typecheck=disable` (or `pnpm backend:dev-sync` against a live deployment) to regenerate `_generated/api.d.ts`.
+4. Run `npx convex dev --once --local --typecheck=disable` (or `bun run backend:dev-sync` against a live deployment) to regenerate `_generated/api.d.ts`.
 
 ## Dev loop
 
 ```bash
-pnpm backend:dev          # watch + push to self-hosted (default)
-pnpm backend:dev-sync     # one-shot push (regenerates _generated/)
-pnpm backend:deploy       # production deploy
+bun run backend:dev          # watch + push to self-hosted (default)
+bun run backend:dev-sync     # one-shot push (regenerates _generated/)
+bun run backend:deploy       # production deploy
 ```
 
 The `backend:*` scripts pass `--env-file backend/convex-self-hosted/convex.env`

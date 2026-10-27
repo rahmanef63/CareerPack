@@ -101,18 +101,18 @@ Run sequentially. Stop on first failure. This is non-negotiable — refactor wit
 
 ```bash
 # 1. Boundary check — every moved file resolves.
-pnpm typecheck
+bun run typecheck
 
 # 2. Style check — no warnings, ESLint --max-warnings=0.
-pnpm lint
+bun run lint
 
 # 3. Behaviour check — every test still passes.
-pnpm test
+bun run test
 
 # 4. Production build — catches issues typecheck/lint miss
 #    (next/dynamic resolution, Server/Client boundary, bundle issues).
 NEXT_PUBLIC_CONVEX_URL=$(grep ^NEXT_PUBLIC_CONVEX_URL frontend/.env.local | cut -d= -f2) \
-  pnpm build
+  bun run build
 ```
 
 If you split a UI component, also smoke-test it in the browser before declaring done. Type-check verifies code correctness, not feature correctness.

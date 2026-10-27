@@ -4,24 +4,24 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-All scripts run from repo root (pnpm workspace, `packageManager = pnpm@10.24.0`).
+All scripts run from repo root (bun workspace, `packageManager = bun@1.4.2`).
 
 | Task | Command |
 |---|---|
-| Install | `pnpm install` |
-| Dev (Convex sync + Next.js) | `pnpm dev` |
-| Build frontend | `pnpm build` |
-| Lint (zero-warning policy) | `pnpm lint` |
-| Typecheck frontend + convex | `pnpm typecheck` |
-| Run all tests | `pnpm test` |
-| Watch tests | `pnpm test:watch` |
-| Run single test file | `pnpm exec vitest run <path>` (e.g. `pnpm exec vitest run frontend/shared/lib/env.test.ts`) |
-| Convex dev (watch push) | `pnpm backend:dev` |
-| Convex one-shot sync (types only) | `pnpm backend:dev-sync` |
-| Convex deploy to prod | `pnpm backend:deploy` |
-| Regenerate self-hosted admin key | `pnpm backend:admin-key` |
-| Smoke-test production | `pnpm smoke` |
-| Wait for the Dokploy rebuild, then smoke-test | `pnpm smoke:watch` (run right after a push) |
+| Install | `bun install` |
+| Dev (Convex sync + Next.js) | `bun run dev` |
+| Build frontend | `bun run build` |
+| Lint (zero-warning policy) | `bun run lint` |
+| Typecheck frontend + convex | `bun run typecheck` |
+| Run all tests | `bun run test` |
+| Watch tests | `bun run test:watch` |
+| Run single test file | `bunx vitest run <path>` (e.g. `bunx vitest run frontend/shared/lib/env.test.ts`) |
+| Convex dev (watch push) | `bun run backend:dev` |
+| Convex one-shot sync (types only) | `bun run backend:dev-sync` |
+| Convex deploy to prod | `bun run backend:deploy` |
+| Regenerate self-hosted admin key | `bun run backend:admin-key` |
+| Smoke-test production | `bun run smoke` |
+| Wait for the Dokploy rebuild, then smoke-test | `bun run smoke:watch` (run right after a push) |
 
 Pre-commit hook (`simple-git-hooks` + `lint-staged`) runs ESLint `--fix` on frontend TS and `tsc --noEmit` on `convex/**/*.ts`. Do not bypass with `--no-verify`.
 
@@ -35,7 +35,7 @@ Pre-commit hook (`simple-git-hooks` + `lint-staged`) runs ESLint `--fix` on fron
 
 | Deployment | Used by | CLI target |
 |---|---|---|
-| **Self-hosted Docker (Dokploy), `api.careerpack.org` / `site.careerpack.org`** | **temporary production recovery target**; restored from the 2026-09-05 Cloud snapshot | `pnpm backend:deploy` → `backend/convex-self-hosted/convex.env` |
+| **Self-hosted Docker (Dokploy), `api.careerpack.org` / `site.careerpack.org`** | **temporary production recovery target**; restored from the 2026-09-05 Cloud snapshot | `bun run backend:deploy` → `backend/convex-self-hosted/convex.env` |
 | Convex Cloud `proficient-dove-151` | **INACCESSIBLE / never target production** until ownership/access is explicitly recovered and verified | old `backend/convex-cloud/prod.env` target; nightly backup began failing 2026-09-06 |
 | Convex Cloud `savory-oyster-802` | older healthy rollback project; code/auth endpoint is healthy but its data is stale relative to the 2026-09-05 snapshot | use only for controlled recovery/credential migration, never direct traffic cutover without data reconciliation |
 | Convex Cloud `effervescent-hedgehog-352` | local/dev history only | do not use for production |
@@ -52,7 +52,7 @@ Both env files are secrets — never commit either. Paths are gitignored.
 
 ### Workspace layout
 
-- `frontend/` — Next.js 15 App Router. Only pnpm workspace member (`pnpm-workspace.yaml`).
+- `frontend/` — Next.js 15 App Router. Only workspace member (`workspaces` in root `package.json`).
 - `convex/` — Convex schema + functions. Separate `tsconfig.json` typechecked alongside frontend.
 - `backend/convex-self-hosted/` — Docker Compose stack for self-hosted Convex. **Temporarily serves production recovery as of 2026-09-09**; keep it healthy and backed up until a replacement Cloud production deployment is fully restored, authenticated, custom-domain verified, and cut over.
 - `docs/` — Authoritative long-form docs; read these before architectural work.
@@ -167,7 +167,7 @@ Login flow (`useAuth.login`) is **login-or-register in one call**: `fetch` the `
 - **Frontend**: Next.js 15 App Router + React 19 + Tailwind + shadcn/ui. **Do not propose Remix, SvelteKit, Astro, Vite-only SPA, Material UI, Chakra, Radix-only, etc.**
 - **Deploy**: Dokploy (Docker Compose). **Do not propose Vercel, Railway, Fly.io, Render, AWS ECS, Kubernetes** even when discussing self-hosted concerns.
 - **AI**: OpenAI-compatible proxy via `_shared/aiProviders.ts`. **Do not propose direct provider SDKs** — pipeline must stay `requireQuota → sanitizeAIInput → wrapUserInput → proxy`.
-- **Package manager**: pnpm@10.24.0. Never propose npm/yarn/bun migrations.
+- **Package manager**: bun@1.4.2 (`bun.lock`, `bunfig.toml` pins the hoisted linker). Never propose npm/yarn/pnpm migrations.
 - **Test runner**: Vitest. Never propose Jest/Mocha/Playwright migrations.
 
 When auditing, flag risks **within the existing stack** (missing backups, weak iter count, unrate-limited mutations, fragile cron, etc.). If a finding requires a stack swap to fix, restate as "needs hardening of existing X" — never as "migrate to Y".
@@ -187,11 +187,11 @@ When auditing, flag risks **within the existing stack** (missing backups, weak i
 
 ## SSOT — rahman-shared adopted (2026-05-13, PR #25)
 
-- pnpm workspace: install via `pnpm --filter=careerpack-frontend add rahman-shared`
+- bun workspace: install via `bun add --cwd frontend rahman-shared`
 - `frontend/shared/lib/utils.ts` is a 1-line re-export from `rahman-shared/lib/utils` — DO NOT inline cn back
 - `frontend/next.config.ts` has `transpilePackages: ["rahman-shared"]` (Turbopack TS hint, REQUIRED)
 - 140 `@/shared/lib/utils` import sites continue working — only resolution chain changed
-- Bump via `pnpm --filter=careerpack-frontend update rahman-shared`
+- Bump via `bun update --cwd frontend rahman-shared`
 - Skill `/use-adopt-rahman-shared` codifies pattern
 
 ## Further reading

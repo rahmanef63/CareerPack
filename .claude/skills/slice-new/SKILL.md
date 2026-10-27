@@ -35,8 +35,8 @@ Do not proceed without all five.
 4. **Feature doc:** create `docs/features/<slug>.md` with sections: Overview, Data model (if any), UI, AI integration (if any). One short paragraph each.
 
 5. **Gate:**
-   - `pnpm typecheck` — must pass.
-   - `pnpm lint` — must pass.
+   - `bun run typecheck` — must pass.
+   - `bun run lint` — must pass.
    - Visit `/dashboard/<slug>` mentally: slug matches `href` matches `DASHBOARD_VIEWS` key. If any drift, fix before finishing.
 
 ## Rules

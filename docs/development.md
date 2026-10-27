@@ -3,13 +3,13 @@
 ## 1. Prereq
 
 - Node.js ≥ 20 (test di 22)
-- `pnpm@10.24.0` (fixed via `packageManager` di root `package.json`)
+- `bun@1.4.2` (fixed via `packageManager` di root `package.json`)
 - (Opsional) Docker kalau mau jalankan Convex self-hosted lokal
 
 ## 2. First-time Setup
 
 ```bash
-pnpm install
+bun install
 cp .env.example .env.local                   # root — Convex CLI env
 cp frontend/.env.example frontend/.env.local # frontend — NEXT_PUBLIC_CONVEX_URL
 ```
@@ -20,18 +20,18 @@ Default `.env.local` mengarah ke prod self-hosted (`<your-convex-backend>`). Unt
 
 | Script | Aksi |
 |---|---|
-| `pnpm dev` | `backend:dev-sync` (push Convex sekali) + `next dev` |
-| `pnpm build` | `next build` frontend |
-| `pnpm start` | `next start` (butuh `build` dulu) |
-| `pnpm lint` | ESLint `--max-warnings=0` |
-| `pnpm test` | Vitest run sekali |
-| `pnpm test:watch` | Vitest watch mode |
-| `pnpm typecheck` | `tsc --noEmit` frontend + convex |
-| `pnpm backend:dev` | Convex dev watch mode (live push tiap file change) |
-| `pnpm backend:dev-sync` | Convex push sekali tanpa watch (untuk sync types) |
-| `pnpm backend:deploy-prod` | **Deploy ke produksi** — Convex Cloud `proficient-dove-151` (`--env-file backend/convex-cloud/prod.env`) |
-| `pnpm backend:deploy` | Deploy ke stack self-hosted legacy — **bukan** produksi |
-| `pnpm backend:admin-key` | Generate admin key dari container self-hosted |
+| `bun run dev` | `backend:dev-sync` (push Convex sekali) + `next dev` |
+| `bun run build` | `next build` frontend |
+| `bun run start` | `next start` (butuh `build` dulu) |
+| `bun run lint` | ESLint `--max-warnings=0` |
+| `bun run test` | Vitest run sekali |
+| `bun run test:watch` | Vitest watch mode |
+| `bun run typecheck` | `tsc --noEmit` frontend + convex |
+| `bun run backend:dev` | Convex dev watch mode (live push tiap file change) |
+| `bun run backend:dev-sync` | Convex push sekali tanpa watch (untuk sync types) |
+| `bun run backend:deploy-prod` | **Deploy ke produksi** — Convex Cloud `proficient-dove-151` (`--env-file backend/convex-cloud/prod.env`) |
+| `bun run backend:deploy` | Deploy ke stack self-hosted legacy — **bukan** produksi |
+| `bun run backend:admin-key` | Generate admin key dari container self-hosted |
 
 `backend:dev` dan `backend:dev-sync` menjalankan `convex dev` **tanpa** `--env-file`, jadi keduanya menyasar deployment yang disebut `CONVEX_DEPLOYMENT` di `.env.local` (Convex Cloud dev). Yang memakai env-file tinggal dua: `backend:deploy` → `backend/convex-self-hosted/convex.env` (legacy), `backend:deploy-prod` → `backend/convex-cloud/prod.env` (produksi). Dua-duanya secret — jangan commit, jangan `source` (nilai deploy key mengandung `|`).
 
@@ -43,7 +43,7 @@ Default `.env.local` mengarah ke prod self-hosted (`<your-convex-backend>`). Unt
 
 ```bash
 CONVEX_SELF_HOSTED_URL=https://<your-convex-backend>  # atau http://localhost:3210 untuk lokal
-CONVEX_SELF_HOSTED_ADMIN_KEY=careerpack|xxx        # generate: pnpm backend:admin-key
+CONVEX_SELF_HOSTED_ADMIN_KEY=careerpack|xxx        # generate: bun run backend:admin-key
 ```
 
 ### `frontend/.env.local`
@@ -77,21 +77,21 @@ docker compose up -d
 cd ../..
 # Update root .env.local → CONVEX_SELF_HOSTED_URL=http://localhost:3210
 # Update frontend/.env.local → NEXT_PUBLIC_CONVEX_URL=http://localhost:3210
-pnpm backend:admin-key           # copy output ke root .env.local
-pnpm backend:dev-sync            # push functions
-pnpm dev                         # start frontend
+bun run backend:admin-key           # copy output ke root .env.local
+bun run backend:dev-sync            # push functions
+bun run dev                         # start frontend
 ```
 
 ### Opsi B — Convex cloud dev
 
 ```bash
-pnpm exec convex dev             # interaktif: pilih / buat deployment
+bunx convex dev             # interaktif: pilih / buat deployment
 # Akan menulis CONVEX_DEPLOYMENT ke .env.local otomatis
 # Frontend: set NEXT_PUBLIC_CONVEX_URL dari dashboard (https://<id>.convex.cloud)
-pnpm dev
+bun run dev
 ```
 
-Catatan: `pnpm backend:dev` **sudah** menjalankan `convex dev` tanpa env-file, jadi opsi B tidak butuh perintah khusus — `CONVEX_DEPLOYMENT` di `.env.local` yang menentukan sasarannya.
+Catatan: `bun run backend:dev` **sudah** menjalankan `convex dev` tanpa env-file, jadi opsi B tidak butuh perintah khusus — `CONVEX_DEPLOYMENT` di `.env.local` yang menentukan sasarannya.
 
 ## 6. Coding Conventions
 
@@ -131,7 +131,7 @@ Catatan: `pnpm backend:dev` **sudah** menjalankan `convex dev` tanpa env-file, j
 - Frontend `.ts/.tsx` → `eslint --max-warnings=0 --fix`
 - Convex `.ts` → `tsc --noEmit -p ../convex/tsconfig.json`
 
-Pastikan `pnpm install` sekali supaya hook ter-install (`prepare` script).
+Pastikan `bun install` sekali supaya hook ter-install (`prepare` script).
 
 ## 8. Testing
 
@@ -144,7 +144,7 @@ di `convex/**` dan `frontend/{shared,slices}/**` (lihat `vitest.config.ts`
 Tambah test: co-locate file `*.test.ts` dekat source. Global setup tidak perlu — Vitest auto-detect.
 
 Coverage punya anti-regression floor di `vitest.config.ts` (`thresholds`).
-`pnpm test:coverage` menjalankan test + cek floor; pre-push gate memanggil ini
+`bun run test:coverage` menjalankan test + cek floor; pre-push gate memanggil ini
 supaya regresi coverage di kode ber-test ikut menggagalkan push. Ratchet naik
 seiring coverage tumbuh — jangan turunkan.
 
@@ -154,13 +154,13 @@ seiring coverage tumbuh — jangan turunkan.
 2026-05-14 semua workflow (`ci.yml`, `convex-deploy.yml`) `workflow_dispatch`-only
 (manual) untuk hemat biaya — tidak ada lagi trigger push/PR. Gerbang otomatis
 nyata adalah `scripts/pre-push.sh` (via `simple-git-hooks`): jalankan
-`pnpm typecheck` + `pnpm lint` + `pnpm test:coverage` (vitest + cek coverage
-thresholds) + `pnpm build` tiap push, lalu kalau push range menyentuh
+`bun run typecheck` + `bun run lint` + `bun run test:coverage` (vitest + cek coverage
+thresholds) + `bun run build` tiap push, lalu kalau push range menyentuh
 `convex/**` ia deploy SEBELUM push landing — target di-resolve 3 tingkat:
 `backend/convex-cloud/prod.env` → sesi CLI Convex yang sudah login (dua-duanya
 Cloud PROD) → self-hosted (legacy; hook-nya teriak keras kalau kena yang ini,
 karena fungsi produksi tidak berubah).
-`pnpm build` wajib ada di gate: typecheck dan vitest buta terhadap breakage
+`bun run build` wajib ada di gate: typecheck dan vitest buta terhadap breakage
 yang cuma muncul saat build (import native di top-level, `serverExternalPackages`
 kurang, export route yang bentrok sama config Next) — dan Dokploy build
 langsung dari push ke main.
@@ -169,11 +169,11 @@ Detail di [CLAUDE.md](../CLAUDE.md) bagian Commands + [deployment.md](./deployme
 
 `.github/workflows/ci.yml` (jalan manual via **Actions → Run workflow**):
 
-1. `pnpm install --frozen-lockfile`
-2. `pnpm typecheck`
-3. `pnpm lint`
-4. `pnpm test`
-5. `pnpm build` (dengan dummy `NEXT_PUBLIC_CONVEX_URL`)
+1. `bun install --frozen-lockfile`
+2. `bun run typecheck`
+3. `bun run lint`
+4. `bun run test`
+5. `bun run build` (dengan dummy `NEXT_PUBLIC_CONVEX_URL`)
 
 `.github/workflows/convex-deploy.yml` push Convex ke prod — juga `workflow_dispatch`-only (manual), butuh secret `CONVEX_SELF_HOSTED_URL` + `CONVEX_SELF_HOSTED_ADMIN_KEY`.
 

@@ -17,7 +17,7 @@
  * Worker version").
  *
  * Runs from `prebuild` and `predev`, so the copy is always in step with
- * whatever pnpm resolved.
+ * whatever the package manager resolved.
  */
 import { createRequire } from "node:module";
 import { cpSync, copyFileSync, mkdirSync, statSync } from "node:fs";
@@ -30,14 +30,14 @@ const publicDir = join(root, "frontend", "public");
 
 let workerSrc;
 try {
-  // Resolve through the package so this follows pnpm's actual layout rather
+  // Resolve through the package so this follows the linker's actual layout rather
   // than a guessed node_modules path.
   workerSrc = require.resolve("pdfjs-dist/legacy/build/pdf.worker.min.mjs", {
     paths: [join(root, "frontend")],
   });
 } catch {
   console.error(
-    "[pdf-worker] pdfjs-dist not installed, run `pnpm install` first.",
+    "[pdf-worker] pdfjs-dist not installed, run `bun install` first.",
   );
   process.exit(1);
 }

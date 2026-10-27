@@ -13,26 +13,26 @@ This file exists so that agents that do not read `CLAUDE.md` (Codex, Cursor, and
 - Next.js (App Router) + React + TypeScript, in `frontend/`
 - Convex as the backend: schema, queries, mutations, actions in `convex/`
 - Cloudflare Workers build via OpenNext (`build:cloudflare`, `preview:cloudflare`)
-- pnpm, `pnpm-lock.yaml` is the only lockfile
+- bun 1.4.2, `bun.lock` is the only lockfile
 
 ## Commands
 
 | what | command |
 |---|---|
-| install | `pnpm install --frozen-lockfile` |
-| dev | `pnpm run dev` |
-| build | `pnpm run build` |
-| typecheck | `pnpm run typecheck` |
-| lint | `pnpm run lint` |
-| test | `pnpm run test` |
-| env check | `pnpm run env:check` |
+| install | `bun install --frozen-lockfile` |
+| dev | `bun run dev` |
+| build | `bun run build` |
+| typecheck | `bun run typecheck` |
+| lint | `bun run lint` |
+| test | `bun run test` |
+| env check | `bun run env:check` |
 
 Run build, typecheck, lint, test and env:check before claiming a change works.
 
 ## Env
 
 `.env.example` at the root and `frontend/.env.example` together declare every name the code reads, including the backend keys (`JWT_PRIVATE_KEY`, `CONVEX_SITE_URL`, `CONVEX_OPENAI_BASE_URL`, `CONVEX_OPENAI_API_KEY`, `AI_CRED_SECRET`).
-`pnpm run env:check` fails when the lists diverge.
+`bun run env:check` fails when the lists diverge.
 
 ## Design direction
 
@@ -48,4 +48,4 @@ Run build, typecheck, lint, test and env:check before claiming a change works.
 
 ## Verify a change
 
-`pnpm run build && pnpm run typecheck && pnpm run lint && pnpm run test && pnpm run env:check`
+`bun run build && bun run typecheck && bun run lint && bun run test && bun run env:check`

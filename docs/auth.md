@@ -151,4 +151,4 @@ Lihat [deployment.md](./deployment.md) untuk Docker/Dokploy setup.
 | "Lanjutkan dengan Google" nonaktif / gagal | `AUTH_GOOGLE_ID`/`AUTH_GOOGLE_SECRET` belum di-set di runtime Convex aktif | Set dua credential itu di runtime Convex, lalu redeploy/restart dan cek `ready.google=true` |
 | Google: `redirect_uri_mismatch` | Redirect URI Google Console bukan custom callback production | Pakai persis `https://site.careerpack.org/api/auth/callback/google` |
 | Google sukses tapi balik ke origin salah / localhost | `SITE_URL` backend belum di-set / salah | Set `SITE_URL` = URL frontend publik, restart backend |
-| Google: `Could not find public function` / provider error | Backend belum di-deploy setelah `c6bc8a1` | `pnpm backend:deploy-prod` (Convex Cloud). `pnpm backend:deploy` menyasar self-hosted legacy — tidak menyentuh produksi |
+| Google: `Could not find public function` / provider error | Backend belum di-deploy setelah `c6bc8a1` | `bun run backend:deploy-prod` (Convex Cloud). `bun run backend:deploy` menyasar self-hosted legacy — tidak menyentuh produksi |

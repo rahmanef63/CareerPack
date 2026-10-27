@@ -163,7 +163,7 @@ for q in "${QUERIES[@]}"; do
   # `convex run` resolves the target the same way the pre-push hook does, so a
   # missing CONVEX_DEPLOYMENT surfaces here as a failure rather than silently
   # probing the wrong backend.
-  if out="$(pnpm exec convex run --prod "${q}" '{}' 2>&1)" && printf '%s' "${out}" | head -c1 | grep -q '[[{]'; then
+  if out="$(bunx convex run --prod "${q}" '{}' 2>&1)" && printf '%s' "${out}" | head -c1 | grep -q '[[{]'; then
     printf '  ✔ %s\n' "${q}"
   else
     printf '  ✖ %s — %s\n' "${q}" "$(printf '%s' "${out}" | tail -1)"

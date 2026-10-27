@@ -13,10 +13,10 @@ The mode is optional — development still defaults to Convex cloud dev.
    docker pull ghcr.io/get-convex/convex-backend:latest
 
 3. Start the backend:
-   `pnpm run backend:selfhosted:up`
+   `bun run backend:selfhosted:up`
 
 4. Check the logs:
-   `pnpm run backend:selfhosted:logs`
+   `bun run backend:selfhosted:logs`
 
    If an auth error such as `Missing environment variable JWT_PRIVATE_KEY` shows up,
    make sure the `.env` file contains:
@@ -25,12 +25,12 @@ The mode is optional — development still defaults to Convex cloud dev.
 
 5. Push Convex functions to the self-hosted backend:
    - Generate an admin key first:
-     pnpm run backend:selfhosted:admin-key
+     bun run backend:selfhosted:admin-key
    - Copy the resulting key into `backend/convex-self-hosted/convex.env` under `CONVEX_SELF_HOSTED_ADMIN_KEY=...`
-   pnpm run backend:selfhosted:push
+   bun run backend:selfhosted:push
 
 6. Seed sample data (after a user has successfully signed in / signed up):
-   pnpm run backend:selfhosted:seed
+   bun run backend:selfhosted:seed
 
 7. Set the frontend env (`frontend/.env.local`):
    NEXT_PUBLIC_CONVEX_URL=http://localhost:3210
@@ -41,5 +41,5 @@ The mode is optional — development still defaults to Convex cloud dev.
 - This stack is isolated per project, so it shares no database with other projects.
 - If auth still fails with `InvalidAccountId`, reset the local data:
   - `docker compose -f backend/convex-self-hosted/docker-compose.yml down -v`
-  - `pnpm run backend:selfhosted:up`
-  - `pnpm run backend:selfhosted:push`
+  - `bun run backend:selfhosted:up`
+  - `bun run backend:selfhosted:push`

@@ -37,14 +37,14 @@ cannot change values already compiled into the browser bundle.
 2. Enable R2 in the account dashboard if required, then create the private
    `careerpack-next-cache` bucket. No public bucket access is needed. Review
    Workers/R2/Images usage limits in the account before production traffic.
-3. Install with `pnpm install --frozen-lockfile`; run `pnpm typecheck`,
-   `pnpm lint`, and `pnpm test:coverage`.
-4. Check the Convex HTTP health endpoint, then run `pnpm build:cloudflare`.
+3. Install with `bun install --frozen-lockfile`; run `bun run typecheck`,
+   `bun run lint`, and `bun run test:coverage`.
+4. Check the Convex HTTP health endpoint, then run `bun run build:cloudflare`.
    Use Node.js 22 on Linux for release builds. Build output contains no deploy
-   credentials. `pnpm preview:cloudflare` exercises the Workers runtime locally.
+   credentials. `bun run preview:cloudflare` exercises the Workers runtime locally.
 5. Set `CLOUDFLARE_ACCOUNT_ID` and a scoped `CLOUDFLARE_API_TOKEN` in the release
    environment, then run
-   `pnpm --filter careerpack-frontend exec opennextjs-cloudflare deploy`.
+   `bunx --cwd frontend opennextjs-cloudflare deploy`.
    This uploads the Worker, assets, and incremental cache together.
    An authorized Wrangler OAuth session also works for a local release.
    Set `NEXT_PUBLIC_BUILD_ID` to the released Git revision before building.

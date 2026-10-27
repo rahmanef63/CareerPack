@@ -100,7 +100,7 @@ If accepting the risk for now (e.g. demo-only launch), explicitly note it here:
 No Playwright suite yet. Minimum viable:
 
 ```bash
-pnpm dlx playwright install chromium
+bunx playwright install chromium
 # Then add a smoke test that visits / → "Lihat Demo" → /dashboard
 # and asserts the dashboard cards render. Wire into CI.
 ```

@@ -59,7 +59,7 @@
 >   `proficient-dove-151` is its prod deployment. The name is misleading and the
 >   project should be renamed in the dashboard; until it is, read this warning as
 >   load-bearing. Its `effervescent-hedgehog-352` dev deployment is what local
->   `pnpm dev` binds to and holds no production data.
+>   `bun run dev` binds to and holds no production data.
 >
 >   Future drills need a NEW throwaway project, not this one.
 >

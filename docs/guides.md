@@ -93,7 +93,7 @@ declare const fullApi: ApiFromModules<{
 }>;
 ```
 
-(In a live dev session this generates automatically via `pnpm backend:dev`;
+(In a live dev session this generates automatically via `bun run backend:dev`;
 for offline work, edit by hand then verify typecheck.)
 
 Schema additions go in `convex/<domain>/schema.ts` (exported as `<domain>Tables`,
@@ -280,12 +280,12 @@ Frontend `.env.production`:
 - `NEXT_PUBLIC_CONVEX_URL` — Convex deployment URL
 
 Scripts:
-- `pnpm backend:deploy` — deploy Convex schema + functions
-- `pnpm build && pnpm start` — Next.js production
+- `bun run backend:deploy` — deploy Convex schema + functions
+- `bun run build && bun run start` — Next.js production
 
 Pre-deploy checklist:
-- [ ] `pnpm typecheck && pnpm lint && pnpm test`
-- [ ] `pnpm build` clean
+- [ ] `bun run typecheck && bun run lint && bun run test`
+- [ ] `bun run build` clean
 - [ ] Convex schema diff doesn't drop required fields
 - [ ] New env vars added to Dokploy config
 - [ ] DNS + SSL for `<slug>.careerpack.org` (if using subdomain share)

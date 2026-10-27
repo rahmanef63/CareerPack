@@ -15,14 +15,14 @@ OUT=$(mktemp)
 trap 'rm -f "$OUT"' EXIT
 
 echo "▸ gate: lint + typecheck on dirty tree"
-if ! pnpm -s lint >"$OUT" 2>&1; then
+if ! bun run lint >"$OUT" 2>&1; then
   echo "✖ lint failed:" >&2
   tail -40 "$OUT" >&2
   echo "--- fix lint errors before shipping ---" >&2
   exit 2
 fi
 
-if ! pnpm -s typecheck >"$OUT" 2>&1; then
+if ! bun run typecheck >"$OUT" 2>&1; then
   echo "✖ typecheck failed:" >&2
   tail -40 "$OUT" >&2
   echo "--- fix type errors before shipping ---" >&2

@@ -8,7 +8,7 @@ Dokumen ini untuk production deployment dengan:
 
 - Node.js 20+ dan `pnpm`
 - Akun Convex
-- Project sudah bisa jalan lokal (`pnpm run dev`)
+- Project sudah bisa jalan lokal (`bun run dev`)
 
 ## 2. Siapkan Convex Production Deployment
 
@@ -31,14 +31,14 @@ Jika fitur AI dipakai, tambahkan juga:
 ### Opsi A: dari lokal
 
 ```bash
-CONVEX_DEPLOY_KEY=<key> pnpm run backend:deploy
+CONVEX_DEPLOY_KEY=<key> bun run backend:deploy
 ```
 
 PowerShell:
 
 ```powershell
 $env:CONVEX_DEPLOY_KEY="<key>"
-pnpm run backend:deploy
+bun run backend:deploy
 ```
 
 ### Opsi B: dari CI
@@ -47,8 +47,8 @@ pnpm run backend:deploy
 - Jalankan:
 
 ```bash
-pnpm install --frozen-lockfile
-pnpm run backend:deploy
+bun install --frozen-lockfile
+bun run backend:deploy
 ```
 
 ## 4. Deploy Frontend (Vercel Recommended)
@@ -56,8 +56,8 @@ pnpm run backend:deploy
 1. Import repository ke Vercel.
 2. Set:
    - Root Directory: `frontend`
-   - Install Command: `pnpm install`
-   - Build Command: `pnpm run build`
+   - Install Command: `bun install`
+   - Build Command: `bun run build`
    - Output: default Next.js
 3. Tambahkan environment variable di Vercel:
    - `NEXT_PUBLIC_CONVEX_URL=<your convex cloud url>`
@@ -71,7 +71,7 @@ pnpm run backend:deploy
 - Jika perlu seed data:
 
 ```bash
-CONVEX_DEPLOY_KEY=<key> pnpm exec convex run seed:seedForCurrentUser
+CONVEX_DEPLOY_KEY=<key> bunx convex run seed:seedForCurrentUser
 ```
 
 ## 6. Local Dev vs Production

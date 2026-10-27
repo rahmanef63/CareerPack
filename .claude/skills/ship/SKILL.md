@@ -17,10 +17,10 @@ Ship pending changes to `origin/main` only if the full gate is green. Dokploy au
 
 Run in this exact order; it matches CI and gets cheapest signals first:
 
-1. `pnpm typecheck` — frontend + convex tsconfig.
-2. `pnpm lint` — ESLint `--max-warnings=0`.
-3. `pnpm test` — Vitest, one-shot.
-4. `pnpm build` — Next.js production build. Set `NEXT_PUBLIC_CONVEX_URL` to a real value from `frontend/.env.local`; never a dummy.
+1. `bun run typecheck` — frontend + convex tsconfig.
+2. `bun run lint` — ESLint `--max-warnings=0`.
+3. `bun run test` — Vitest, one-shot.
+4. `bun run build` — Next.js production build. Set `NEXT_PUBLIC_CONVEX_URL` to a real value from `frontend/.env.local`; never a dummy.
 
 If any step fails: print the last ~30 lines of the failure, do **not** commit, ask the user how to proceed.
 

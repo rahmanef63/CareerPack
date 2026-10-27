@@ -2,7 +2,7 @@
 
 Semua backend di `convex/`. **Produksi = Convex Cloud `proficient-dove-151`** (di-hardcode
 sebagai `NEXT_PUBLIC_CONVEX_URL` di `Dockerfile`); deploy ke sana lewat
-`pnpm backend:deploy-prod`. Stack self-hosted di `backend/convex-self-hosted/` masih
+`bun run backend:deploy-prod`. Stack self-hosted di `backend/convex-self-hosted/` masih
 hidup tapi tidak melayani user — lihat tabel deployment di [CLAUDE.md](../CLAUDE.md).
 
 ## 1. Schema (`convex/schema.ts`)
@@ -180,7 +180,7 @@ Set via Convex dashboard (cloud) atau `backend/convex-self-hosted/.env` (self-ho
 
 ## 7. Generated Types
 
-`convex/_generated/` di-generate oleh `pnpm exec convex dev`. Frontend import:
+`convex/_generated/` di-generate oleh `bunx convex dev`. Frontend import:
 
 ```ts
 import { api } from "../../../../convex/_generated/api"
@@ -205,8 +205,8 @@ login lagi sebagai user tersebut.
 
 Produksi (Convex Cloud `proficient-dove-151`):
 ```bash
-pnpm backend:deploy-prod   # convex deploy --env-file backend/convex-cloud/prod.env
+bun run backend:deploy-prod   # convex deploy --env-file backend/convex-cloud/prod.env
 ```
 Pre-push hook menjalankan ini otomatis kalau push range menyentuh `convex/**`.
-`pnpm backend:deploy` menyasar stack self-hosted legacy — **bukan** produksi.
+`bun run backend:deploy` menyasar stack self-hosted legacy — **bukan** produksi.
 Detail + stack self-hosted: [deployment.md](./deployment.md).

@@ -21,17 +21,17 @@ agar arah perubahan disepakati sebelum kerja.
 
 ### 2. Setup lokal
 
-Prasyarat: **Node 20+**, **pnpm 10.24.0** (lihat `packageManager` di
+Prasyarat: **Node 20+**, **bun 1.4.2** (lihat `packageManager` di
 `package.json`), Docker (opsional, untuk Convex self-hosted).
 
 ```bash
 git clone https://github.com/<user>/CareerPack.git
 cd CareerPack
-pnpm install
+bun install
 cp frontend/.env.example frontend/.env.local        # isi sesuai kebutuhan
 cp backend/convex-self-hosted/convex.env.example \
    backend/convex-self-hosted/convex.env             # untuk self-hosted
-pnpm dev                                             # Convex sync + Next.js
+bun run dev                                             # Convex sync + Next.js
 ```
 
 Dua opsi backend:
@@ -58,10 +58,10 @@ Pre-commit hook (`simple-git-hooks` + `lint-staged`) sudah jalan otomatis,
 gate lengkap:
 
 ```bash
-pnpm typecheck   # frontend + convex tsconfig
-pnpm lint        # ESLint --max-warnings=0
-pnpm test        # Vitest one-shot
-pnpm build       # Next.js production build
+bun run typecheck   # frontend + convex tsconfig
+bun run lint        # ESLint --max-warnings=0
+bun run test        # Vitest one-shot
+bun run build       # Next.js production build
 ```
 
 CI (`.github/workflows/ci.yml`) menjalankan gate yang sama. PR tidak akan
@@ -121,7 +121,7 @@ menambah error baru.
 
 - Vitest untuk unit test. Letakkan `*.test.ts(x)` bersebelahan dengan
   source file.
-- Run satu file: `pnpm exec vitest run <path>`.
+- Run satu file: `bunx vitest run <path>`.
 - Tidak wajib 100% coverage, tapi logika non-trivial (parsing,
   rate-limit, sanitizer) harus ada test.
 
