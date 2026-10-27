@@ -9,6 +9,7 @@
     "start": "pnpm --filter careerpack-frontend start",
     "lint": "pnpm --filter careerpack-frontend lint",
     "test": "vitest run",
+    "env:check": "node scripts/env-check.mjs",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "typecheck": "cd frontend && pnpm exec tsc --noEmit && pnpm exec tsc --noEmit -p ../convex/tsconfig.json",
