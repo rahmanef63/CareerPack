@@ -1,5 +1,10 @@
 # Database Backup — Recipe Final
 
+> **Current-state preflight:** see
+> [admin-backup-migration.md](./admin-backup-migration.md). It records the
+> 2026-12-10 public-endpoint trace, the aggregate-vs-table-count explanation,
+> and the restore-before-cutover queue. This file remains the backup recipe.
+
 > ## ⚠️ Cloud gap — read this first (2026-07-30)
 >
 > **Everything below protects the self-hosted Docker volume. Production data is

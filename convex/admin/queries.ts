@@ -368,6 +368,11 @@ export const getOverview = query({
     const publicEnabled = doc?.publicEnabledCount ?? 0;
 
     return {
+      // `hasAggregate: false` is distinct from a real `totalUsers: 0` — it
+      // means the hourly cron has never written the singleton on this
+      // deployment, so every counter below is an empty fallback rather than a
+      // measurement. The UI renders "—" instead of a confident zero for it.
+      hasAggregate: doc !== null,
       totalUsers,
       signedUp7: doc?.signedUp7 ?? 0,
       signedUp30: doc?.signedUp30 ?? 0,

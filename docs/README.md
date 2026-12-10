@@ -13,6 +13,7 @@ A complete map of the project context. Every document is self-contained — each
 | [development.md](./development.md) | Local setup, env, scripts, testing, conventions |
 | [deployment.md](./deployment.md) | Deploy self-hosted Convex + frontend (Vercel / Dokploy) |
 | [db-backup.md](./db-backup.md) | Backup Convex — Cloud prod export (deployed, drill PASSED) + legacy self-hosted volume tar |
+| [admin-backup-migration.md](./admin-backup-migration.md) | Backup & Migrasi preflight — live endpoint trace, aggregate honesty, restore-before-cutover queue |
 | **[rules.md](./rules.md)** | **Non-negotiable conventions — R1..R17 (read before committing)** |
 | **[guides.md](./guides.md)** | **Step-by-step recipes (add slice, Convex mutation, theme token, preset, etc.)** |
 | [features/README.md](./features/README.md) | **Portable feature docs** — 27 entries with cp commands, schema migrations, npm deps for transplanting to other projects |

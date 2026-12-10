@@ -69,6 +69,7 @@ import type * as _shared_validate from "../_shared/validate.js";
 import type * as admin_aggregator from "../admin/aggregator.js";
 import type * as admin_aiCreds from "../admin/aiCreds.js";
 import type * as admin_bootstrap from "../admin/bootstrap.js";
+import type * as admin_backupPreflight from "../admin/backupPreflight.js";
 import type * as admin_cleanup from "../admin/cleanup.js";
 import type * as admin_lib_cascadeDelete from "../admin/lib/cascadeDelete.js";
 import type * as admin_lib_skillOps from "../admin/lib/skillOps.js";
@@ -289,6 +290,7 @@ declare const fullApi: ApiFromModules<{
   "admin/aggregator": typeof admin_aggregator;
   "admin/aiCreds": typeof admin_aiCreds;
   "admin/bootstrap": typeof admin_bootstrap;
+  "admin/backupPreflight": typeof admin_backupPreflight;
   "admin/cleanup": typeof admin_cleanup;
   "admin/lib/cascadeDelete": typeof admin_lib_cascadeDelete;
   "admin/lib/skillOps": typeof admin_lib_skillOps;
