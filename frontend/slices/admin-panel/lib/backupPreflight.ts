@@ -20,15 +20,27 @@ export function aggregateLabel(state: AggregateState): string {
   return AGGREGATE_LABEL[state];
 }
 
+function parseOrigin(raw: string | null | undefined): string | null {
+  const value = raw?.trim();
+  // Compare origins only. Do not guess what an invalid configured URL means.
+  if (!value || !/^https?:\/\/[^/]/i.test(value) || /[\s\\?#]/.test(value)) return null;
+  if (!/^https?:\/\/[^/]+\/?$/i.test(value) || value.includes("@")) return null;
+  try {
+    const url = new URL(value);
+    return url.pathname === "/" ? url.origin : null;
+  } catch {
+    return null;
+  }
+}
+
 export function sourceBadgeState(
   runtimeCloudUrl: string | null | undefined,
   pinnedCloudUrl: string,
 ): SourceBadgeState {
-  if (!runtimeCloudUrl || !pinnedCloudUrl) return "unknown";
-  const normalize = (url: string) => url.trim().replace(/\/+$/, "").toLowerCase();
-  return normalize(runtimeCloudUrl) === normalize(pinnedCloudUrl)
-    ? "pinned"
-    : "drift";
+  const runtime = parseOrigin(runtimeCloudUrl);
+  const pinned = parseOrigin(pinnedCloudUrl);
+  if (!runtime || !pinned) return "unknown";
+  return runtime === pinned ? "pinned" : "drift";
 }
 
 export function sourceBadgeLabel(state: SourceBadgeState): string {
