@@ -15,9 +15,12 @@ export function BackupPanel() {
 
   if (preflight === undefined) {
     return (
-      <div className="space-y-3" aria-busy="true">
-        <Skeleton className="h-40 w-full" />
-        <Skeleton className="h-56 w-full" />
+      <div className="space-y-3">
+        <p role="status" className="text-sm">Memuat pemeriksaan backup…</p>
+        <div className="space-y-3" aria-hidden="true">
+          <Skeleton className="h-40 w-full" />
+          <Skeleton className="h-56 w-full" />
+        </div>
       </div>
     );
   }
