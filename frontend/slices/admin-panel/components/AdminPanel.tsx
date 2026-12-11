@@ -20,6 +20,7 @@ import {
   Activity,
   Database,
   Globe,
+  Archive,
 } from "lucide-react";
 import {
   BarChart,
@@ -50,6 +51,12 @@ import { api } from "../../../../convex/_generated/api";
 import { PageContainer } from '@/shared/components/layout/PageContainer';
 import { StatCard } from '@/shared/components/stats/StatCard';
 import { formatFileSize as formatBytes } from "@/shared/lib/formatFileSize";
+import {
+  aggregateState,
+  aggregateValue,
+  formatAggregateAge,
+  formatAggregateUtc,
+} from "../../../../convex/_shared/adminAggregate";
 
 /**
  * Tab panels are lazy-loaded so the initial admin bundle stays small —
@@ -98,6 +105,9 @@ const EngineSeedPanel = dynamic(() => import("./EngineSeedPanel").then((m) => m.
 const TrafficPanel = dynamic(() => import("./TrafficPanel").then((m) => m.TrafficPanel), {
   ssr: false, loading: PanelSkeleton,
 });
+const BackupPanel = dynamic(() => import("./BackupPanel").then((m) => m.BackupPanel), {
+  ssr: false, loading: PanelSkeleton,
+});
 
 export function AdminPanel() {
   const router = useRouter();
@@ -135,6 +145,17 @@ export function AdminPanel() {
       })),
     [trend],
   );
+
+  // `undefined` is a loading query, not a missing aggregate. Only once the
+  // query resolves can `computedAt: null` honestly mean "the hourly cron has
+  // never written the singleton", which is different from a real zero.
+  const overviewState =
+    overview === undefined ? "loading" : aggregateState(overview.computedAt);
+  const overviewMissing = overviewState === "missing";
+  const overviewStale = overviewState === "stale";
+  // Loading and "never aggregated" both render an em dash; only the resolved
+  // states can feed `aggregateValue`.
+  const kpiState = overviewState === "loading" ? "missing" : overviewState;
 
   // Client-side redirect for non-admins. Server enforces independently
   // on every query — this just keeps the URL clean for users with no
@@ -190,38 +211,107 @@ export function AdminPanel() {
        *  clipping the sticky header's right-aligned actions along with it. */}
       {amISuperAdmin && (
         <div className="min-w-0 space-y-6">
+      {overview !== undefined && (overviewMissing || overviewStale) && (
+        <Card
+          className={
+            overviewMissing
+              ? "border-destructive/40 bg-destructive/10"
+              : "border-warning/40 bg-warning/10"
+          }
+        >
+          <CardContent className="flex items-start gap-3 pt-4 text-sm">
+            <AlertTriangle
+              className={
+                overviewMissing
+                  ? "mt-0.5 h-4 w-4 shrink-0 text-destructive-text"
+                  : "mt-0.5 h-4 w-4 shrink-0 text-warning-text"
+              }
+            />
+            <div className="min-w-0 space-y-1">
+              <p className="font-medium">
+                {overviewMissing
+                  ? "Agregat admin belum ada"
+                  : "Agregat admin tertinggal"}
+              </p>
+              <p className="text-muted-foreground">
+                {overviewMissing
+                  ? "Cron admin-stats-aggregator belum menulis singleton adminStats. KPI ditampilkan sebagai —, bukan 0. Ini bukan bukti tabel kosong."
+                  : `Dihitung ${formatAggregateAge(overview.computedAt)} (${formatAggregateUtc(overview.computedAt)}). Angka bisa berbeda dari jumlah baris saat ini; jangan dipakai sebagai validasi migrasi.`}
+              </p>
+            </div>
+          </CardContent>
+        </Card>
+      )}
       <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           icon={UsersIcon}
           label="Total Pengguna"
-          value={overview?.totalUsers ?? "—"}
-          sub={overview ? `${overview.signedUp7} baru dalam 7 hari` : null}
+          value={aggregateValue(kpiState, overview?.totalUsers ?? 0)}
+          sub={
+            overviewMissing
+              ? "Belum ada agregat"
+              : overview
+                ? `${overview.signedUp7} baru dalam 7 hari`
+                : "Memuat…"
+          }
+          tone={overviewStale ? "warning" : undefined}
         />
         <StatCard
           icon={TrendingUp}
           label="Profil Lengkap"
-          value={overview ? `${overview.profileCompletePct}%` : "—"}
-          sub={
-            overview
-              ? `${overview.profilesCount} profil dari ${overview.totalUsers}`
-              : null
+          value={
+            overviewMissing
+              ? "—"
+              : overview
+                ? `${overview.profileCompletePct}%`
+                : "—"
           }
+          sub={
+            overviewMissing
+              ? "Belum ada agregat"
+              : overview
+                ? `${overview.profilesCount} profil dari ${overview.totalUsers}`
+                : "Memuat…"
+          }
+          tone={overviewStale ? "warning" : undefined}
         />
         <StatCard
           icon={Sparkles}
           label="Profil Publik Aktif"
-          value={overview ? `${overview.publicEnabledPct}%` : "—"}
-          sub={overview ? `${overview.publicEnabled} pengguna opt-in` : null}
+          value={
+            overviewMissing
+              ? "—"
+              : overview
+                ? `${overview.publicEnabledPct}%`
+                : "—"
+          }
+          sub={
+            overviewMissing
+              ? "Belum ada agregat"
+              : overview
+                ? `${overview.publicEnabled} pengguna opt-in`
+                : "Memuat…"
+          }
+          tone={overviewStale ? "warning" : undefined}
         />
         <StatCard
           icon={FileText}
           label="Storage Terpakai"
-          value={overview ? formatBytes(overview.storage.totalBytes) : "—"}
-          sub={
-            overview
-              ? `${overview.storage.imageCount} gambar · ${overview.storage.pdfCount} PDF`
-              : null
+          value={
+            overviewMissing
+              ? "—"
+              : overview
+                ? formatBytes(overview.storage.totalBytes)
+                : "—"
           }
+          sub={
+            overviewMissing
+              ? "Belum ada agregat"
+              : overview
+                ? `${overview.storage.imageCount} gambar · ${overview.storage.pdfCount} PDF`
+                : "Memuat…"
+          }
+          tone={overviewStale ? "warning" : undefined}
         />
       </div>
 
@@ -270,7 +360,13 @@ export function AdminPanel() {
               </ResponsiveContainer>
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">Memuat…</p>
+            <p className="text-sm text-muted-foreground">
+              {trend === undefined
+                ? "Memuat…"
+                : overviewMissing
+                  ? "Belum ada agregat — cron admin-stats-aggregator belum jalan."
+                  : "Belum ada data pendaftaran pada jendela 30 hari."}
+            </p>
           )}
         </CardContent>
       </Card>
@@ -281,28 +377,44 @@ export function AdminPanel() {
           title="Top Target Role"
           description="Role karir paling dicari pengguna. Jika satu role dominan (mis. 'guru'), pertimbangkan roadmap khusus."
           items={profileAggs?.topTargetRoles ?? []}
-          emptyLabel="Belum ada data target role."
+          emptyLabel={
+            overviewMissing
+              ? "Belum ada agregat — cron belum jalan."
+              : "Belum ada data target role."
+          }
         />
         <TopList
           icon={MapPin}
           title="Top Lokasi"
           description="Kota asal pengguna. Event / kemitraan lokal bisa di-target ke kota teratas."
           items={profileAggs?.topLocations ?? []}
-          emptyLabel="Belum ada data lokasi."
+          emptyLabel={
+            overviewMissing
+              ? "Belum ada agregat — cron belum jalan."
+              : "Belum ada data lokasi."
+          }
         />
         <TopList
           icon={GraduationCap}
           title="Level Pengalaman"
           description="Distribusi pengalaman. Entry/mid dominan → konten onboarding. Senior → topik lanjutan."
           items={profileAggs?.topExperience ?? []}
-          emptyLabel="Belum ada data level pengalaman."
+          emptyLabel={
+            overviewMissing
+              ? "Belum ada agregat — cron belum jalan."
+              : "Belum ada data level pengalaman."
+          }
         />
         <TopList
           icon={Sparkles}
           title="Top Keterampilan"
           description="Skill yang paling sering dicantumkan. Jika banyak 'public speaking', mungkin tambahkan simulasi bicara publik."
           items={profileAggs?.topSkills ?? []}
-          emptyLabel="Belum ada data keterampilan."
+          emptyLabel={
+            overviewMissing
+              ? "Belum ada agregat — cron belum jalan."
+              : "Belum ada data keterampilan."
+          }
         />
       </div>
 
@@ -354,7 +466,13 @@ export function AdminPanel() {
               </ResponsiveContainer>
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">Memuat…</p>
+            <p className="text-sm text-muted-foreground">
+              {adoption === undefined
+                ? "Memuat…"
+                : overviewMissing
+                  ? "Belum ada agregat — cron admin-stats-aggregator belum jalan."
+                  : "Belum ada data adopsi fitur."}
+            </p>
           )}
         </CardContent>
       </Card>
@@ -407,6 +525,12 @@ export function AdminPanel() {
             <Database className="w-3.5 h-3.5" />
             Engine Seed
           </TabsTrigger>
+          {amISuperAdmin && (
+            <TabsTrigger value="backup">
+              <Archive className="w-3.5 h-3.5" />
+              Backup &amp; Migrasi
+            </TabsTrigger>
+          )}
         </TabsList>
 
         <TabsContent value="users" className="mt-4">
@@ -439,6 +563,11 @@ export function AdminPanel() {
         <TabsContent value="engine-seed" className="mt-4">
           <ErrorBoundary title="Panel Engine Seed gagal dimuat"><EngineSeedPanel /></ErrorBoundary>
         </TabsContent>
+        {amISuperAdmin && (
+          <TabsContent value="backup" className="mt-4">
+            <ErrorBoundary title="Panel backup gagal dimuat"><BackupPanel /></ErrorBoundary>
+          </TabsContent>
+        )}
       </Tabs>
     </PageContainer>
   );

@@ -58,6 +58,7 @@ describe("super-admin analytics read O(1) from adminStats", () => {
 
     const overview = await as.query(api.admin.queries.getOverview, {});
     expect(overview.totalUsers).toBe(0);
+    expect(overview.hasAggregate).toBe(false);
     expect(overview.computedAt).toBeNull();
     expect(overview.storage).toEqual({
       files: 0,
@@ -155,6 +156,7 @@ describe("super-admin analytics read O(1) from adminStats", () => {
 
     const overview = await as.query(api.admin.queries.getOverview, {});
     expect(overview.totalUsers).toBe(2);
+    expect(overview.hasAggregate).toBe(true);
     expect(overview.profilesCount).toBe(2);
     // 1 of 2 profiles complete → 50%.
     expect(overview.profileCompletePct).toBe(50);
@@ -252,5 +254,113 @@ describe("management tables are bounded + metadata-only", () => {
     expect(row).toBeDefined();
     expect(row?.fullName).toBe("Pengguna");
     expect(row?.skillsCount).toBe(1);
+  });
+});
+
+describe("admin aggregate honesty", () => {
+  it("keeps a stale computedAt instead of pretending the rollup is fresh", async () => {
+    const t = setup();
+    const boss = await insertUser(t, SUPER);
+    const as = t.withIdentity(identity(boss));
+
+    await t.mutation(internal.admin.aggregator.recomputeAdminStats, {});
+
+    const old = Date.now() - 3 * 60 * 60 * 1000;
+    await t.run(async (ctx) => {
+      const doc = await ctx.db.query("adminStats").first();
+      if (!doc) throw new Error("adminStats was not written");
+      await ctx.db.patch(doc._id, { computedAt: old });
+    });
+
+    const overview = await as.query(api.admin.queries.getOverview, {});
+    expect(overview.hasAggregate).toBe(true);
+    expect(overview.computedAt).toBe(old);
+
+    const preflight = await as.query(
+      api.admin.backupPreflight.getBackupPreflight,
+      {},
+    );
+    expect(preflight.aggregate).toEqual({
+      present: true,
+      state: "stale",
+      computedAt: old,
+    });
+    expect(
+      preflight.checks.find((c) => c.id === "aggregate")?.state,
+    ).toBe("warn");
+  });
+});
+
+describe("backup preflight role gate", () => {
+  it("denies unauthenticated callers", async () => {
+    const t = setup();
+    await expect(
+      t.query(api.admin.backupPreflight.getBackupPreflight, {}),
+    ).rejects.toThrow();
+  });
+
+  it("denies a role=admin account that is not the configured super-admin", async () => {
+    const t = setup();
+    const admin = await insertUser(t, "admin@x.com");
+    await t.run((ctx) =>
+      ctx.db.insert("userProfiles", {
+        userId: admin,
+        fullName: "Admin",
+        location: "",
+        targetRole: "",
+        experienceLevel: "",
+        role: "admin",
+      }),
+    );
+    const as = t.withIdentity(identity(admin));
+
+    await expect(
+      as.query(api.admin.backupPreflight.getBackupPreflight, {}),
+    ).rejects.toThrow();
+    // The ordinary analytics query shares the same gate.
+    await expect(as.query(api.admin.queries.getOverview, {})).rejects.toThrow();
+  });
+
+  it("returns a read-only preflight for the super-admin", async () => {
+    const t = setup();
+    const boss = await insertUser(t, SUPER);
+    const as = t.withIdentity(identity(boss));
+
+    const before = await as.query(
+      api.admin.backupPreflight.getBackupPreflight,
+      {},
+    );
+    expect(before.aggregate).toEqual({
+      present: false,
+      state: "missing",
+      computedAt: null,
+    });
+    expect(before.source.repo).toBe("rahmanef63/CareerPack");
+    expect(before.source).not.toHaveProperty("cloudUrl");
+    expect(
+      before.checks.find((c) => c.id === "historical-backup")?.state,
+    ).toBe("manual");
+    expect(
+      before.checks.find((c) => c.id === "historical-backup")?.detail,
+    ).toContain("Tidak terhubung");
+    expect(before.queuePlan.some((q) => q.status === "manual")).toBe(true);
+    expect(before.commands.map((c) => c.id)).toEqual([
+      "export",
+      "provision",
+      "import-empty",
+      "roundtrip",
+      "health",
+    ]);
+    expect(before.guardrails.join(" ")).toContain("--replace-all");
+    expect(before.queuePlan[before.queuePlan.length - 1]?.status).toBe("blocked");
+
+    await t.mutation(internal.admin.aggregator.recomputeAdminStats, {});
+    const after = await as.query(
+      api.admin.backupPreflight.getBackupPreflight,
+      {},
+    );
+    expect(after.aggregate.present).toBe(true);
+    expect(after.aggregate.state).toBe("fresh");
+    expect(after.checks.find((c) => c.id === "aggregate")?.state).toBe("pass");
   });
 });
