@@ -29,6 +29,29 @@ describe("sourceBadgeState", () => {
     ).toBe("drift");
   });
 
+  it("does not verify malformed or non-origin configurations", () => {
+    const invalid = [
+      "   ",
+      "not-a-url",
+      "https:/example.convex.cloud",
+      `${PINNED}/api`,
+      `${PINNED}?example=1`,
+      `${PINNED}#example`,
+      "https://user@example.convex.cloud",
+    ];
+    for (const value of invalid) {
+      expect(sourceBadgeState(value, value)).toBe("unknown");
+      expect(sourceBadgeState(PINNED, value)).toBe("unknown");
+    }
+  });
+
+  it("compares normalized origins without erasing a different scheme or port", () => {
+    expect(sourceBadgeState(`${PINNED}:443`, PINNED)).toBe("pinned");
+    expect(sourceBadgeState("http://localhost:3210", "http://localhost:3210/")).toBe("pinned");
+    expect(sourceBadgeState("http://example.convex.cloud", PINNED)).toBe("drift");
+    expect(sourceBadgeState(`${PINNED}:444`, PINNED)).toBe("drift");
+  });
+
   it("labels each state for the badge", () => {
     expect(sourceBadgeLabel("pinned")).toBe("Sumber cocok");
     expect(sourceBadgeLabel("drift")).toBe("Endpoint berbeda");
