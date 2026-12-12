@@ -96,7 +96,7 @@
           "id": "aice-2-r2",
           "title": "Halaman Pengaturan AI",
           "type": "article",
-          "url": "https://careerpack.id/dashboard/ai-settings",
+          "url": "https://careerpack.org/dashboard/settings",
           "free": true
         }
       ]
@@ -117,7 +117,7 @@
           "id": "aice-3-r1",
           "title": "Halaman Settings CareerPack",
           "type": "article",
-          "url": "https://careerpack.id/dashboard/settings",
+          "url": "https://careerpack.org/dashboard/settings",
           "free": true
         },
         {
@@ -145,7 +145,7 @@
           "id": "aice-4-r1",
           "title": "CV Generator CareerPack",
           "type": "article",
-          "url": "https://careerpack.id/dashboard/cv-generator",
+          "url": "https://careerpack.org/dashboard/cv",
           "free": true
         },
         {
@@ -180,7 +180,7 @@
           "id": "aice-5-r1",
           "title": "Portfolio CareerPack",
           "type": "article",
-          "url": "https://careerpack.id/dashboard/portfolio",
+          "url": "https://careerpack.org/dashboard/portfolio",
           "free": true
         },
         {
@@ -236,7 +236,7 @@
           "id": "aice-7-r1",
           "title": "Modul Lamaran CareerPack",
           "type": "article",
-          "url": "https://careerpack.id/dashboard/applications",
+          "url": "https://careerpack.org/dashboard/applications",
           "free": true
         },
         {
@@ -264,7 +264,7 @@
           "id": "aice-8-r1",
           "title": "Modul Kontak CareerPack",
           "type": "article",
-          "url": "https://careerpack.id/dashboard/contacts",
+          "url": "https://careerpack.org/dashboard/networking",
           "free": true
         },
         {
@@ -295,7 +295,7 @@
           "id": "aice-9-r1",
           "title": "Showcase Publik CareerPack",
           "type": "article",
-          "url": "https://careerpack.id/dashboard/portfolio",
+          "url": "https://careerpack.org/dashboard/portfolio",
           "free": true
         },
         {
